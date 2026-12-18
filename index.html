@@ -284,16 +284,16 @@ async function load(){
   if (o) { ready = true; show(o); }
   else { ready = false; blank('請使用賣家傳給您的專屬連結開啟訂單'); }
 }
-async function boot(){
+let LINE_DBG = '';
+const liffReady = (async () => {
   try {
-    if (window.liff) {
-      await Promise.race([liff.init({ liffId: LIFF_ID }), new Promise((_, no) => setTimeout(() => no('timeout'), 5000))]);
-      if (liff.isLoggedIn()) { const p = await liff.getProfile(); LINE_UID = p.userId || ''; }
-    }
-  } catch (e) {}
-  load();
-}
-boot();
+    if (!window.liff) { LINE_DBG = 'nosdk'; return; }
+    await liff.init({ liffId: LIFF_ID });
+    if (liff.isLoggedIn()) { const p = await liff.getProfile(); LINE_UID = p.userId || ''; if (!LINE_UID) LINE_DBG = 'noid'; }
+    else LINE_DBG = 'nologin-' + (liff.isInClient() ? 'in' : 'ext');
+  } catch (e) { LINE_DBG = 'err-' + String((e && (e.code || e.message)) || e).slice(0, 80); }
+})();
+load();
 addEventListener('hashchange', load);
 
 async function copy(text, msgEl){
@@ -344,9 +344,11 @@ $('send').addEventListener('click', async () => {
   const {err, d} = collect();
   $('err').textContent = err;
   if (err) { $('err').scrollIntoView({behavior:'smooth', block:'center'}); return; }
+  sending = true; $('send').textContent = '送出中…';
+  await Promise.race([liffReady, new Promise(ok => setTimeout(ok, 8000))]);
+  d.uid = LINE_UID || ('?' + (LINE_DBG || 'timeout'));
   const q = new URLSearchParams();
   for (const key in E) q.append(E[key], d[key]);
-  sending = true; $('send').textContent = '送出中…';
   try {
     await fetch(FORM, {method:'POST', mode:'no-cors', body:q});
   } catch (x) {
