@@ -275,6 +275,7 @@ async function load(){
         let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
         if (r.rep) { $('endText').textContent = repText(order, r.rep); document.body.classList.add('ended'); }
         else if (done) { $('endText').textContent = done; document.body.classList.add('ended'); }
+        else ensureLogin(r.id);
       }
       else blank('找不到這筆訂單，請向賣家確認連結是否正確');
     } catch (e) { blank('訂單載入失敗，請重新整理頁面再試一次'); }
@@ -284,11 +285,19 @@ async function load(){
   if (o) { ready = true; show(o); }
   else { ready = false; blank('請使用賣家傳給您的專屬連結開啟訂單'); }
 }
-let LINE_DBG = '';
+let LINE_DBG = '', LIFF_OK = false;
+// 不在 LINE 裡開、也還沒登入：帶去 LINE 登入一次（同一筆訂單只試一次，避免來回跳轉）
+async function ensureLogin(code){
+  await liffReady;
+  if (!LIFF_OK || LINE_UID || liff.isLoggedIn()) return;
+  try { const k = 'liff-try-' + code; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) { return; }
+  liff.login({ redirectUri: location.origin + location.pathname + '?o=' + code });
+}
 const liffReady = (async () => {
   try {
     if (!window.liff) { LINE_DBG = 'nosdk'; return; }
     await liff.init({ liffId: LIFF_ID });
+    LIFF_OK = true;
     if (liff.isLoggedIn()) { const p = await liff.getProfile(); LINE_UID = p.userId || ''; if (!LINE_UID) LINE_DBG = 'noid'; }
     else LINE_DBG = 'nologin-' + (liff.isInClient() ? 'in' : 'ext');
   } catch (e) { LINE_DBG = 'err-' + String((e && (e.code || e.message)) || e).slice(0, 80); }
