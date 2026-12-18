@@ -164,9 +164,13 @@ body.buy-mode .app{padding-bottom:0}
 .bitem .bfx{display:none;margin-top:10px}
 .bitem.on .bfx{display:block}
 .bitem .bdone{display:block;font-size:12px;color:var(--pine);font-weight:700;margin-top:4px}
-.bitem .bpart{display:none;align-items:flex-start;gap:8px;margin-top:10px;font-size:13px;font-weight:400;color:var(--mute)}
-.bitem.on .bpart{display:flex}
-.bitem .bpart input{width:18px;height:18px;margin-top:1px;accent-color:var(--pine);flex:none}
+.bitem .blines{display:none;margin:8px 0 0 34px}
+.bitem.on.multi .blines{display:block}
+.bitem.on.multi .bi{display:none}
+.bitem .bl{display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:400;margin:7px 0;cursor:pointer}
+.bitem .bl input{width:18px;height:18px;margin-top:1px;accent-color:var(--pine);flex:none}
+.bitem .bl.done{color:var(--mute);cursor:default}
+.bitem .bhint{font-size:12px;color:var(--mute);margin:2px 0 0}
 .buyview .bsend{width:100%;margin-top:10px}
 .buyview .bmsg{text-align:center;color:var(--mute);padding:24px 0;font-size:14px}
 .buyview .bok{color:var(--pine);font-weight:700}
@@ -317,7 +321,9 @@ function renderBuy(){
   $('bCount').textContent = '待下單 ' + BUY.length + ' 筆' + (q ? '，符合 ' + shown.length + ' 筆' : '') + '，已勾 ' + BUY.filter(o => o.on).length + ' 筆';
   if (!BUY.length) { const p = document.createElement('p'); p.className = 'bmsg'; p.textContent = '目前沒有待下單的訂單 🎉'; box.append(p); return; }
   shown.forEach(o => {
-    const card = document.createElement('div'); card.className = 'bitem' + (o.on ? ' on' : '');
+    const lines = o.lines && o.lines.length ? o.lines : [{ t: o.i, o: '' }];
+    const multi = lines.length > 1;
+    const card = document.createElement('div'); card.className = 'bitem' + (o.on ? ' on' : '') + (multi ? ' multi' : '');
     const lab = document.createElement('label');
     const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!o.on;
     const t = document.createElement('div');
@@ -325,17 +331,24 @@ function renderBuy(){
     const i = document.createElement('span'); i.className = 'bi'; i.textContent = o.i;
     const pr = document.createElement('span'); pr.className = 'bp'; pr.textContent = '售價 $' + (o.p || '—');
     t.append(b, i, pr);
-    if (o.st === '部分下單') { const dn = document.createElement('span'); dn.className = 'bdone'; dn.textContent = '已部分下單：' + (o.off || '—') + (o.done ? '，已回報外幣 ' + o.done : '') + '。這次只填剩下那張單的金額。'; t.append(dn); }
+    if (o.st === '部分下單') { const dn = document.createElement('span'); dn.className = 'bdone'; dn.textContent = '已部分下單：' + (o.off || '—') + (o.done ? '，已回報外幣 ' + o.done : '') + '。這次勾剩下買到的商品，金額只填這張單的。'; t.append(dn); }
     lab.append(cb, t);
     const fx = document.createElement('input'); fx.className = 'bfx'; fx.type = 'text'; fx.inputMode = 'decimal'; fx.placeholder = '這筆的外幣金額，例：45.5'; fx.value = o.fx || '';
     fx.addEventListener('input', () => { o.fx = fx.value; });
-    cb.addEventListener('change', () => { o.on = cb.checked; card.classList.toggle('on', o.on); if (o.on) fx.focus(); $('bCount').textContent = '待下單 ' + BUY.length + ' 筆，已勾 ' + BUY.filter(x => x.on).length + ' 筆'; });
-    const pl = document.createElement('label'); pl.className = 'bpart';
-    const pc = document.createElement('input'); pc.type = 'checkbox'; pc.checked = !!o.part;
-    pc.addEventListener('change', () => { o.part = pc.checked; });
-    const pt = document.createElement('span'); pt.textContent = '這筆還有其他商品要在別張官網單買（先標記「部分下單」，之後再回報剩下的）';
-    pl.append(pc, pt);
-    card.append(lab, fx, pl); box.append(card);
+    cb.addEventListener('change', () => { o.on = cb.checked; card.classList.toggle('on', o.on); if (o.on && multi && !o.sel.size) { lines.forEach((ln, k) => { if (!ln.o) o.sel.add(k + 1); }); bl.querySelectorAll('input').forEach(x => { x.checked = o.sel.has(Number(x.value)); }); } if (o.on) fx.focus(); $('bCount').textContent = '待下單 ' + BUY.length + ' 筆，已勾 ' + BUY.filter(x => x.on).length + ' 筆'; });
+    const bl = document.createElement('div'); bl.className = 'blines';
+    if (multi) {
+      const hint = document.createElement('p'); hint.className = 'bhint'; hint.textContent = '勾這張官網單有買到的商品（沒買到的留著，下次再回報）'; bl.append(hint);
+      lines.forEach((ln, k) => {
+        if (ln.o) { const dn = document.createElement('div'); dn.className = 'bl done'; dn.textContent = '✓ ' + ln.t + '（' + ln.o + '）'; bl.append(dn); return; }
+        const lb = document.createElement('label'); lb.className = 'bl';
+        const lc = document.createElement('input'); lc.type = 'checkbox'; lc.value = k + 1; lc.checked = o.sel.has(k + 1);
+        lc.addEventListener('change', () => { if (lc.checked) o.sel.add(k + 1); else o.sel.delete(k + 1); });
+        const lt = document.createElement('span'); lt.textContent = ln.t;
+        lb.append(lc, lt); bl.append(lb);
+      });
+    }
+    card.append(lab, bl, fx); box.append(card);
   });
 }
 async function loadBuy(key){
@@ -345,7 +358,7 @@ async function loadBuy(key){
   try {
     const r = await (await fetch(API + '?buy=' + encodeURIComponent(key))).json();
     if (!r || !r.ok) { $('bList').innerHTML = '<p class="bmsg">連結不正確，請向 Casper 確認採購頁網址</p>'; return; }
-    BUY = r.list.map(o => Object.assign({}, o, { done: o.fx || '', fx: '', on: false, part: false }));
+    BUY = r.list.map(o => Object.assign({}, o, { done: o.fx || '', fx: '', on: false, sel: new Set() }));
     renderBuy();
   } catch (e) { $('bList').innerHTML = '<p class="bmsg">載入失敗，請重新整理頁面</p>'; }
 }
@@ -359,12 +372,17 @@ $('bSend').addEventListener('click', async () => {
   if (!ord) err = '請填官網訂單編號';
   else if (!date) err = '請選官網下單日期';
   else if (!sel.length) err = '請勾選這張官網單包含的訂單';
-  else { const bad = sel.find(o => !(Number(String(o.fx).replace(/[^\d.]/g, '')) > 0)); if (bad) err = bad.id + '（' + (bad.b || bad.l) + '）還沒填外幣金額'; }
+  else {
+    const noLine = sel.find(o => o.lines && o.lines.length > 1 && !o.sel.size);
+    const bad = sel.find(o => !(Number(String(o.fx).replace(/[^\d.]/g, '')) > 0));
+    if (noLine) err = noLine.id + '（' + (noLine.b || noLine.l) + '）請勾這張單買到的商品';
+    else if (bad) err = bad.id + '（' + (bad.b || bad.l) + '）還沒填外幣金額';
+  }
   $('bMsg').textContent = err; $('bMsg').classList.remove('bok');
   if (err) return;
   buying = true; $('bSend').textContent = '送出中…';
   try {
-    const r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ buy: { key: buyKeyNow, ord, date, items: sel.map(o => ({ row: o.row, id: o.id, fx: o.fx, part: !!o.part })) } }) })).json();
+    const r = await (await fetch(API, { method: 'POST', body: JSON.stringify({ buy: { key: buyKeyNow, ord, date, items: sel.map(o => ({ row: o.row, id: o.id, fx: o.fx, lines: o.lines && o.lines.length > 1 ? [...o.sel] : [1] })) } }) })).json();
     if (r && r.ok) {
       $('bMsg').textContent = '✓ 已回報 ' + r.n + ' 筆（官網單 ' + ord + '）' + (r.miss && r.miss.length ? '，找不到：' + r.miss.join('、') : '');
       $('bMsg').classList.add('bok');
