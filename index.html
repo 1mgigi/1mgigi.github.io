@@ -301,16 +301,18 @@ function collect(){
   const v = id => ($(id) ? $(id).value.trim() : '');
   const k = document.querySelector('input[name=inv]:checked').value;
   const iv = k === 'carrier' ? v('invVal').toUpperCase() : v('invVal');
+  const phone = v('phone').replace(/[\s-]/g, '');
   let err = '';
   if (!ready) err = '訂單還沒載入成功，請重新整理頁面';
   else if (!v('name') || !v('phone') || !v('store')) err = '請填寫姓名、手機和取貨門市';
+  else if (!/^09\d{8}$/.test(phone)) err = '手機號碼請填 09 開頭的 10 位數字，例：0912345678';
   else if (!/^\d{5}$/.test(v('last5'))) err = '請填寫匯款帳號末五碼（5 位數字）';
   else if (k === 'carrier' && !/^\/[0-9A-Z.+-]{7}$/.test(iv)) err = '手機條碼為 / 開頭共 8 碼，例：/ABC1234';
   else if (k === 'email' && !/^\S+@\S+\.\S+$/.test(iv)) err = '請填寫正確的 Email';
   else if (k === 'tax' && !/^\d{8}$/.test(iv)) err = '統一編號為 8 位數字';
   const invData = k === 'tax' && v('invMail') ? `${iv}／${v('invMail')}` : iv;
   const ln = order.l || '';
-  const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:v('phone'), store:v('store'), invType:INVNAME[k], invVal:invData, code:order.id || ''};
+  const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:phone, store:v('store'), invType:INVNAME[k], invVal:invData, code:order.id || ''};
   return {err, d};
 }
 let sending = false;
