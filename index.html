@@ -136,6 +136,20 @@ input:focus{border-color:var(--pine);outline:none}
 .btns .alt{background:var(--pine);color:var(--van)}
 .sheet .fields{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
 #link{word-break:break-all;font-size:13px;background:#fff;border-radius:12px;padding:12px;margin-bottom:12px}
+body.seller-mode .hero,body.seller-mode .card,body.seller-mode .thanks,body.seller-mode .dock,body.ended .hero,body.ended .card,body.ended .thanks,body.ended .dock{display:none}
+body.seller-mode .app{padding-bottom:0}
+body.seller-mode #seller{position:static;opacity:1;pointer-events:auto;background:none;display:block}
+body.seller-mode #seller .sheet{transform:none;border-radius:0;max-height:none;width:100%;padding:24px 20px 40px}
+body.seller-mode #seller .grab,body.seller-mode #closeSeller{display:none}
+.endpage{display:none;padding:48px 20px 40px;text-align:center}
+body.ended .endpage{display:block}
+body.ended .app{padding-bottom:0}
+.endpage .check{width:72px;height:72px;border-radius:50%;background:var(--pine);color:var(--van);display:grid;place-items:center;margin:0 auto 14px;font-size:38px;font-weight:700}
+.endpage .script{font-family:"Great Vibes",cursive;font-size:34px;color:var(--pine);line-height:1}
+.endpage h2{font-size:24px;color:var(--cran);margin:6px 0 8px}
+.endpage p{font-size:15px;color:var(--mute)}
+#endText{white-space:pre-wrap;text-align:left;font:15px/1.7 "Source Serif 4","Noto Serif TC",serif;background:#fff;border-radius:14px;padding:16px;margin:20px 0 12px;border-left:4px solid var(--pine)}
+.endpage .redo{background:none;color:var(--mute);font-weight:400;font-size:14px;text-decoration:underline;min-height:40px}
 </style>
 <div class="over" id="out" role="dialog" aria-label="匯款回報">
 <div class="sheet">
@@ -166,6 +180,16 @@ Bath & Body Works 乳液 ×2"></textarea></div>
 <p class="msg" id="linkMsg" aria-live="polite"></p>
 </div>
 </div>
+
+<section class="endpage" id="endpage" aria-live="polite">
+<div class="check" aria-hidden="true">✓</div>
+<p class="script">Thank you</p>
+<h2 class="serif">訂單已送出</h2>
+<p>賣家確認款項後，會寄送電子發票並盡快安排出貨。<br>有任何問題請直接在 LINE 聯絡賣家。</p>
+<pre id="endText"></pre>
+<p>可以截圖這個畫面留存。</p>
+<button type="button" class="redo" id="redo">資料填錯了？重新填寫</button>
+</section>
 
 </div>
 
@@ -216,19 +240,36 @@ function blank(msg){
   $('lineRow').hidden = true; $('discRow').hidden = true;
   $('sub').textContent = '—'; $('ship').textContent = '—'; $('total').textContent = '—';
 }
+function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1)); }
+function finish(){
+  $('out').classList.remove('on');
+  $('endText').textContent = $('outText').textContent;
+  document.body.classList.add('ended');
+  try { localStorage.setItem(sentKey(), $('outText').textContent); } catch (e) {}
+  scrollTo(0, 0);
+}
 async function load(){
   const h = location.hash.slice(1);
-  if (h === 'seller') { $('seller').classList.add('on'); show(DEF); return; }
+  document.body.classList.toggle('seller-mode', h === 'seller');
+  document.body.classList.remove('ended');
+  if (h === 'seller') { $('seller').classList.add('on'); return; }
+  $('seller').classList.remove('on');
   if (/^[A-Za-z0-9]{6}$/.test(h)) {
     ready = false; blank('訂單載入中…');
     try {
       const r = await (await fetch(API + '?id=' + encodeURIComponent(h.toUpperCase()))).json();
-      if (r && r.ok) { show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true; }
+      if (r && r.ok) {
+        show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true;
+        let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
+        if (done) { $('endText').textContent = done; document.body.classList.add('ended'); }
+      }
       else blank('找不到這筆訂單，請向賣家確認連結是否正確');
     } catch (e) { blank('訂單載入失敗，請重新整理頁面再試一次'); }
     return;
   }
-  show(dec(h) || DEF);
+  const o = dec(h);
+  if (o) { ready = true; show(o); }
+  else { ready = false; blank('請使用賣家傳給您的專屬連結開啟訂單'); }
 }
 load();
 addEventListener('hashchange', load);
@@ -298,7 +339,12 @@ $('send').addEventListener('click', async () => {
 電子發票：${d.invType} ${d.invVal}`;
   $('out').classList.add('on');
 });
-$('closeOut').addEventListener('click', () => $('out').classList.remove('on'));
+$('closeOut').addEventListener('click', finish);
+$('redo').addEventListener('click', () => {
+  try { localStorage.removeItem(sentKey()); } catch (e) {}
+  sending = false; $('send').textContent = '送出訂單';
+  document.body.classList.remove('ended'); scrollTo(0, 0);
+});
 
 $('closeSeller').addEventListener('click', () => $('seller').classList.remove('on'));
 let making = false;
@@ -321,7 +367,7 @@ $('gen').addEventListener('click', async () => {
 });
 $('sAmt').addEventListener('input', () => { const a = $('sAmt').value.trim(); $('sPayShow').textContent = a ? money(payOf({a})) : '—'; });
 $('copyLink').addEventListener('click', () => copy($('link').textContent, $('linkMsg')));
-document.querySelectorAll('.over').forEach(o => o.addEventListener('click', e => { if (e.target === o) o.classList.remove('on'); }));
+document.querySelectorAll('.over').forEach(o => o.addEventListener('click', e => { if (e.target !== o) return; if (o.id === 'out') finish(); else if (!document.body.classList.contains('seller-mode')) o.classList.remove('on'); }));
 }
 </script>
 </body>
