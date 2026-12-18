@@ -240,6 +240,9 @@ function blank(msg){
   $('lineRow').hidden = true; $('discRow').hidden = true;
   $('sub').textContent = '—'; $('ship').textContent = '—'; $('total').textContent = '—';
 }
+function repText(o, p){
+  return [`訂單代號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `7-11 門市：${p.st || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
+}
 function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1)); }
 function finish(){
   $('out').classList.remove('on');
@@ -261,7 +264,8 @@ async function load(){
       if (r && r.ok) {
         show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true;
         let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
-        if (done) { $('endText').textContent = done; document.body.classList.add('ended'); }
+        if (r.rep) { $('endText').textContent = repText(order, r.rep); document.body.classList.add('ended'); }
+        else if (done) { $('endText').textContent = done; document.body.classList.add('ended'); }
       }
       else blank('找不到這筆訂單，請向賣家確認連結是否正確');
     } catch (e) { blank('訂單載入失敗，請重新整理頁面再試一次'); }
