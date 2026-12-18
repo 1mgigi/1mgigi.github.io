@@ -173,7 +173,7 @@ Victoria's Secret 內褲 7 件組／XS
 Bath & Body Works 乳液 ×2"></textarea></div>
 <div><label for="sAmt">商品總金額</label><input type="text" id="sAmt" inputmode="numeric" placeholder="1470"></div>
 <div><label for="sShip">寄送方式</label><input type="text" id="sShip" placeholder="賣貨便"></div>
-<div><label>應匯款金額（十位數改由賣貨便貨到付款）</label><p id="sPayShow" style="font-size:22px;font-weight:700;color:var(--cran)">—</p></div>
+<div><label>應匯款金額（零頭由賣貨便貨到付款，零頭不到 20 元就留 100 元）</label><p id="sPayShow" style="font-size:22px;font-weight:700;color:var(--cran)">—</p></div>
 </div>
 <p id="link" hidden></p>
 <div class="btns"><button type="button" class="alt" id="closeSeller">關閉</button><button type="button" id="gen">產生連結</button><button type="button" id="copyLink" hidden>複製連結</button></div>
@@ -220,7 +220,7 @@ const dec = h => { try {
   const m = h.match(/^o-([0-9a-f]+)$/); if (!m) return null; const b = new Uint8Array(m[1].match(/../g).map(x => parseInt(x,16))); return JSON.parse(new TextDecoder().decode(b)); } catch(e) { return null; } };
 
 let order = DEF;
-function payOf(o){ if (o.p) return Number(String(o.p).replace(/[^\d.]/g,'')) || 0; const a = Number(String(o.a).replace(/[^\d.]/g,'')) || 0; return Math.floor(a / 100) * 100; }
+function payOf(o){ if (o.p) return Number(String(o.p).replace(/[^\d.]/g,'')) || 0; const a = Number(String(o.a).replace(/[^\d.]/g,'')) || 0; const rest = a % 100; return Math.max(0, a - (rest < 20 ? rest + 100 : rest)); }
 
 let ready = true;
 function show(o){
