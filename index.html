@@ -193,8 +193,17 @@ Bath & Body Works 乳液 ×2"></textarea></div>
 
 </div>
 
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
 {
+const LIFF_ID = '2013268777-d7qNSReU';
+let LINE_UID = '';
+function urlCode(){
+  const q = new URLSearchParams(location.search);
+  if (q.get('o')) return q.get('o');
+  const st = q.get('liff.state') || '';
+  return new URLSearchParams(st.slice(st.indexOf('?') + 1)).get('o') || '';
+}
 const BASE = location.href.split('#')[0];
 const API = 'https://script.google.com/macros/s/AKfycbyV_GyCYxmmR57c5NapXS_Mocq8nM0dxsH-lBfzNmYQ4oDolAj1IWk8SGzDNHXE9nFX/exec';
 const DEF = {i:"Victoria's Secret 內褲 7 件組／XS", a:'1470', s:'賣貨便', p:''};
@@ -243,7 +252,7 @@ function blank(msg){
 function repText(o, p){
   return [`訂單代號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `7-11 門市：${p.st || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
 }
-function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1)); }
+function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1) || urlCode()); }
 function finish(){
   $('out').classList.remove('on');
   $('endText').textContent = $('outText').textContent;
@@ -252,7 +261,7 @@ function finish(){
   scrollTo(0, 0);
 }
 async function load(){
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1) || urlCode();
   document.body.classList.toggle('seller-mode', h === 'seller');
   document.body.classList.remove('ended');
   if (h === 'seller') { $('seller').classList.add('on'); return; }
@@ -275,7 +284,16 @@ async function load(){
   if (o) { ready = true; show(o); }
   else { ready = false; blank('請使用賣家傳給您的專屬連結開啟訂單'); }
 }
-load();
+async function boot(){
+  try {
+    if (window.liff) {
+      await Promise.race([liff.init({ liffId: LIFF_ID }), new Promise((_, no) => setTimeout(() => no('timeout'), 5000))]);
+      if (liff.isLoggedIn()) { const p = await liff.getProfile(); LINE_UID = p.userId || ''; }
+    }
+  } catch (e) {}
+  load();
+}
+boot();
 addEventListener('hashchange', load);
 
 async function copy(text, msgEl){
@@ -299,7 +317,7 @@ document.querySelectorAll('input[name=inv]').forEach(r => r.addEventListener('ch
 invField();
 
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeR_JA1d_IJiB9-WjUH2taEWctvGfcmYCOW6To3w1vRn40U7A/formResponse';
-const E = {item:'entry.715749650', amt:'entry.710305011', last5:'entry.259426733', name:'entry.1129932314', phone:'entry.2009597744', store:'entry.368477615', invType:'entry.1942819767', invVal:'entry.309767029', code:'entry.239108016'};
+const E = {item:'entry.715749650', amt:'entry.710305011', last5:'entry.259426733', name:'entry.1129932314', phone:'entry.2009597744', store:'entry.368477615', invType:'entry.1942819767', invVal:'entry.309767029', code:'entry.239108016', uid:'entry.762176511'};
 const INVNAME = {carrier:'手機條碼', email:'Email', tax:'公司統編'};
 function collect(){
   const v = id => ($(id) ? $(id).value.trim() : '');
@@ -316,7 +334,7 @@ function collect(){
   else if (k === 'tax' && !/^\d{8}$/.test(iv)) err = '統一編號為 8 位數字';
   const invData = k === 'tax' && v('invMail') ? `${iv}／${v('invMail')}` : iv;
   const ln = order.l || '';
-  const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:phone, store:v('store'), invType:INVNAME[k], invVal:invData, code:order.id || ''};
+  const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:phone, store:v('store'), invType:INVNAME[k], invVal:invData, code:order.id || '', uid:LINE_UID};
   return {err, d};
 }
 let sending = false;
@@ -363,7 +381,7 @@ $('gen').addEventListener('click', async () => {
   try {
     const r = await (await fetch(API, {method:'POST', body:JSON.stringify(o)})).json();
     if (!r || !r.ok) throw new Error('fail');
-    $('link').textContent = BASE + '#' + r.id;
+    $('link').textContent = 'https://liff.line.me/' + LIFF_ID + '?o=' + r.id;
     $('link').hidden = false; $('copyLink').hidden = false;
     $('linkMsg').textContent = '已存入試算表「訂單連結」，代號 ' + r.id;
   } catch (e) {
