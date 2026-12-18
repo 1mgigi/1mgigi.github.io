@@ -143,6 +143,11 @@ body.seller-mode #seller .sheet{transform:none;border-radius:0;max-height:none;w
 body.seller-mode #seller .grab,body.seller-mode #closeSeller{display:none}
 .endpage{display:none;padding:48px 20px 40px;text-align:center}
 body.ended .endpage{display:block}
+body.loading .hero,body.loading .card,body.loading .thanks,body.loading .dock,body.loading .endpage{display:none}
+.loader{display:none;flex-direction:column;align-items:center;gap:14px;padding:120px 20px;color:var(--mute);font-size:15px}
+body.loading .loader{display:flex}
+.loader .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pine);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 body.ended .app{padding-bottom:0}
 .endpage .check{width:72px;height:72px;border-radius:50%;background:var(--pine);color:var(--van);display:grid;place-items:center;margin:0 auto 14px;font-size:38px;font-weight:700}
 .endpage .script{font-family:"Great Vibes",cursive;font-size:34px;color:var(--pine);line-height:1}
@@ -181,6 +186,8 @@ Bath & Body Works 乳液 ×2"></textarea></div>
 </div>
 </div>
 
+<div class="loader" aria-live="polite"><div class="spin" aria-hidden="true"></div><p>訂單載入中…</p></div>
+
 <section class="endpage" id="endpage" aria-live="polite">
 <div class="check" aria-hidden="true">✓</div>
 <p class="script">Thank you</p>
@@ -193,7 +200,7 @@ Bath & Body Works 乳液 ×2"></textarea></div>
 
 </div>
 
-<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script async id="liffsdk" charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js" onload="this.dataset.done=1" onerror="this.dataset.done=1"></script>
 <script>
 {
 const LIFF_ID = '2013268777-d7qNSReU';
@@ -263,22 +270,29 @@ function finish(){
 async function load(){
   const h = location.hash.slice(1) || urlCode();
   document.body.classList.toggle('seller-mode', h === 'seller');
-  document.body.classList.remove('ended');
+  document.body.classList.remove('ended', 'loading');
   if (h === 'seller') { $('seller').classList.add('on'); return; }
   $('seller').classList.remove('on');
   if (/^[A-Za-z0-9]{6}$/.test(h)) {
-    ready = false; blank('訂單載入中…');
+    const id = h.toUpperCase(), ck = 'api-' + id;
+    const apply = r => {
+      show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true;
+      let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
+      if (r.rep) { $('endText').textContent = repText(order, r.rep); document.body.classList.add('ended'); }
+      else if (done) { $('endText').textContent = done; document.body.classList.add('ended'); }
+      else { document.body.classList.remove('ended'); ensureLogin(r.id); }
+    };
+    // 先用這台裝置上次存的資料立刻顯示，再到後台更新
+    let cached = null; try { cached = localStorage.getItem(ck); } catch (e) {}
+    if (cached) { try { apply(JSON.parse(cached)); } catch (e) { cached = null; } }
+    if (!cached) { ready = false; blank('訂單載入中…'); document.body.classList.add('loading'); }
     try {
-      const r = await (await fetch(API + '?id=' + encodeURIComponent(h.toUpperCase()))).json();
-      if (r && r.ok) {
-        show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true;
-        let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
-        if (r.rep) { $('endText').textContent = repText(order, r.rep); document.body.classList.add('ended'); }
-        else if (done) { $('endText').textContent = done; document.body.classList.add('ended'); }
-        else ensureLogin(r.id);
-      }
-      else blank('找不到這筆訂單，請向賣家確認連結是否正確');
-    } catch (e) { blank('訂單載入失敗，請重新整理頁面再試一次'); }
+      const txt = await (await fetch(API + '?id=' + encodeURIComponent(id))).text();
+      const r = JSON.parse(txt);
+      if (r && r.ok) { if (txt !== cached) { try { localStorage.setItem(ck, txt); } catch (e) {} apply(r); } }
+      else { try { localStorage.removeItem(ck); } catch (e) {} blank('找不到這筆訂單，請向賣家確認連結是否正確'); document.body.classList.remove('ended'); }
+    } catch (e) { if (!cached) blank('訂單載入失敗，請重新整理頁面再試一次'); }
+    document.body.classList.remove('loading');
     return;
   }
   const o = dec(h);
@@ -295,6 +309,7 @@ async function ensureLogin(code){
 }
 const liffReady = (async () => {
   try {
+    for (let t = 0; t < 120 && !window.liff && !($('liffsdk') || {dataset:{done:1}}).dataset.done; t++) await new Promise(ok => setTimeout(ok, 50));
     if (!window.liff) { LINE_DBG = 'nosdk'; return; }
     await liff.init({ liffId: LIFF_ID });
     LIFF_OK = true;
