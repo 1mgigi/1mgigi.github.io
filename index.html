@@ -24,6 +24,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pine);outline-o
 </style>
 </head>
 <body>
+<script>if (/[?&](o|liff\.state)=|#[A-Za-z0-9]{6}$/.test(location.href)) document.body.classList.add('loading');</script>
 <div class="app">
 
 <style>
@@ -317,7 +318,9 @@ const liffReady = (async () => {
     else LINE_DBG = 'nologin-' + (liff.isInClient() ? 'in' : 'ext');
   } catch (e) { LINE_DBG = 'err-' + String((e && (e.code || e.message)) || e).slice(0, 80); }
 })();
-load();
+// 從 LINE 打開時，網址先帶 liff.state，LIFF 初始化後才換成正式網址：等它換好再載入，避免查兩次
+if (new URLSearchParams(location.search).has('liff.state')) { document.body.classList.add('loading'); liffReady.then(() => load()); }
+else load();
 addEventListener('hashchange', load);
 addEventListener('pageshow', e => { if (e.persisted) load(); });
 
