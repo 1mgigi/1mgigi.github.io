@@ -304,6 +304,7 @@ const liffReady = (async () => {
 })();
 load();
 addEventListener('hashchange', load);
+addEventListener('pageshow', e => { if (e.persisted) load(); });
 
 async function copy(text, msgEl){
   try { await navigator.clipboard.writeText(text); msgEl.textContent = '已複製'; }
