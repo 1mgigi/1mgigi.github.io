@@ -95,6 +95,13 @@ input:focus{border-color:var(--pine);outline:none}
 .seg label:has(input:focus-visible){outline:3px solid var(--cran)}
 #invFields{display:flex;flex-direction:column;gap:14px}
 .err{color:var(--cran);font-size:14px;min-height:20px}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.shots:empty{display:none}
+.shot{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot button{position:absolute;top:4px;right:4px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(42,47,24,.7);color:#fff;font-size:16px;line-height:28px}
+.addshot{display:flex;align-items:center;justify-content:center;height:50px;margin:8px 0 0;border:1.5px dashed var(--pine);border-radius:14px;background:#fff;color:var(--pine);font-weight:700;cursor:pointer}
+.hint{font-size:13px;color:var(--mute,#8A8670);margin-top:6px}
 .thanks{text-align:center;font-family:"Great Vibes",cursive;font-size:30px;color:var(--cran);margin:26px 0 6px}
 .dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);z-index:5;background:rgba(242,236,220,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .dock button{width:100%;min-height:54px;font-size:17px;letter-spacing:.06em}
@@ -107,6 +114,11 @@ input:focus{border-color:var(--pine);outline:none}
 <div><label for="phone">手機號碼</label><input type="tel" id="phone" autocomplete="tel" placeholder="09xxxxxxxx"></div>
 <div><label for="store">7-11 取貨門市</label><input type="text" id="store" placeholder="門市名稱或店號"></div>
 <div><label for="last5">匯款帳號末五碼</label><input type="text" id="last5" inputmode="numeric" maxlength="5"></div>
+<div><span class="lbl">匯款截圖</span>
+<div class="shots" id="shots"></div>
+<label class="addshot" for="shotIn">＋ 上傳匯款截圖</label>
+<input type="file" id="shotIn" accept="image/*" multiple hidden>
+<p class="hint">可以上傳多張，例如分兩次匯款</p></div>
 <div>
 <span class="lbl">電子發票要怎麼給您？</span>
 <div class="seg" role="radiogroup" aria-label="電子發票">
@@ -477,6 +489,52 @@ invField();
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeR_JA1d_IJiB9-WjUH2taEWctvGfcmYCOW6To3w1vRn40U7A/formResponse';
 const E = {item:'entry.715749650', amt:'entry.710305011', last5:'entry.259426733', name:'entry.1129932314', phone:'entry.2009597744', store:'entry.368477615', invType:'entry.1942819767', invVal:'entry.309767029', code:'entry.239108016', uid:'entry.762176511'};
 const INVNAME = {carrier:'手機條碼', email:'Email', tax:'公司統編'};
+// 匯款截圖：先在手機上縮小成 JPEG，送出時再上傳
+const SHOT_MAX = 6;
+let shots = [];
+function shrink(file){
+  return new Promise((ok, no) => {
+    const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight));
+      const c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); ok(c.toDataURL('image/jpeg', 0.82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(u); no(new Error('bad')); };
+    im.src = u;
+  });
+}
+function drawShots(){
+  $('shots').innerHTML = '';
+  shots.forEach((x, i) => {
+    const d = document.createElement('div'); d.className = 'shot';
+    d.innerHTML = '<img alt="匯款截圖 ' + (i + 1) + '"><button type="button" aria-label="移除這張">×</button>';
+    d.querySelector('img').src = x.data;
+    d.querySelector('button').addEventListener('click', () => { shots.splice(i, 1); drawShots(); });
+    $('shots').appendChild(d);
+  });
+  $('shotIn').previousElementSibling.textContent = shots.length ? '＋ 再加一張' : '＋ 上傳匯款截圖';
+}
+$('shotIn').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  for (const f of files) {
+    if (shots.length >= SHOT_MAX) { $('err').textContent = '最多上傳 ' + SHOT_MAX + ' 張'; break; }
+    try { shots.push({data: await shrink(f), done: false}); $('err').textContent = ''; }
+    catch (x) { $('err').textContent = '有一張圖片讀不到，請改傳手機截圖（JPG 或 PNG）'; }
+  }
+  drawShots();
+});
+async function uploadShots(code){
+  for (let i = 0; i < shots.length; i++) {
+    if (shots[i].done) continue;
+    $('send').textContent = '上傳截圖中 ' + (i + 1) + '/' + shots.length + '…';
+    const r = await (await fetch(API, {method:'POST', body:JSON.stringify({shot:{code, data:shots[i].data}})})).json();
+    if (!r || !r.ok) throw new Error((r && r.err) || 'fail');
+    shots[i].done = true;
+  }
+}
 function collect(){
   const v = id => ($(id) ? $(id).value.trim() : '');
   const k = document.querySelector('input[name=inv]:checked').value;
@@ -487,6 +545,7 @@ function collect(){
   else if (!v('name') || !v('phone') || !v('store')) err = '請填寫姓名、手機和取貨門市';
   else if (!/^09\d{8}$/.test(phone)) err = '手機號碼請填 09 開頭的 10 位數字，例：0912345678';
   else if (!/^\d{5}$/.test(v('last5'))) err = '請填寫匯款帳號末五碼（5 位數字）';
+  else if (!shots.length) err = '請上傳匯款截圖';
   else if (k === 'carrier' && !/^\/[0-9A-Z.+-]{7}$/.test(iv)) err = '手機條碼為 / 開頭共 8 碼，例：/ABC1234';
   else if (k === 'email' && !/^\S+@\S+\.\S+$/.test(iv)) err = '請填寫正確的 Email';
   else if (k === 'tax' && !/^\d{8}$/.test(iv)) err = '統一編號為 8 位數字';
@@ -505,6 +564,12 @@ $('send').addEventListener('click', async () => {
   sending = true; $('send').textContent = '送出中…';
   await Promise.race([liffReady, new Promise(ok => setTimeout(ok, 8000))]);
   d.uid = LINE_UID || ('?' + (LINE_DBG || 'timeout'));
+  try { await uploadShots(d.code); }
+  catch (x) {
+    $('err').textContent = '匯款截圖上傳失敗，請確認網路後再按一次送出';
+    sending = false; $('send').textContent = '送出訂單'; return;
+  }
+  $('send').textContent = '送出中…';
   const q = new URLSearchParams();
   for (const key in E) q.append(E[key], d[key]);
   try {
@@ -517,6 +582,7 @@ $('send').addEventListener('click', async () => {
   $('outText').textContent = (d.code ? `訂單代號：${d.code}\n` : '') + `商品：${d.item}
 匯款金額：${d.amt}
 匯款末五碼：${d.last5}
+匯款截圖：${shots.length} 張
 收件人：${d.name}
 電話：${d.phone}
 7-11 門市：${d.store}
