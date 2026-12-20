@@ -554,6 +554,38 @@ function collect(){
   const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:phone, store:v('store'), invType:INVNAME[k], invVal:invData, code:order.id || '', uid:LINE_UID};
   return {err, d};
 }
+// 送出後，由客人自己的 LINE 把「訂單已成立」圖卡傳進 1mgigi 聊天室（不佔官方帳號的推播額度）
+function cardOf(d){
+  const s = v => { v = String(v == null ? '' : v).trim(); return v || '—'; };
+  const row = (k, v, bold) => ({type:'box', layout:'baseline', spacing:'md', contents:[
+    {type:'text', text:k, size:'sm', color:'#8A8670', flex:3},
+    {type:'text', text:s(v), size:'sm', color:bold ? '#7E2625' : '#2A2F18', weight:bold ? 'bold' : 'regular', flex:5, wrap:true}]});
+  const num = n => Number(String(n).replace(/[^\d.]/g,'')) || 0, off = num(order.a) - payOf(order);
+  const rows = [row('訂單代號', d.code), row('商品金額', money(order.a)), row('已匯款', d.amt, true)];
+  if (off > 0) rows.push(row('賣貨便取貨付款', money(off)));
+  rows.push(row('取件門市', d.store), row('電子發票', d.invType + ' ' + d.invVal));
+  return {type:'flex', altText:'✓ 1mgigi 訂單已成立（' + s(d.code) + '）', contents:{
+    type:'bubble', size:'mega',
+    header:{type:'box', layout:'vertical', backgroundColor:'#7E2625', paddingAll:'16px', contents:[
+      {type:'text', text:'1mgigi', size:'xs', color:'#F2ECDC', weight:'bold'},
+      {type:'text', text:'✓ 訂單已成立', size:'xl', color:'#FFFFFF', weight:'bold', margin:'sm'},
+      {type:'text', text:'已送出訂單資料', size:'sm', color:'#F2ECDC', margin:'xs'}]},
+    body:{type:'box', layout:'vertical', backgroundColor:'#FBF8F0', contents:[
+      {type:'text', text:s(order.i).slice(0, 500), size:'md', weight:'bold', color:'#2A2F18', wrap:true},
+      {type:'separator', margin:'lg', color:'#DDD5BF'},
+      {type:'box', layout:'vertical', margin:'lg', spacing:'sm', contents:rows},
+      {type:'text', text:'賣家確認款項後，會寄送電子發票並盡快安排出貨。有任何問題直接在這裡留言即可。', size:'xs', color:'#6D6F4C', wrap:true, margin:'lg'}]},
+    footer:{type:'box', layout:'vertical', backgroundColor:'#FBF8F0', contents:[
+      {type:'button', style:'primary', color:'#7E2625', height:'sm', action:{type:'uri', label:'查看訂單明細', uri:'https://liff.line.me/' + LIFF_ID + '?o=' + d.code}}]}}};
+}
+async function sendCard(d){
+  try {
+    if (!LIFF_OK || !d.code || !liff.isInClient()) return;
+    await liff.sendMessages([cardOf(d)]);
+  } catch (e) {
+    try { await liff.sendMessages([{type:'text', text:'✓ 1mgigi 訂單已送出（' + d.code + '）\n' + d.item + '\n已匯款：' + d.amt}]); } catch (x) {}
+  }
+}
 let sending = false;
 $('f').addEventListener('submit', e => { e.preventDefault(); $('err').textContent = collect().err; });
 $('send').addEventListener('click', async () => {
@@ -579,6 +611,7 @@ $('send').addEventListener('click', async () => {
     sending = false; $('send').textContent = '送出訂單'; return;
   }
   $('send').textContent = '已送出';
+  await sendCard(d);
   $('outText').textContent = (d.code ? `訂單代號：${d.code}\n` : '') + `商品：${d.item}
 匯款金額：${d.amt}
 匯款末五碼：${d.last5}
