@@ -587,6 +587,37 @@ async function sendCard(d){
     try { await liff.sendMessages([{type:'text', text:'✓ 1mgigi 訂單已送出（' + d.code + '）\n' + d.item + '\n已匯款：' + d.amt}]); } catch (x) {}
   }
 }
+// 表單用 no-cors 送出，讀不到結果：改向後台查這筆訂單的回報資料，內容相符才算寫入
+// 後台回傳的姓名、電話、發票有用 * 遮住部分內容，* 視為任意字
+const norm = v => String(v == null ? '' : v).replace(/\s+/g, ' ').trim();
+function same(masked, full){
+  const re = norm(masked).split(/\*+/).map(x => x.replace(/[.+?^${}()|[\]\\\/]/g, '\\$&')).join('.*');
+  return new RegExp('^' + re + '$', 'i').test(norm(full));
+}
+// 末五碼一定要相符；其他欄位後台沒回傳就略過
+function matches(p, d){
+  const opt = (m, full) => !norm(m) || same(m, full);
+  return !!p && !!norm(p.l5) && same(p.l5, d.last5) && opt(p.ph, d.phone) && opt(p.n, d.name) && opt(p.st, d.store) && opt(p.it, d.invType) && opt(p.iv, d.invVal);
+}
+// 'yes' 已寫入、'no' 後台查得到訂單但沒有這次的資料、'unknown' 查不到後台
+async function checkSaved(d, waits){
+  let last = 'unknown';
+  for (const ms of waits) {
+    await new Promise(ok => setTimeout(ok, ms));
+    const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+    try {
+      const r = await (await fetch(API + '?id=' + encodeURIComponent(d.code) + '&x=' + Date.now(), {signal:c.signal})).json();
+      if (r && r.ok) { if (matches(r.rep, d)) return 'yes'; last = 'no'; } else last = 'unknown';
+    } catch (e) { last = 'unknown'; }
+    clearTimeout(t);
+  }
+  return last;
+}
+let unsure = false;
+function sendFail(msg){
+  $('err').textContent = msg; $('err').scrollIntoView({behavior:'smooth', block:'center'});
+  sending = false; $('send').textContent = '再試一次';
+}
 let sending = false;
 $('f').addEventListener('submit', e => { e.preventDefault(); $('err').textContent = collect().err; });
 $('send').addEventListener('click', async () => {
@@ -603,14 +634,25 @@ $('send').addEventListener('click', async () => {
     sending = false; $('send').textContent = '送出訂單'; return;
   }
   $('send').textContent = '送出中…';
-  const q = new URLSearchParams();
-  for (const key in E) q.append(E[key], d[key]);
-  try {
-    await fetch(FORM, {method:'POST', mode:'no-cors', body:q});
-  } catch (x) {
-    $('err').textContent = '網路好像有問題，請稍後再按一次送出';
-    sending = false; $('send').textContent = '送出訂單'; return;
+  // 上次沒確認到的，先查有沒有晚到，避免重複送出
+  let saved = unsure ? await checkSaved(d, [0]) : 'no';
+  if (saved === 'unknown') { sendFail('目前無法確認訂單是否送達，請稍後再按一次。請不要重複匯款。'); return; }
+  if (saved !== 'yes') {
+    const q = new URLSearchParams();
+    for (const key in E) q.append(E[key], d[key]);
+    try {
+      await fetch(FORM, {method:'POST', mode:'no-cors', body:q});
+    } catch (x) { unsure = true; sendFail('網路好像有問題，請稍後再按一次送出'); return; }
+    if (!d.code) { sendFail('這個舊連結無法自動確認是否送達，請截圖並用 LINE 聯絡賣家確認，不要重複匯款。'); return; }
+    $('send').textContent = '確認中…';
+    saved = await checkSaved(d, [1500, 2000, 3000, 4000, 5000]);
   }
+  if (saved !== 'yes') {
+    unsure = true;
+    sendFail(saved === 'no' ? '還沒收到您的訂單資料，請再按一次。若還是不行，請截圖並用 LINE 聯絡賣家，不要重複匯款。' : '目前無法確認訂單是否送達，請稍後再按一次。請不要重複匯款。');
+    return;
+  }
+  unsure = false;
   $('send').textContent = '已送出';
   await sendCard(d);
   $('outText').textContent = (d.code ? `訂單代號：${d.code}\n` : '') + `商品：${d.item}
