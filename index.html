@@ -408,6 +408,7 @@ $('bSend').addEventListener('click', async () => {
   } catch (e) { $('bMsg').textContent = '網路好像有問題，請再按一次送出'; }
   buying = false; $('bSend').textContent = '送出採購回報';
 });
+const VOID_MSG = '這個連結已經失效，請用賣家最新傳給您的連結，或直接用 LINE 詢問賣家';
 async function load(){
   const bk = buyKey();
   document.body.classList.toggle('buy-mode', !!bk);
@@ -434,7 +435,7 @@ async function load(){
       const txt = await (await fetch(API + '?id=' + encodeURIComponent(id))).text();
       const r = JSON.parse(txt);
       if (r && r.ok) { if (txt !== cached) { try { localStorage.setItem(ck, txt); } catch (e) {} apply(r); } }
-      else { try { localStorage.removeItem(ck); } catch (e) {} blank('找不到這筆訂單，請向賣家確認連結是否正確'); document.body.classList.remove('ended'); }
+      else { try { localStorage.removeItem(ck); } catch (e) {} ready = false; blank(r && r.err === 'void' ? VOID_MSG : '找不到這筆訂單，請向賣家確認連結是否正確'); document.body.classList.remove('ended'); }
     } catch (e) { if (!cached) blank('訂單載入失敗，請重新整理頁面再試一次'); }
     document.body.classList.remove('loading');
     return;
@@ -607,7 +608,7 @@ async function checkSaved(d, waits){
     const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
     try {
       const r = await (await fetch(API + '?id=' + encodeURIComponent(d.code) + '&x=' + Date.now(), {signal:c.signal})).json();
-      if (r && r.ok) { if (matches(r.rep, d)) return 'yes'; last = 'no'; } else last = 'unknown';
+      if (r && r.ok) { if (matches(r.rep, d)) return 'yes'; last = 'no'; } else if (r && r.err === 'void') return 'void'; else last = 'unknown';
     } catch (e) { last = 'unknown'; }
     clearTimeout(t);
   }
@@ -628,6 +629,8 @@ $('send').addEventListener('click', async () => {
   sending = true; $('send').textContent = '送出中…';
   await Promise.race([liffReady, new Promise(ok => setTimeout(ok, 8000))]);
   d.uid = LINE_UID || ('?' + (LINE_DBG || 'timeout'));
+  // 填到一半賣家作廢了這個連結：不要送出（查不到後台就照常送）
+  if (d.code && await checkSaved(d, [0]) === 'void') { sendFail(VOID_MSG); return; }
   try { await uploadShots(d.code); }
   catch (x) {
     $('err').textContent = '匯款截圖上傳失敗，請確認網路後再按一次送出';
@@ -636,6 +639,7 @@ $('send').addEventListener('click', async () => {
   $('send').textContent = '送出中…';
   // 上次沒確認到的，先查有沒有晚到，避免重複送出
   let saved = unsure ? await checkSaved(d, [0]) : 'no';
+  if (saved === 'void') { sendFail(VOID_MSG); return; }
   if (saved === 'unknown') { sendFail('目前無法確認訂單是否送達，請稍後再按一次。請不要重複匯款。'); return; }
   if (saved !== 'yes') {
     const q = new URLSearchParams();
