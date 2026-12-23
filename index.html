@@ -157,6 +157,7 @@ body.seller-mode #seller .sheet{transform:none;border-radius:0;max-height:none;w
 body.seller-mode #seller .grab,body.seller-mode #closeSeller{display:none}
 .endpage{display:none;padding:48px 20px 40px;text-align:center}
 body.ended .endpage{display:block}
+body.voided .bank,body.voided .ord .r,body.voided .card:has(#f),body.voided .thanks,body.voided .dock,body.voided .steps{display:none}
 /* 採購頁 #buy=金鑰 */
 .buyview{display:none;padding:24px 18px 48px}
 body.buy-mode .buyview{display:block}
@@ -415,7 +416,7 @@ async function load(){
   if (bk) { document.body.classList.remove('ended', 'loading', 'seller-mode'); loadBuy(bk); return; }
   const h = location.hash.slice(1) || urlCode();
   document.body.classList.toggle('seller-mode', h === 'seller');
-  document.body.classList.remove('ended', 'loading');
+  document.body.classList.remove('ended', 'loading', 'voided');
   if (h === 'seller') { $('seller').classList.add('on'); return; }
   $('seller').classList.remove('on');
   if (/^[A-Za-z0-9]{6}$/.test(h)) {
@@ -435,7 +436,7 @@ async function load(){
       const txt = await (await fetch(API + '?id=' + encodeURIComponent(id))).text();
       const r = JSON.parse(txt);
       if (r && r.ok) { if (txt !== cached) { try { localStorage.setItem(ck, txt); } catch (e) {} apply(r); } }
-      else { try { localStorage.removeItem(ck); } catch (e) {} ready = false; blank(r && r.err === 'void' ? VOID_MSG : '找不到這筆訂單，請向賣家確認連結是否正確'); document.body.classList.remove('ended'); }
+      else { try { localStorage.removeItem(ck); } catch (e) {} ready = false; document.body.classList.toggle('voided', !!r && r.err === 'void'); blank(r && r.err === 'void' ? VOID_MSG : '找不到這筆訂單，請向賣家確認連結是否正確'); document.body.classList.remove('ended'); }
     } catch (e) { if (!cached) blank('訂單載入失敗，請重新整理頁面再試一次'); }
     document.body.classList.remove('loading');
     return;
