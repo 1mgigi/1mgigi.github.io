@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2A2F18">
+<meta name="theme-color" content="#c9ebe7">
 <title>1mgigi 訂單確認</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700&family=Great+Vibes&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700;8..60,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.jpg">
 <style>
-:root{color-scheme:light;--cran:#7E2625;--van:#F2ECDC;--pine:#868859;--night:#2A2F18;--card:#fbf8f0;--ink:#2A2F18;--mute:#6d6f4c;--line:#ddd5bf}
+:root{color-scheme:light;--cran:#8a1f2b;--van:#fbfcfb;--pine:#2c6660;--night:#18231f;--card:#fff;--ink:#18231f;--mute:#5d6c67;--line:#e2e9e7;--mint:#e3f3f0;--tf:"Source Serif 4","Noto Serif TC","Songti TC",serif}
 *{box-sizing:border-box;min-width:0;margin:0}
-body{background:#1f2311;color:var(--ink);font:16px/1.6 "Source Serif 4","Noto Serif TC",serif;overflow-x:clip}
-.app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--van);position:relative;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.serif{font-family:"Source Serif 4","Noto Serif TC",serif;font-weight:700}
-.card{background:var(--card);border-radius:20px;margin:14px 16px 0;padding:20px;box-shadow:0 1px 0 var(--line),0 12px 28px -22px rgba(42,47,24,.6)}
-.card h2{font-size:19px;color:var(--cran);line-height:1.3}
-.card .sub{font-size:14px;color:var(--mute);margin:2px 0 4px}
-button{font:inherit;font-weight:700;border:0;border-radius:14px;min-height:48px;padding:0 18px;cursor:pointer;background:var(--cran);color:var(--van);transition:transform .12s}
-button:active{transform:scale(.97)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--pine);outline-offset:2px}
+html{-webkit-text-size-adjust:100%}
+body{background:#cfe9e5;color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word}
+.app{max-width:480px;min-height:100vh;margin:0 auto;background:var(--van);position:relative;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+.serif{font-family:var(--tf);font-weight:600}
+.card{margin:36px 20px 0}
+.card h2{font-size:23px;line-height:1.35}
+.card .sub{font-size:15px;color:var(--mute);margin:4px 0 0}
+button{font:inherit;font-weight:600;border:0;border-radius:99px;min-height:50px;padding:0 20px;cursor:pointer;background:var(--ink);color:#fff;transition:transform .12s;touch-action:manipulation}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible{outline:3px solid #7cc0b8;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -28,87 +30,83 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--pine);outline-o
 <div class="app">
 
 <style>
-.bar{position:sticky;top:0;z-index:5;background:var(--night);color:var(--van);display:flex;align-items:center;justify-content:center;gap:10px;padding:calc(22px + env(safe-area-inset-top)) 16px 6px}
-.bar svg{width:40px;flex:none}
-.bar b{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:32px;line-height:1.1;color:var(--van)}
-.hero{background:var(--night) radial-gradient(circle,rgba(242,236,220,.3) 1.3px,transparent 1.8px) 0 0/26px 26px;color:var(--van);padding:26px 20px 30px;text-align:center}
-.hero h1{font-size:28px}
-.steps{display:flex;justify-content:center;gap:6px;margin-top:16px;flex-wrap:wrap}
-.steps span{font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid rgba(201,203,147,.5);color:#e6e2c8}
+.bar{height:264px;background:#bfe4df url(hero.jpg) 50% 42%/cover;margin-bottom:-28px}
+.bar b{position:absolute;opacity:0;pointer-events:none}
+.hero{position:relative;background:var(--van);border-radius:28px 28px 0 0;padding:28px 20px 0}
+.hero h1{font-size:30px;line-height:1.3}
+.hero p{font-size:15px;color:var(--mute);margin-top:6px}
 </style>
-<header class="bar">
-<svg viewBox="0 0 140 110" aria-hidden="true">
-<rect x="22" y="44" width="96" height="60" rx="8" fill="#7E2625"/>
-<rect x="16" y="34" width="108" height="20" rx="6" fill="#933231"/>
-<rect x="63" y="34" width="14" height="70" fill="#F2ECDC"/>
-<path d="M70 36c-10-20-36-26-38-12-2 12 22 14 38 12z" fill="#868859"/>
-<path d="M70 36c10-20 36-26 38-12 2 12-22 14-38 12z" fill="#868859"/>
-<circle cx="70" cy="36" r="7" fill="#F2ECDC"/>
-</svg>
-<b>1mgigi</b>
-</header>
+<header class="bar" role="img" aria-label="1mgigi"></header>
 <section class="hero">
 <h1 class="serif">感謝您的購買</h1>
-<div class="steps"><span>確認訂單</span><span>匯款</span><span>填寫資料</span><span>傳給賣家</span></div>
+<p>確認訂單、匯款，再把資料填好送出就完成了。</p>
 </section>
 
 <style>
-.ord{margin-top:-14px;position:relative}
-.ord .lab{font-size:13px;color:var(--mute)}
-.ord .item{font-size:19px;font-weight:700;line-height:1.5;margin:2px 0 12px;white-space:pre-line}
-textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);resize:vertical}
+.ord{margin-top:22px;background:linear-gradient(150deg,#d6f0ec,#b9e1dc);border-radius:24px;padding:20px 20px 18px}
+.ord .lab{font-size:14px;color:#33524d}
+.ord .item{font-size:17px;font-weight:600;line-height:1.55;margin:4px 0 14px;white-space:pre-line}
+textarea{width:100%;font:inherit;font-size:16px;line-height:1.6;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);resize:vertical}
 textarea:focus{border-color:var(--pine);outline:none}
-.ord .r{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
-.ord .tot{align-items:baseline;font-weight:700}.ord .tot b{font-family:"Source Serif 4","Noto Serif TC",serif;font-weight:900;font-size:32px;color:var(--cran);line-height:1}
-.bank{background:var(--pine);color:var(--van)}
-.bank .lab{font-size:14px;opacity:.9}
-.bank .acct{font-family:"Source Serif 4","Noto Serif TC",serif;font-size:27px;letter-spacing:.05em;line-height:1.3;margin:2px 0 14px}
-.bank button{width:100%;background:var(--night)}
-.msg{font-size:13px;color:var(--mute);min-height:18px;text-align:center;margin-top:6px}
-.bank .msg{color:var(--van)}
+.ord .r{display:flex;justify-content:space-between;gap:16px;padding:5px 0;font-size:15px;color:#27403b}
+.ord .r span:last-child,.ord .r b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.ord .r b{font-weight:600}
+.ord .r span:first-child{flex:none}
+body.voided .hero p{display:none}
+.ord .tot{align-items:baseline;margin-top:12px;padding-top:14px;border-top:1px solid rgba(24,35,31,.14);font-size:16px;font-weight:600;color:var(--ink)}
+.ord .tot b{font-family:var(--tf);font-weight:500;font-size:44px;line-height:1}
+.bank{margin-top:12px;background:#ecf3f1;border-radius:24px;padding:20px}
+.bank .lab{font-size:14px;color:#465a54}
+.bank .acct{font:500 28px/1.3 var(--tf);letter-spacing:.05em;margin:4px 0 16px;font-variant-numeric:tabular-nums}
+.bank button{width:100%;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #c4d6d1}
+.msg{font-size:14px;color:var(--mute);text-align:center;margin-top:8px}.msg:empty{display:none}
+.bank .msg{color:var(--pine)}
 </style>
 <section class="card ord" aria-label="訂單明細">
 <p class="lab">您的訂單</p>
 <p class="item" id="item"></p>
-<div class="r" id="lineRow" hidden><span>Line名稱</span><b id="lineName"></b></div>
+<div class="r" id="lineRow" hidden><span>LINE 名稱</span><b id="lineName"></b></div>
 <div class="r"><span>商品總金額</span><span id="sub"></span></div>
 <div class="r"><span>寄送方式</span><span id="ship"></span></div>
-<div class="r" id="discRow" hidden><span>賣貨便貨到付款</span><span id="disc"></span></div>
+<div class="r" id="discRow" hidden><span>賣貨便取貨時付</span><span id="disc"></span></div>
 <div class="r tot"><span>應匯款金額</span><b id="total"></b></div>
 </section>
 <section class="card bank" aria-label="匯款帳戶">
-<p class="lab">822 中國信託・匯款帳號</p>
-<p class="acct">495540526280</p>
+<p class="lab">匯款帳號　822 中國信託</p>
+<p class="acct" aria-label="495540526280">4955 4052 6280</p>
 <button id="copyAcct" type="button">複製帳號</button>
 <p class="msg" id="acctMsg" aria-live="polite"></p>
 </section>
 
 <style>
-form{display:flex;flex-direction:column;gap:14px;margin-top:14px}
-label,.lbl{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:16px;height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
+form{display:flex;flex-direction:column;gap:20px;margin-top:20px}
+label,.lbl{display:block;font-size:15px;font-weight:600;margin-bottom:7px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:inherit;font-size:17px;height:54px;padding:0 16px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);-webkit-appearance:none;appearance:none}
+input::placeholder{color:#6f7f7a;opacity:1}
 input:focus{border-color:var(--pine);outline:none}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.seg label{margin:0;text-align:center;border:1.5px solid var(--line);border-radius:14px;height:48px;display:grid;place-items:center;font-size:15px;cursor:pointer;background:#fff;position:relative}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#eaf1ef;border-radius:99px;padding:4px}
+.seg label{margin:0;text-align:center;border-radius:99px;height:46px;display:grid;place-items:center;font-size:15px;font-weight:400;cursor:pointer;position:relative}
 .seg input{position:absolute;opacity:0}
-.seg label:has(input:checked){border-color:var(--pine);background:var(--pine);color:var(--van);font-weight:700}
-.seg label:has(input:focus-visible){outline:3px solid var(--cran)}
-#invFields{display:flex;flex-direction:column;gap:14px}
-.err{color:var(--cran);font-size:14px;min-height:20px}
+.seg label:has(input:checked){background:var(--ink);color:#fff;font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid #7cc0b8}
+#invFields{display:flex;flex-direction:column;gap:20px}#invFields:empty{display:none}
+.err{color:var(--cran);font-size:15px;font-weight:600;background:#f9e9ea;border-radius:16px;padding:12px 16px}.err:empty{display:none}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .shots:empty{display:none}
-.shot{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1.5px solid var(--line);background:#fff}
+.shot{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#eaf1ef}
 .shot img{width:100%;height:100%;object-fit:cover;display:block}
-.shot button{position:absolute;top:4px;right:4px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;border:0;background:rgba(42,47,24,.7);color:#fff;font-size:16px;line-height:28px}
-.addshot{display:flex;align-items:center;justify-content:center;height:50px;margin:8px 0 0;border:1.5px dashed var(--pine);border-radius:14px;background:#fff;color:var(--pine);font-weight:700;cursor:pointer}
-.hint{font-size:13px;color:var(--mute,#8A8670);margin-top:6px}
-.thanks{text-align:center;font-family:"Great Vibes",cursive;font-size:30px;color:var(--cran);margin:26px 0 6px}
-.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);z-index:5;background:rgba(242,236,220,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
-.dock button{width:100%;min-height:54px;font-size:17px;letter-spacing:.06em}
+.shot button{position:absolute;top:0;right:0;width:44px;height:44px;min-height:0;padding:0;background:none;display:grid;place-items:center;font-size:0}
+.shot button::after{content:"×";width:26px;height:26px;border-radius:50%;background:rgba(24,35,31,.78);color:#fff;font-size:17px;line-height:25px}
+.addshot{display:flex;align-items:center;justify-content:center;height:54px;margin:0;border-radius:16px;background:var(--mint);color:var(--ink);font-weight:600;cursor:pointer}
+.shots:not(:empty)+.addshot{margin-top:8px}
+.hint{font-size:14px;color:var(--mute);margin-top:7px}
+.thanks{display:none}
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(100%,480px);z-index:5;background:linear-gradient(rgba(251,252,251,0),var(--van) 26%);padding:22px 20px calc(14px + env(safe-area-inset-bottom))}
+.dock button{width:100%;min-height:60px;font-size:17px;padding:0 60px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat right 22px center;box-shadow:0 10px 24px -12px rgba(24,35,31,.55)}
 </style>
 <section class="card" aria-label="匯款回報">
-<h2 class="serif">匯款後請填寫</h2>
-<p class="sub">收件資料與電子發票寄送方式</p>
+<h2 class="serif">匯款後，請填收件資料</h2>
 <form id="f" novalidate>
 <div><label for="name">收件人姓名</label><input type="text" id="name" autocomplete="name"></div>
 <div><label for="phone">手機號碼</label><input type="tel" id="phone" autocomplete="tel" placeholder="09xxxxxxxx"></div>
@@ -136,16 +134,13 @@ input:focus{border-color:var(--pine);outline:none}
 <div class="dock"><button type="button" id="send">送出訂單</button></div>
 
 <style>
-.over{position:fixed;inset:0;z-index:10;background:rgba(42,47,24,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.over{position:fixed;inset:0;z-index:10;background:rgba(24,35,31,.45);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
 .over.on{opacity:1;pointer-events:auto}
-.sheet{background:var(--van);border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));width:min(100%,480px);max-height:88vh;overflow:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet{background:var(--van);border-radius:26px 26px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));width:min(100%,480px);max-height:88vh;overflow:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .over.on .sheet{transform:none}
 .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
-.sheet h2{font-size:21px;color:var(--cran)}
+.sheet h2{font-size:21px}
 .sheet p.note{font-size:14px;color:var(--mute);margin:4px 0 14px}
-#outText{white-space:pre-wrap;font:15px/1.7 "Source Serif 4","Noto Serif TC",serif;background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;border-left:4px solid var(--pine)}
-.done{text-align:center;padding:6px 0 10px}.done .check{width:64px;height:64px;border-radius:50%;background:var(--pine);color:var(--van);display:grid;place-items:center;margin:0 auto 12px;font-size:34px;font-weight:700}
-.done .script{font-family:"Great Vibes",cursive;font-size:30px;color:var(--pine);line-height:1}
 .btns{display:flex;gap:10px;flex-wrap:wrap}.btns button{flex:1}
 .btns .alt{background:var(--pine);color:var(--van)}
 .sheet .fields{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
@@ -155,7 +150,8 @@ body.seller-mode .app{padding-bottom:0}
 body.seller-mode #seller{position:static;opacity:1;pointer-events:auto;background:none;display:block}
 body.seller-mode #seller .sheet{transform:none;border-radius:0;max-height:none;width:100%;padding:24px 20px 40px}
 body.seller-mode #seller .grab,body.seller-mode #closeSeller{display:none}
-.endpage{display:none;padding:48px 20px 40px;text-align:center}
+.endpage{display:none;padding:30px 20px calc(36px + env(safe-area-inset-bottom));position:relative;background:var(--van);border-radius:28px 28px 0 0}
+body.ended .bar{height:min(44vh,88vw,372px);background-position:50% 46%}
 body.ended .endpage{display:block}
 body.voided .bank,body.voided .ord .r,body.voided .card:has(#f),body.voided .thanks,body.voided .dock,body.voided .steps{display:none}
 /* 採購頁 #buy=金鑰 */
@@ -191,28 +187,19 @@ body.buy-mode .app{padding-bottom:0}
 .buyview .bmsg{text-align:center;color:var(--mute);padding:24px 0;font-size:14px}
 .buyview .bok{color:var(--pine);font-weight:700}
 body.loading .hero,body.loading .card,body.loading .thanks,body.loading .dock,body.loading .endpage{display:none}
-.loader{display:none;flex-direction:column;align-items:center;gap:14px;padding:120px 20px;color:var(--mute);font-size:15px}
+.loader{display:none;flex-direction:column;align-items:center;gap:14px;padding:110px 20px;color:var(--mute);font-size:15px;position:relative;background:var(--van);border-radius:28px 28px 0 0}
 body.loading .loader{display:flex}
 .loader .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pine);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 body.ended .app{padding-bottom:0}
-.endpage .check{width:72px;height:72px;border-radius:50%;background:var(--pine);color:var(--van);display:grid;place-items:center;margin:0 auto 14px;font-size:38px;font-weight:700}
-.endpage .script{font-family:"Great Vibes",cursive;font-size:34px;color:var(--pine);line-height:1}
-.endpage h2{font-size:24px;color:var(--cran);margin:6px 0 8px}
-.endpage p{font-size:15px;color:var(--mute)}
-#endText{white-space:pre-wrap;text-align:left;font:15px/1.7 "Source Serif 4","Noto Serif TC",serif;background:#fff;border-radius:14px;padding:16px;margin:20px 0 12px;border-left:4px solid var(--pine)}
-.endpage .redo{background:none;color:var(--mute);font-weight:400;font-size:14px;text-decoration:underline;min-height:40px}
+.endpage h2{font-size:36px;line-height:1.25}
+.endpage p{font-size:15px;color:var(--mute);margin-top:8px}
+#endText{margin:24px 0 0;background:linear-gradient(150deg,#e6f5f2,#d0ebe7);border-radius:24px;padding:8px 20px}
+#endText div{padding:12px 0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;font-size:15px;line-height:1.55}
+#endText div+div{border-top:1px solid rgba(24,35,31,.09)}
+#endText dt{color:#3b5751}#endText dd{margin:0;font-weight:600;white-space:pre-line;font-variant-numeric:tabular-nums}
+.endpage .redo{display:block;margin:14px auto 0;background:none;color:var(--ink);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:48px}
 </style>
-<div class="over" id="out" role="dialog" aria-label="匯款回報">
-<div class="sheet">
-<div class="grab"></div>
-<div class="done"><div class="check" aria-hidden="true">✓</div><p class="script">Thank you</p><h2 class="serif">已收到您的訂單付款</h2><p class="note">賣家確認款項後，會寄送電子發票並盡快安排出貨。</p></div>
-<pre id="outText"></pre>
-<div class="btns"><button type="button" class="alt" id="closeOut">完成</button></div>
-<p class="msg" id="outMsg" aria-live="polite"></p>
-</div>
-</div>
-
 <div class="over" id="seller" role="dialog" aria-label="建立新訂單連結">
 <div class="sheet">
 <div class="grab"></div>
@@ -248,11 +235,9 @@ Bath & Body Works 乳液 ×2"></textarea></div>
 <div class="loader" aria-live="polite"><div class="spin" aria-hidden="true"></div><p>訂單載入中…</p></div>
 
 <section class="endpage" id="endpage" aria-live="polite">
-<div class="check" aria-hidden="true">✓</div>
-<p class="script">Thank you</p>
 <h2 class="serif">訂單已送出</h2>
-<p>賣家確認款項後，會寄送電子發票並盡快安排出貨。<br>有任何問題請直接在 LINE 聯絡賣家。</p>
-<pre id="endText"></pre>
+<p>賣家確認款項後，會寄送電子發票並盡快安排出貨。有問題直接在 LINE 留言就可以。</p>
+<dl id="endText"></dl>
 <p>可以截圖這個畫面留存。</p>
 <button type="button" class="redo" id="redo">資料填錯了？重新填寫</button>
 </section>
@@ -319,11 +304,16 @@ function repText(o, p){
   return [`訂單代號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `7-11 門市：${p.st || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
 }
 function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1) || urlCode()); }
-function finish(){
-  $('out').classList.remove('on');
-  $('endText').textContent = $('outText').textContent;
+// 「欄名：內容」一行一項；商品可能有好幾行，接在前一項後面
+function drawEnd(txt){
+  const box = $('endText'), rows = []; box.textContent = '';
+  String(txt || '').split('\n').forEach(t => { const m = t.match(/^(訂單代號|商品|匯款金額|匯款末五碼|匯款截圖|收件人|電話|7-11 門市|電子發票|送出時間)：(.*)$/); if (m) rows.push([m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += '\n' + t; });
+  rows.forEach(r => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1].replace(/｜LINE：/, '\nLINE：'); d.append(a, b); box.append(d); });
+}
+function finish(txt){
+  drawEnd(txt);
   document.body.classList.add('ended');
-  try { localStorage.setItem(sentKey(), $('outText').textContent); } catch (e) {}
+  try { localStorage.setItem(sentKey(), txt); } catch (e) {}
   scrollTo(0, 0);
 }
 // ===== 採購頁 =====
@@ -424,8 +414,8 @@ async function load(){
     const apply = r => {
       show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true;
       let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
-      if (r.rep) { $('endText').textContent = repText(order, r.rep); document.body.classList.add('ended'); }
-      else if (done) { $('endText').textContent = done; document.body.classList.add('ended'); }
+      if (r.rep) { drawEnd(repText(order, r.rep)); document.body.classList.add('ended'); }
+      else if (done) { drawEnd(done); document.body.classList.add('ended'); }
       else { document.body.classList.remove('ended'); ensureLogin(r.id); }
     };
     // 先用這台裝置上次存的資料立刻顯示，再到後台更新
@@ -560,26 +550,25 @@ function collect(){
 // 送出後，由客人自己的 LINE 把「訂單已成立」圖卡傳進 1mgigi 聊天室（不佔官方帳號的推播額度）
 function cardOf(d){
   const s = v => { v = String(v == null ? '' : v).trim(); return v || '—'; };
-  const row = (k, v, bold) => ({type:'box', layout:'baseline', spacing:'md', contents:[
-    {type:'text', text:k, size:'sm', color:'#8A8670', flex:3},
-    {type:'text', text:s(v), size:'sm', color:bold ? '#7E2625' : '#2A2F18', weight:bold ? 'bold' : 'regular', flex:5, wrap:true}]});
+  const text = (t, o) => Object.assign({type:'text', text:s(t), wrap:true, color:'#18231F', size:'sm'}, o);
+  const row = (k, v) => ({type:'box', layout:'horizontal', spacing:'md', contents:[text(k, {color:'#5D6C67', flex:4}), text(v, {flex:7, align:'end'})]});
   const num = n => Number(String(n).replace(/[^\d.]/g,'')) || 0, off = num(order.a) - payOf(order);
-  const rows = [row('訂單代號', d.code), row('商品金額', money(order.a)), row('已匯款', d.amt, true)];
-  if (off > 0) rows.push(row('賣貨便取貨付款', money(off)));
+  const rows = [row('訂單代號', d.code), row('商品金額', money(order.a))];
+  if (off > 0) rows.push(row('取貨時付', money(off)));
   rows.push(row('取件門市', d.store), row('電子發票', d.invType + ' ' + d.invVal));
-  return {type:'flex', altText:'✓ 1mgigi 訂單已成立（' + s(d.code) + '）', contents:{
+  const uri = 'https://liff.line.me/' + LIFF_ID + '?o=' + d.code;
+  return {type:'flex', altText:'1mgigi 訂單已成立（' + s(d.code) + '）', contents:{
     type:'bubble', size:'mega',
-    header:{type:'box', layout:'vertical', backgroundColor:'#7E2625', paddingAll:'16px', contents:[
-      {type:'text', text:'1mgigi', size:'xs', color:'#F2ECDC', weight:'bold'},
-      {type:'text', text:'✓ 訂單已成立', size:'xl', color:'#FFFFFF', weight:'bold', margin:'sm'},
-      {type:'text', text:'已送出訂單資料', size:'sm', color:'#F2ECDC', margin:'xs'}]},
-    body:{type:'box', layout:'vertical', backgroundColor:'#FBF8F0', contents:[
-      {type:'text', text:s(order.i).slice(0, 500), size:'md', weight:'bold', color:'#2A2F18', wrap:true},
-      {type:'separator', margin:'lg', color:'#DDD5BF'},
-      {type:'box', layout:'vertical', margin:'lg', spacing:'sm', contents:rows},
-      {type:'text', text:'賣家確認款項後，會寄送電子發票並盡快安排出貨。有任何問題直接在這裡留言即可。', size:'xs', color:'#6D6F4C', wrap:true, margin:'lg'}]},
-    footer:{type:'box', layout:'vertical', backgroundColor:'#FBF8F0', contents:[
-      {type:'button', style:'primary', color:'#7E2625', height:'sm', action:{type:'uri', label:'查看訂單明細', uri:'https://liff.line.me/' + LIFF_ID + '?o=' + d.code}}]}}};
+    hero:{type:'image', url:'https://1mgigi.github.io/card.jpg', size:'full', aspectRatio:'20:10', aspectMode:'cover'},
+    body:{type:'box', layout:'vertical', backgroundColor:'#FFFFFF', paddingAll:'20px', contents:[
+      text('訂單已成立', {size:'xl', weight:'bold'}), text('謝謝您的訂購', {color:'#5D6C67', margin:'xs'}),
+      text(s(order.i).slice(0, 500), {size:'md', weight:'bold', margin:'xl'}),
+      {type:'box', layout:'vertical', margin:'xl', paddingAll:'16px', cornerRadius:'18px', background:{type:'linearGradient', angle:'150deg', startColor:'#D6F0EC', endColor:'#B9E1DC'}, contents:[
+        text('已匯款', {color:'#33524D'}), text(d.amt, {size:'xxl', weight:'bold', margin:'xs'})]},
+      {type:'box', layout:'vertical', margin:'xl', spacing:'md', contents:rows},
+      text('確認款項後會寄送電子發票，並盡快安排出貨。有問題直接在這裡留言。', {size:'xs', color:'#5D6C67', margin:'xl'}),
+      {type:'box', layout:'vertical', backgroundColor:'#18231F', cornerRadius:'99px', paddingAll:'14px', margin:'xl', action:{type:'uri', label:'查看訂單明細', uri}, contents:[
+        text('查看訂單明細', {color:'#FFFFFF', weight:'bold', align:'center', size:'md', wrap:false})]}]}}};
 }
 async function sendCard(d){
   try {
@@ -660,17 +649,15 @@ $('send').addEventListener('click', async () => {
   unsure = false;
   $('send').textContent = '已送出';
   await sendCard(d);
-  $('outText').textContent = (d.code ? `訂單代號：${d.code}\n` : '') + `商品：${d.item}
+  finish((d.code ? `訂單代號：${d.code}\n` : '') + `商品：${d.item}
 匯款金額：${d.amt}
 匯款末五碼：${d.last5}
 匯款截圖：${shots.length} 張
 收件人：${d.name}
 電話：${d.phone}
 7-11 門市：${d.store}
-電子發票：${d.invType} ${d.invVal}`;
-  $('out').classList.add('on');
+電子發票：${d.invType} ${d.invVal}`);
 });
-$('closeOut').addEventListener('click', finish);
 $('redo').addEventListener('click', () => {
   try { localStorage.removeItem(sentKey()); } catch (e) {}
   sending = false; $('send').textContent = '送出訂單';
@@ -698,7 +685,7 @@ $('gen').addEventListener('click', async () => {
 });
 $('sAmt').addEventListener('input', () => { const a = $('sAmt').value.trim(); $('sPayShow').textContent = a ? money(payOf({a})) : '—'; });
 $('copyLink').addEventListener('click', () => copy($('link').textContent, $('linkMsg')));
-document.querySelectorAll('.over').forEach(o => o.addEventListener('click', e => { if (e.target !== o) return; if (o.id === 'out') finish(); else if (!document.body.classList.contains('seller-mode')) o.classList.remove('on'); }));
+document.querySelectorAll('.over').forEach(o => o.addEventListener('click', e => { if (e.target !== o) return; if (!document.body.classList.contains('seller-mode')) o.classList.remove('on'); }));
 }
 </script>
 </body>
