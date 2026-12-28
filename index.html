@@ -201,6 +201,29 @@ body.ended .app{padding-bottom:0}
 #endText div{padding:12px 0;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;font-size:15px;line-height:1.55}
 #endText div+div{border-top:1px solid rgba(24,35,31,.09)}
 #endText dt{color:#3b5751}#endText dd{margin:0;font-weight:600;white-space:pre-line;font-variant-numeric:tabular-nums}
+/* 訂單進度 */
+.prog{margin:24px 0 0}
+.prog[hidden],body.moving .wait{display:none}
+body.ended.moving .bar{height:min(26vh,210px)}
+.pg{background:linear-gradient(150deg,#e6f5f2,#d0ebe7);border-radius:24px;padding:20px}
+.pg+.pg{margin-top:12px}
+.pg h3{font-family:var(--tf);font-size:23px;font-weight:600;line-height:1.35;color:var(--ink)}
+.pg .say{font-size:14.5px;color:#3b5751;margin-top:4px}
+.pg ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 0;padding:0}
+.pg li{position:relative;text-align:center;font-size:12.5px;line-height:1.4;color:#5a736d;padding-top:24px;white-space:nowrap}
+.pg li::before{content:"";position:absolute;z-index:1;top:3px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#d9efeb;border:2px solid #9cc4bd}
+.pg li+li::after{content:"";position:absolute;top:8px;right:50%;width:100%;height:2px;background:#a9cfc8}
+.pg li.ok::before{background:var(--pine);border-color:var(--pine)}
+.pg li.ok+li.ok::after{background:var(--pine)}
+.pg li.now{color:var(--ink);font-weight:700}
+.pg li.now::before{box-shadow:0 0 0 5px rgba(44,102,96,.18)}
+.pg ul{list-style:none;margin:18px 0 -9px;padding:0;border-top:1px solid rgba(24,35,31,.09)}
+.pg ul li{text-align:left;font-size:15px;line-height:1.45;color:var(--ink);padding:11px 0;white-space:normal}
+.pg ul li::before,.pg ul li::after{content:none!important}
+.pg ul li+li{border-top:1px solid rgba(24,35,31,.09)}
+.pg ul b{display:block;font-weight:600}.pg ul span{display:block;font-size:14px;color:#3b5751}
+.pg.off{background:#eef3f1}.pg.off h3{font-size:18px;color:var(--mute)}.pg.off ul li{color:var(--mute)}
+.endpage .stamp{font-size:13px;margin:10px 4px 0;font-variant-numeric:tabular-nums}
 .endpage .redo{display:block;margin:14px auto 0;background:none;color:var(--ink);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:48px}
 </style>
 <div class="over" id="seller" role="dialog" aria-label="建立新訂單連結">
@@ -238,8 +261,9 @@ Bath & Body Works 乳液 ×2"></textarea></div>
 <div class="loader" aria-live="polite"><div class="spin" aria-hidden="true"></div><p>訂單載入中…</p></div>
 
 <section class="endpage" id="endpage" aria-live="polite">
-<h2 class="serif">訂單已送出</h2>
-<p>賣家確認款項後，會寄送電子發票並盡快安排出貨。有問題直接在 LINE 留言就可以。</p>
+<h2 class="serif" id="endTitle">訂單已送出</h2>
+<p class="wait">賣家確認款項後，會寄送電子發票並盡快安排出貨。有問題直接在 LINE 留言就可以。</p>
+<div class="prog" id="prog" hidden></div>
 <dl id="endText"></dl>
 <p>可以截圖這個畫面留存。</p>
 <button type="button" class="redo" id="redo">資料填錯了？重新填寫</button>
@@ -313,7 +337,46 @@ function drawEnd(txt){
   String(txt || '').split('\n').forEach(t => { const m = t.match(/^(訂單代號|商品|匯款金額|匯款末五碼|匯款截圖|收件人|電話|7-11 門市|電子發票|送出時間)：(.*)$/); if (m) rows.push([m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += '\n' + t; });
   rows.forEach(r => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1].replace(/｜LINE：/, '\nLINE：'); d.append(a, b); box.append(d); });
 }
+// ===== 訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 台灣整理中、4 已寄出、-1 已取消 =====
+const PG_STEP = ['已下單', '回台灣路上', '台灣整理中', '已寄出'];
+const PG_SAY = {
+  0: ['還在幫您處理', '官網下單後，這裡就會更新。'],
+  1: ['已經下單了', '等官網出貨，就會送回台灣。'],
+  2: ['正在回台灣的路上', '到台灣後，我們會拆箱核對。'],
+  3: ['到台灣了，正在整理', '核對好就寄出給您。'],
+  4: ['已經寄出了', '大約兩天會到您的 7-11 門市。'],
+  '-1': ['這項已取消', '']
+};
+let pgFor = '';
+function drawProg(r){
+  const box = $('prog'), el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
+  box.textContent = '';
+  // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
+  const os0 = (r && r.ok && r.os) || [], on = os0.filter(o => (o.ls || []).some(l => l.s >= 0)), os = on.length ? on : os0, ls = os.flatMap(o => (o.ls || []).map(l => Object.assign({ sd: o.sd }, l)));
+  const live = ls.filter(l => l.s >= 0), all = [...new Set(ls.map(l => l.s))].sort((a, b) => (a < 0) - (b < 0) || b - a);
+  all.forEach(s => {
+    const its = ls.filter(l => l.s === s), g = el('div', '', 'pg' + (s < 0 ? ' off' : '')), say = PG_SAY[s]; if (!say) return;
+    g.append(el('h3', say[0]));
+    const sd = s === 4 && (its.find(l => l.sd) || {}).sd;
+    if (say[1]) g.append(el('p', (sd ? sd + ' 寄出，' : '') + say[1], 'say'));
+    if (s >= 0) { const ol = el('ol'); PG_STEP.forEach((t, k) => { const li = el('li', t, (k < s ? 'ok' : '') + (k + 1 === s ? ' now' : '')); if (k + 1 === s) li.setAttribute('aria-current', 'step'); ol.append(li); }); g.append(ol); }
+    const ul = el('ul');
+    its.forEach(l => { const li = el('li'), p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean); li.append(el('b', p[0])); const sub = p.slice(1).join('・') + (l.n > 1 ? (p.length > 1 ? '　' : '') + l.n + ' 件' : ''); if (sub) li.append(el('span', sub)); ul.append(li); });
+    g.append(ul); box.append(g);
+  });
+  const moving = ls.length > 0 && (!live.length || live.some(l => l.s >= 1));
+  if (ls.length && r.at) box.append(el('p', '更新時間 ' + r.at, 'stamp'));
+  box.hidden = !ls.length;
+  document.body.classList.toggle('moving', moving);
+  $('endTitle').textContent = moving ? '訂單進度' : '訂單已送出';
+}
+// 查不到、連不上、或後台還沒有這個功能：什麼都不顯示，畫面和原本一樣
+async function loadProg(id){
+  if (!id || pgFor === id) return; pgFor = id;
+  try { const r = JSON.parse(await (await fetch(API + '?prog=' + encodeURIComponent(id))).text()); if (order.id === id) drawProg(r); } catch (e) { pgFor = ''; }
+}
 function finish(txt){
+  drawProg(null);
   drawEnd(txt);
   document.body.classList.add('ended');
   try { localStorage.setItem(sentKey(), txt); } catch (e) {}
@@ -410,7 +473,7 @@ async function load(){
   if (bk) { document.body.classList.remove('ended', 'loading', 'seller-mode'); loadBuy(bk); return; }
   const h = location.hash.slice(1) || urlCode();
   document.body.classList.toggle('seller-mode', h === 'seller');
-  document.body.classList.remove('ended', 'loading', 'voided');
+  document.body.classList.remove('ended', 'loading', 'voided'); pgFor = ''; drawProg(null);
   if (h === 'seller') { $('seller').classList.add('on'); return; }
   $('seller').classList.remove('on');
   if (/^[A-Za-z0-9]{6}$/.test(h)) {
@@ -421,6 +484,7 @@ async function load(){
       if (r.rep) { dropDraft(); drawEnd(repText(order, r.rep)); document.body.classList.add('ended'); }
       else if (done) { drawEnd(done); document.body.classList.add('ended'); }
       else { document.body.classList.remove('ended'); loadDraft(r.id); ensureLogin(r.id); }
+      if (r.rep) loadProg(r.id);
     };
     // 先用這台裝置上次存的資料立刻顯示，再到後台更新
     let cached = null; try { cached = localStorage.getItem(ck); } catch (e) {}
