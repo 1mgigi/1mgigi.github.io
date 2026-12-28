@@ -38,8 +38,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #7cc0b8;outline-offse
 </style>
 <header class="bar" role="img" aria-label="1mgigi"></header>
 <section class="hero">
-<h1 class="serif">感謝您的購買</h1>
-<p>確認訂單、匯款，再把資料填好送出就完成了。</p>
+<h1 class="serif" id="heroTitle">感謝您的購買</h1>
+<p id="heroSay">確認訂單、匯款，再把資料填好送出就完成了。</p>
 </section>
 
 <style>
@@ -69,7 +69,7 @@ body.voided .hero p{display:none}
 <div class="r"><span>商品總金額</span><span id="sub"></span></div>
 <div class="r"><span>寄送方式</span><span id="ship"></span></div>
 <div class="r" id="discRow" hidden><span>賣貨便取貨時付</span><span id="disc"></span></div>
-<div class="r tot"><span>應匯款金額</span><b id="total"></b></div>
+<div class="r tot"><span id="totalLab">應匯款金額</span><b id="total"></b></div>
 </section>
 <section class="card bank" aria-label="匯款帳戶">
 <p class="lab">匯款帳號　822 中國信託</p>
@@ -109,7 +109,8 @@ input:focus{border-color:var(--pine);outline:none}
 .dock button{width:100%;min-height:60px;font-size:17px;padding:0 60px;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat right 22px center;box-shadow:0 10px 24px -12px rgba(24,35,31,.55)}
 </style>
 <section class="card" aria-label="匯款回報">
-<h2 class="serif">匯款後，請填收件資料</h2>
+<h2 class="serif" id="formTitle">匯款後，請填收件資料</h2>
+<p class="redonote" id="redoNote" hidden></p>
 <form id="f" novalidate>
 <div><label for="name">收件人姓名</label><input type="text" id="name" autocomplete="name"></div>
 <div><label for="phone">手機號碼</label><input type="tel" id="phone" autocomplete="tel" placeholder="09xxxxxxxx"></div>
@@ -120,7 +121,7 @@ input:focus{border-color:var(--pine);outline:none}
 <div class="shots" id="shots"></div>
 <label class="addshot" for="shotIn">＋ 上傳匯款截圖</label>
 <input type="file" id="shotIn" accept="image/*" multiple hidden>
-<p class="hint">可以上傳多張，例如分兩次匯款</p></div>
+<p class="hint" id="shotHint">可以上傳多張，例如分兩次匯款</p></div>
 <div>
 <span class="lbl">電子發票要怎麼給您？</span>
 <div class="seg" role="radiogroup" aria-label="電子發票">
@@ -224,6 +225,9 @@ body.ended.moving .bar{height:min(26vh,210px)}
 .pg ul b{display:block;font-weight:600}.pg ul span{display:block;font-size:14px;color:#3b5751}
 .pg.off{background:#eef3f1}.pg.off h3{font-size:18px;color:var(--mute)}.pg.off ul li{color:var(--mute)}
 .endpage .stamp{font-size:13px;margin:10px 4px 0;font-variant-numeric:tabular-nums}
+.endpage .redomsg{text-align:center;color:var(--ink);margin:0 auto 14px;max-width:22em}
+body.redoing .bank{display:none}
+.redonote{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:#e3f4f1;color:#18231f;font-size:15px;line-height:1.6}
 .endpage .redo{display:block;margin:14px auto 0;background:none;color:var(--ink);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:48px}
 </style>
 <div class="over" id="seller" role="dialog" aria-label="建立新訂單連結">
@@ -267,6 +271,7 @@ Bath & Body Works 乳液 ×2"></textarea></div>
 <dl id="endText"></dl>
 <p>可以截圖這個畫面留存。</p>
 <button type="button" class="redo" id="redo">資料填錯了？重新填寫</button>
+<p class="redomsg" id="redoMsg" role="status" hidden></p>
 </section>
 
 </div>
@@ -329,6 +334,41 @@ function blank(msg){
 }
 function repText(o, p){
   return [`訂單代號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `7-11 門市：${p.st || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
+}
+// ===== 重新填寫：更新原本那筆訂單 =====
+// redo 有值＝正在改已經送出的訂單；shots＝之前傳過幾張截圖，inv＝發票已經開了
+let redo = null;
+const sendText = () => redo ? '送出修改' : '送出訂單';
+const REDO_NO = { sent: '這筆訂單已經寄出，沒辦法在這裡修改。要改資料請直接在 LINE 留言給我們。', cancel: '這筆訂單已經取消了。有問題請直接在 LINE 留言給我們。', void: '這個連結已經失效了，請直接在 LINE 留言給我們。' };
+function setRedo(r){
+  redo = r;
+  // 已經匯過款了：不顯示帳號，免得又匯一次
+  document.body.classList.toggle('redoing', !!r);
+  $('heroTitle').textContent = r ? '修改訂單資料' : '感謝您的購買';
+  $('heroSay').textContent = r ? '改掉填錯的地方，再按一次送出就好。' : '確認訂單、匯款，再把資料填好送出就完成了。';
+  $('totalLab').textContent = r ? '已匯款金額' : '應匯款金額';
+  $('formTitle').textContent = r ? '修改收件資料' : '匯款後，請填收件資料';
+  $('redoNote').hidden = !r;
+  $('redoNote').textContent = r ? '改好後按「送出修改」，會直接更新您原本的訂單，不用再匯款。' + (r.inv ? '電子發票已經開好了，發票資料要改的話請在 LINE 留言給我們。' : '') : '';
+  $('shotHint').textContent = r && r.shots ? '之前的匯款截圖已經收到，不用再傳' : '可以上傳多張，例如分兩次匯款';
+  $('send').textContent = sendText();
+}
+// 問後台能不能改；連不上回 null。後台還沒有這個功能時照舊可以重填
+async function askRedo(id){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
+  try { const r = await (await fetch(API + '?redo=' + encodeURIComponent(id) + '&x=' + Date.now(), {signal:c.signal})).json(); return r && r.ok ? r : {can:true}; }
+  catch (e) { return null; } finally { clearTimeout(t); }
+}
+// 上次在這台手機送出的內容，帶回表單，只要改錯的地方
+function fillLast(){
+  let t = ''; try { t = localStorage.getItem(sentKey()) || ''; } catch (e) {}
+  const g = k => { const m = t.match(new RegExp('^' + k + '：(.*)$', 'm')), v = m ? m[1].trim() : ''; return /[*]|^—$/.test(v) ? '' : v; };
+  [['name', '收件人'], ['phone', '電話'], ['store', '7-11 門市'], ['last5', '匯款末五碼']].forEach(([id, k]) => { if (!$(id).value) $(id).value = g(k); });
+  const m = g('電子發票').match(/^(手機條碼|Email|公司統編) (.+)$/);
+  if (!m || $('invVal').value) return;
+  const k = Object.keys(INVNAME).find(x => INVNAME[x] === m[1]), v = m[2].split('／');
+  invKept[k] = [v[0], v[1] || '']; invKind = '';
+  document.querySelector('input[name=inv][value="' + k + '"]').checked = true; invField();
 }
 function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1) || urlCode()); }
 // 「欄名：內容」一行一項；商品可能有好幾行，接在前一項後面
@@ -473,12 +513,13 @@ async function load(){
   if (bk) { document.body.classList.remove('ended', 'loading', 'seller-mode'); loadBuy(bk); return; }
   const h = location.hash.slice(1) || urlCode();
   document.body.classList.toggle('seller-mode', h === 'seller');
-  document.body.classList.remove('ended', 'loading', 'voided'); pgFor = ''; drawProg(null);
+  setRedo(null); redoSay(''); document.body.classList.remove('ended', 'loading', 'voided'); pgFor = ''; drawProg(null);
   if (h === 'seller') { $('seller').classList.add('on'); return; }
   $('seller').classList.remove('on');
   if (/^[A-Za-z0-9]{6}$/.test(h)) {
     const id = h.toUpperCase(), ck = 'api-' + id;
     const apply = r => {
+      if (redo) return; // 正在改資料，不要把畫面換掉
       show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true;
       let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
       if (r.rep) { dropDraft(); drawEnd(repText(order, r.rep)); document.body.classList.add('ended'); }
@@ -682,7 +723,7 @@ function collect(){
   need(/^09\d{8}$/.test(phone), 'phone', phone ? '手機號碼要 09 開頭、共 10 位數字' : '請填手機號碼');
   need(v('store'), 'store', '請填取貨門市');
   need(/^\d{5}$/.test(v('last5')), 'last5', v('last5') ? '末五碼要剛好 5 位數字' : '請填匯款帳號末五碼');
-  need(shots.length, 'shotIn', '請上傳匯款截圖');
+  need(shots.length || (redo && redo.shots), 'shotIn', '請上傳匯款截圖');
   if (k === 'carrier') need(/^\/[0-9A-Z.+-]{7}$/.test(iv), 'invVal', iv ? '手機條碼是 / 開頭、共 8 碼，例：/ABC1234' : '請填手機條碼');
   else if (k === 'email') need(/^\S+@\S+\.\S+$/.test(iv), 'invVal', iv ? 'Email 格式不對，請再看一下' : '請填 Email');
   else need(/^\d{8}$/.test(iv), 'invVal', iv ? '統一編號要 8 位數字' : '請填統一編號');
@@ -692,7 +733,7 @@ function collect(){
   return {err, bad, d};
 }
 // 送出後，由客人自己的 LINE 把「訂單已成立」圖卡傳進 1mgigi 聊天室（不佔官方帳號的推播額度）
-function cardOf(d){
+function cardOf(d, again){
   const s = v => { v = String(v == null ? '' : v).trim(); return v || '—'; };
   const text = (t, o) => Object.assign({type:'text', text:s(t), wrap:true, color:'#18231F', size:'sm'}, o);
   const row = (k, v) => ({type:'box', layout:'horizontal', spacing:'md', contents:[text(k, {color:'#5D6C67', flex:4}), text(v, {flex:7, align:'end'})]});
@@ -701,11 +742,11 @@ function cardOf(d){
   if (off > 0) rows.push(row('取貨時付', money(off)));
   rows.push(row('取件門市', d.store), row('電子發票', d.invType + ' ' + d.invVal));
   const uri = 'https://liff.line.me/' + LIFF_ID + '?o=' + d.code;
-  return {type:'flex', altText:'1mgigi 訂單已成立（' + s(d.code) + '）', contents:{
+  return {type:'flex', altText:'1mgigi ' + (again ? '訂單資料已更新（' : '訂單已成立（') + s(d.code) + '）', contents:{
     type:'bubble', size:'mega',
     hero:{type:'image', url:'https://1mgigi.github.io/card.jpg', size:'full', aspectRatio:'20:10', aspectMode:'cover'},
     body:{type:'box', layout:'vertical', backgroundColor:'#FFFFFF', paddingAll:'20px', contents:[
-      text('訂單已成立', {size:'xl', weight:'bold'}), text('謝謝您的訂購', {color:'#5D6C67', margin:'xs'}),
+      text(again ? '訂單資料已更新' : '訂單已成立', {size:'xl', weight:'bold'}), text(again ? '原本的訂單已改成新的資料' : '謝謝您的訂購', {color:'#5D6C67', margin:'xs'}),
       text(s(order.i).slice(0, 500), {size:'md', weight:'bold', margin:'xl'}),
       {type:'box', layout:'vertical', margin:'xl', paddingAll:'16px', cornerRadius:'18px', background:{type:'linearGradient', angle:'150deg', startColor:'#D6F0EC', endColor:'#B9E1DC'}, contents:[
         text('已匯款', {color:'#33524D'}), text(d.amt, {size:'xxl', weight:'bold', margin:'xs'})]},
@@ -714,12 +755,12 @@ function cardOf(d){
       {type:'box', layout:'vertical', backgroundColor:'#18231F', cornerRadius:'99px', paddingAll:'14px', margin:'xl', action:{type:'uri', label:'查看訂單明細', uri}, contents:[
         text('查看訂單明細', {color:'#FFFFFF', weight:'bold', align:'center', size:'md', wrap:false})]}]}}};
 }
-async function sendCard(d){
+async function sendCard(d, again){
   try {
     if (!LIFF_OK || !d.code || !liff.isInClient()) return;
-    await liff.sendMessages([cardOf(d)]);
+    await liff.sendMessages([cardOf(d, again)]);
   } catch (e) {
-    try { await liff.sendMessages([{type:'text', text:'✓ 1mgigi 訂單已送出（' + d.code + '）\n' + d.item + '\n已匯款：' + d.amt}]); } catch (x) {}
+    try { await liff.sendMessages([{type:'text', text:(again ? '✓ 1mgigi 訂單資料已更新（' : '✓ 1mgigi 訂單已送出（') + d.code + '）\n' + d.item + '\n已匯款：' + d.amt}]); } catch (x) {}
   }
 }
 // 表單用 no-cors 送出，讀不到結果：改向後台查這筆訂單的回報資料，內容相符才算寫入
@@ -735,20 +776,21 @@ function matches(p, d){
   return !!p && !!norm(p.l5) && same(p.l5, d.last5) && opt(p.ph, d.phone) && opt(p.n, d.name) && opt(p.st, d.store) && opt(p.it, d.invType) && opt(p.iv, d.invVal);
 }
 // 'yes' 已寫入、'no' 後台查得到訂單但沒有這次的資料、'unknown' 查不到後台
-async function checkSaved(d, waits){
+// base：這次送出前已經填過幾次。重新填寫要比這個多，才是這次的有寫進去
+async function checkSaved(d, waits, base){
   let last = 'unknown';
   for (const ms of waits) {
     await new Promise(ok => setTimeout(ok, ms));
     const c = new AbortController(), t = setTimeout(() => c.abort(), 15000);
     try {
       const r = await (await fetch(API + '?id=' + encodeURIComponent(d.code) + '&x=' + Date.now(), {signal:c.signal})).json();
-      if (r && r.ok) { if (matches(r.rep, d)) return 'yes'; last = 'no'; } else if (r && r.err === 'void') return 'void'; else last = 'unknown';
+      if (r && r.ok) { if (matches(r.rep, d) && !(base && r.rep.c && r.rep.c <= base)) return 'yes'; last = 'no'; } else if (r && r.err === 'void') return 'void'; else last = 'unknown';
     } catch (e) { last = 'unknown'; }
     clearTimeout(t);
   }
   return last;
 }
-let unsure = false;
+let unsure = false, sentBase = 0;
 function sendFail(msg){
   $('err').textContent = msg; $('err').scrollIntoView({behavior:'smooth', block:'center'});
   sending = false; $('send').textContent = '再試一次';
@@ -767,14 +809,22 @@ $('send').addEventListener('click', async () => {
   d.uid = LINE_UID || ('?' + (LINE_DBG || 'timeout'));
   // 填到一半賣家作廢了這個連結：不要送出（查不到後台就照常送）
   if (d.code && await checkSaved(d, [0]) === 'void') { sendFail(VOID_MSG); return; }
+  // 重新填寫：再確認一次還能不能改（可能剛好寄出了），並記下之前填過幾次
+  if (redo && d.code && !unsure) {
+    const s = await askRedo(d.code);
+    if (!s) { sendFail('網路好像有問題，請稍後再按一次送出'); return; }
+    if (!s.can) { sendFail(REDO_NO[s.why] || REDO_NO.sent); return; }
+    try { const r = await (await fetch(API + '?id=' + encodeURIComponent(d.code) + '&x=' + Date.now())).json(); sentBase = (r && r.rep && r.rep.c) || 0; }
+    catch (e) { sendFail('網路好像有問題，請稍後再按一次送出'); return; }
+  }
   try { await uploadShots(d.code); }
   catch (x) {
     $('err').textContent = '匯款截圖上傳失敗，請確認網路後再按一次送出';
-    sending = false; $('send').textContent = '送出訂單'; return;
+    sending = false; $('send').textContent = sendText(); return;
   }
   $('send').textContent = '送出中…';
   // 上次沒確認到的，先查有沒有晚到，避免重複送出
-  let saved = unsure ? await checkSaved(d, [0]) : 'no';
+  let saved = unsure ? await checkSaved(d, [0], sentBase) : 'no';
   if (saved === 'void') { sendFail(VOID_MSG); return; }
   if (saved === 'unknown') { sendFail('目前無法確認訂單是否送達，請稍後再按一次。請不要重複匯款。'); return; }
   if (saved !== 'yes') {
@@ -785,30 +835,48 @@ $('send').addEventListener('click', async () => {
     } catch (x) { unsure = true; sendFail('網路好像有問題，請稍後再按一次送出'); return; }
     if (!d.code) { sendFail('這個舊連結無法自動確認是否送達，請截圖並用 LINE 聯絡賣家確認，不要重複匯款。'); return; }
     $('send').textContent = '確認中…';
-    saved = await checkSaved(d, [1500, 2000, 3000, 4000, 5000]);
+    saved = await checkSaved(d, [1500, 2000, 3000, 4000, 5000], sentBase);
   }
   if (saved !== 'yes') {
     unsure = true;
     sendFail(saved === 'no' ? '還沒收到您的訂單資料，請再按一次。若還是不行，請截圖並用 LINE 聯絡賣家，不要重複匯款。' : '目前無法確認訂單是否送達，請稍後再按一次。請不要重複匯款。');
     return;
   }
-  unsure = false;
+  unsure = false; sentBase = 0;
   $('send').textContent = '已送出';
-  await sendCard(d);
+  await sendCard(d, !!redo);
+  const again = !!redo, kept = again && redo.shots;
   finish((d.code ? `訂單代號：${d.code}\n` : '') + `商品：${d.item}
 匯款金額：${d.amt}
 匯款末五碼：${d.last5}
-匯款截圖：${shots.length} 張
+匯款截圖：${shots.length ? shots.length + ' 張' : kept ? '之前已收到' : '0 張'}
 收件人：${d.name}
 電話：${d.phone}
 7-11 門市：${d.store}
 電子發票：${d.invType} ${d.invVal}`);
+  setRedo(null); $('send').textContent = '已送出';
+  if (again) { pgFor = ''; loadProg(d.code); }
 });
-$('redo').addEventListener('click', () => {
-  try { localStorage.removeItem(sentKey()); } catch (e) {}
-  sending = false; $('send').textContent = '送出訂單';
+function redoSay(t){ $('redoMsg').textContent = t; $('redoMsg').hidden = !t; }
+let asking = false;
+$('redo').addEventListener('click', async () => {
+  if (asking) return;
+  const id = order.id; let r = {can:true};
+  redoSay('');
+  if (id) {
+    asking = true; $('redo').textContent = '確認中…';
+    r = await askRedo(id);
+    asking = false; $('redo').textContent = '資料填錯了？重新填寫';
+    if (order.id !== id) return;
+    if (!r) { redoSay('現在連不上，請確認網路後再按一次'); return; }
+    if (!r.can) { redoSay(REDO_NO[r.why] || REDO_NO.sent); return; }
+    loadDraft(id);
+  }
+  fillLast();
+  shots = []; drawShots();
+  sending = false; unsure = false; sentBase = 0; $('err').textContent = ''; markBad([]);
+  setRedo(id ? r : null);
   document.body.classList.remove('ended'); scrollTo(0, 0);
-  if (order.id) loadDraft(order.id);
 });
 
 $('closeSeller').addEventListener('click', () => $('seller').classList.remove('on'));
