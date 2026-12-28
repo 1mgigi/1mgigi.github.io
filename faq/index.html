@@ -31,7 +31,7 @@ h2,.ans h2,.steps b,.back b{font-family:var(--tf)!important;font-weight:var(--wh
 section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b{font-size:calc(22px*var(--hs,1))!important;line-height:1.3}.steps p,.steps span,.slip p{font-size:calc(16px*var(--bs,1))}
 .back>b{font-size:clamp(30px,4.2vw,60px)!important;white-space:pre;line-height:1.15!important}
 .list button,.top,.dock .now{font-size:calc(var(--f,15px)*var(--bs,1))!important}.list button{--f:19px;letter-spacing:.02em}.top h1{font-size:inherit!important}
-:root{--wb:400;--wh:600;--hs:1;--bs:1;--ls:0;--fh:23px;--fp:17px}@media(min-width:900px){:root{--fh:28px}.list button{--f:23px}}@media(max-width:899px) and (max-height:695px){:root{--fh:21px;--fp:15px}.list button{--f:18px}}
+:root{--wb:400;--wh:600;--hs:1;--bs:1;--ls:0;--fh:19px;--fp:15.5px}@media(min-width:900px){:root{--fh:27px;--fp:17px}.list button{--f:23px}}@media(max-width:899px) and (max-height:695px){:root{--fh:18.5px;--fp:15px}.list button{--f:18px}}
 
 
 .stage{position:relative;overflow:hidden;background:var(--bg) var(--img) 50% 30%/cover}
@@ -73,7 +73,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 
 .ans{margin-top:14px;padding-top:16px;border-top:1px solid var(--line);min-height:148px;scroll-margin-bottom:80px;max-width:36em}
 .ans h2{font-size:23px;line-height:1.35;margin-bottom:6px}
-.ans p+p{margin-top:8px}
+.ans p+p{margin-top:8px}.ans strong{font-weight:700}
 
 /* 播放列 */
 .dock{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -147,6 +147,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  .big{font-size:clamp(84px,8.6vw,126px);margin:0 0 34px -7vw}
  .list button{font-size:23px}.list{column-gap:22px}
  .ans h2{font-size:28px}.ans{font-size:17px}
+ .ans.long{display:grid;justify-content:start;align-items:start;gap:16px 36px;max-width:none}@media(min-width:1180px){.ans.long{grid-template-columns:auto auto}}.ans.long p{font-size:15.5px!important;line-height:1.65;margin:0}
 }
 /* 手機：吊牌放大成主畫面，答案直接印在背面；左右滑換下一題 */
 @media(max-width:899px){
@@ -158,8 +159,9 @@ section{padding-block:clamp(48px,7vw,96px)}
  .print{inset:auto 26px 24px;font-size:13px}
  .back>small,.back>b{display:none}
  .back>.big{position:absolute;top:50px;left:0;right:0;text-align:center;margin:0;font-size:min(12.6vw,56px)}
- .back .ans{margin:0;padding:14px 0 0;border:0;min-height:0;background:radial-gradient(circle,#3f857c 1px,#0000 1.4px) 0 0/8px 3px repeat-x}
+ .back .ans{flex:none;margin:0;padding:14px 0 0;border:0;min-height:0;background:radial-gradient(circle,#3f857c 1px,#0000 1.4px) 0 0/8px 3px repeat-x}
  .ans h2{font-size:23px;line-height:1.3;margin-bottom:8px;font-weight:600}.ans p{font-size:17px;line-height:1.6}.ans p+p{margin-top:6px}
+ .ans.long p{font-size:14px!important;line-height:1.5}.ans.long p+p{margin-top:9px}
  .list{column-gap:14px;justify-content:center}
  .dock .now b{display:none}
  h2{font-size:30px}
@@ -212,8 +214,8 @@ section{padding-block:clamp(48px,7vw,96px)}
 <section class="track" id="track"><div class="wrap">
  <div>
   <h2>我的訂單到哪了</h2>
-  <p class="sub">填過訂單連結的都可以查唷～<br>代號就在那個連結裡面</p>
-  <form id="tf" novalidate><input id="ti" aria-label="訂單代號，或貼上訂單連結" placeholder="訂單代號 6 碼" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查進度</button></form>
+  <p class="sub">填過訂單連結的都可以查唷～<br>編號就是連結裡的「訂單代號」</p>
+  <form id="tf" novalidate><input id="ti" aria-label="訂單編號，或貼上訂單連結" placeholder="訂單編號 6 碼" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查進度</button></form>
  </div>
  <div class="res" id="res" aria-live="polite"></div>
 </div></section>
@@ -222,7 +224,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  <ol class="steps">
   <li><b>傳商品給我們</b><span>看到喜歡的</span><p>截圖或連結都可以～<br>再加上顏色和尺寸<br>我們在 LINE 報價給妳</p></li>
   <li><b>確認明細 匯款</b><span>決定要買之後</span><p>我們會傳妳專屬的訂單連結<br>幫我核對商品和金額<br>匯款後填好收件和發票資料<br>再上傳匯款截圖就可以囉</p></li>
-  <li><b>等商品回台灣</b><span>大約 3 到 5 週</span><p>我們到美國官網下單<br>集運回台灣 拆箱核對好<br>就寄出給妳～</p></li>
+  <li><b>等商品回台灣</b><span>大約 30 個工作天</span><p>我們到美國官網下單<br>集運回台灣 拆箱核對好<br>就寄出給妳～</p></li>
   <li><b>到 7-11 取貨</b><span>寄出後大約 2 天</span><p>記得帶證件！<br>運費和零頭取貨時一起付🥰</p></li>
  </ol>
 </section>
@@ -265,17 +267,17 @@ section{padding-block:clamp(48px,7vw,96px)}
 
 <script>
 {
-// 要改答案，改這裡就好。q 問題、t 英文大標題、a 吊牌背面短句（電腦版）、h 一句話答案、p 說明（每一組裡一句一行，一行最多 14 個字，手機才不會跨行）
+// 答案是 Gina 自己寫的（12/28），改字照她的原文。q 問題、t 英文大標題、a 吊牌背面短句（電腦版）、h 第一句、p 說明（一句一行；* 開頭是小標；long＝字多，用小一號）
 const QA = [
- {q:'多久到', t:'One Month', a:'一個月\n左右唷', h:'預購大約一個月唷！', p:[['大部分是 3 到 5 週～','遇到活動可能會晚幾天🥹','有延誤會在 LINE 跟妳說'],['現貨不用等！','寄出後大約兩天到門市']]},
- {q:'尺寸怎麼選', t:'Your Size', a:'傳身高體重\n給我～', h:'抓不好尺寸直接問我！', p:[['寶寶幫我提供身高體重～','還有平常穿的尺寸','喜歡合身或寬鬆也跟我說'],['內衣再跟我說下圍和罩杯🩵']]},
- {q:'怎麼訂', t:'How to Buy', a:'傳圖給我\n報價！', h:'喜歡的直接傳給我！', p:[['截圖或連結都可以～','再跟我說顏色和尺寸','我幫妳報價'],['確認明細、匯款完成','訂單就成立囉🥰']]},
- {q:'怎麼付款', t:'Payment', a:'先匯整數\n就好！', h:'先匯整數 零頭取貨付～', p:[['像商品是 $560','先匯 $500 就好','剩下 $60 取貨時再付～'],['匯款帳號看 LINE 的明細唷','也可以無卡！只限中信']]},
- {q:'運費多少', t:'Shipping', a:'運費 $38 唷', h:'賣貨便運費 $38 唷！', p:[['取貨的時候再付就可以～','沒有含在商品金額裡'],['兩筆訂單可以一起寄','不用付兩次運費🩵']]},
- {q:'可以退換嗎', t:'Returns', a:'先拍照\n給我看！', h:'寄錯或瑕疵可以唷！', p:[['吊牌先不要剪','拍照傳到 LINE 給我們～','會幫妳更換、補寄或退款'],['不合身或不喜歡沒辦法退🥺','下單前先確認好尺寸唷']]},
- {q:'買不到怎麼辦', t:'Sold Out', a:'會全額\n退款唷', h:'沒買到會全額退款！', p:[['有時候款式太搶手','我們結帳前就缺貨了🥲','買不到會在 LINE 跟妳說'],['公司戶要上班日才能轉帳','再麻煩等我們一下唷～']]},
- {q:'你們是誰', t:'Hello Gigi', a:'美國官網\n代購', h:'哈囉～我們是 1mgigi！', p:[['幫妳在美國官網買','Hollister、Victoria’s Secret','集運回台灣再寄到 7-11'],['我們是代購 不是品牌官方唷']]},
- {q:'訂單到哪了', t:'My Order', a:'輸入代號\n查進度～', h:'輸入代號就查得到唷！', p:[['往下滑一點就可以查～','或打開妳填過的訂單連結','也會直接看到進度🩵'],['還沒填過連結的查不到唷']]}
+ {q:'多久到', t:'How Long', a:'30個\n工作天🩵', h:'預購都要30個工作天🩵', p:[['依品牌出貨時間為主'],['偶爾有折扣季/品牌優惠活動','等待時間會延至五週'],['如果想確認商品進度','都可以直接在官方Line聯絡我們！']]},
+ {q:'尺寸怎麼選', t:'Your Size', a:'讓我們\n幫妳評估！', h:'常常煩惱應該拿什麼尺寸🤔', p:[['歐美尺寸/台灣尺寸怎麼分？','對商品尺寸有任何問題','不知道怎麼拿'],['只要提供以下資料⬇️','身高、體重','穿衣習慣（寬鬆/合身）','就可以讓我們幫妳評估！']]},
+ {q:'怎麼訂', t:'How to Buy', a:'下單\n步驟✨', h:'下單步驟✨', p:[['①提供商品連結/截圖🔗','②告訴我顏色/尺寸','③使用我們下單系統匯款下單','④填寫收件資料📃']]},
+ {q:'怎麼付款', t:'Payment', a:'尾數款項\n貨到付款', h:'所有商品都是使用<br>7-11賣貨便配送', p:[['匯款時會保留商品尾數','剩餘的尾數款項使用貨到付款'],['例：商品總金額$520','先匯款$500','貨到付款$20+$38（運費）']]},
+ {q:'運費多少', t:'Shipping', a:'賣貨便\n運費$38', long:1, p:[['*▫️7-11賣貨便（貨到付款）','運費：$38','配送時間：兩天配達門市','➡️全年無休'],['*▫️7-11店到店（0元取貨）','運費：$60','配送時間：兩天配達門市','➡️全年無休'],['*▫️黑貓宅急便','運費：$130','配送時間：一天抵達取貨地址','➡️週日不配送']]},
+ {q:'可以退換嗎', t:'Returns', a:'退貨/退款\n注意事項', long:1, p:[['*我們可接受的退換貨理由：','商品瑕疵、污損、尺寸/規格有誤'],['*我們拒絕退換貨的理由：','不想要了、尺寸不合、訂錯商品'],['*遇到瑕疵商品如何處理：','①聯絡我們，並提供「開箱影片」','②請選擇需要直接退款/重新補件','③請依我們的退貨方式','　將錯誤的包裹寄回'],['*退換貨商品的狀態：','①不拆吊牌，不下水','②不在原商品包裝上黏貼寄貨單寄回','　應另外使用其他包裝寄出','③連同商品的配件一併寄回','　（外盒/包裝袋）']]},
+ {q:'買不到怎麼辦', t:'Sold Out', a:'我們都會\n全額退款', h:'有些熱門商品的尺寸跑非常快', p:[['常常會遇到客人','還沒付款就售完了🥲'],['如果有未購買到的情況','我們都會全額退款'],['也可以告訴我','希望更換成其他商品','讓我們重新幫妳訂購！']]},
+ {q:'你們是誰', t:'I’m Gigi', a:'我是Gigi', h:'我是Gigi', p:[['住在臺灣的美國代購🇺🇸','從選品、下單到出貨','都由我一人負責！','妳們的問題 我最清楚！'],['喜歡歐美品牌的姐妹們','一定要逛逛我的Line社群','每天都會更新各種資訊❤️‍🔥']]},
+ {q:'訂單到哪了', t:'My Order', a:'隨時看到\n商品動態📦', h:'每筆訂單都會有一個訂單編號', p:[['只要往下滑填寫編號查詢','或打開原本填寫的下單連結','就可以隨時看到商品動態囉📦']]}
 ];
 const $ = id => document.getElementById(id), N = QA.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = matchMedia('(max-width:899px)');
 const mod = (n, m) => ((n % m) + m) % m;
@@ -285,7 +287,10 @@ $('list').innerHTML = QA.map((x, i) => `<button data-i="${i}" aria-pressed="fals
 const btns = [...$('list').children];
 const focusOn = i => { $('list').classList.toggle('focus', i >= 0); btns.forEach((b, k) => b.classList.toggle('on', k === i)); };
 
-const answer = x => { $('ans').innerHTML = `<h2>${x.h}</h2>` + x.p.map(g => `<p>${g.join('<br>')}</p>`).join(''); };
+const answer = x => { $('ans').classList.toggle('long', !!x.long); $('ans').innerHTML = (x.h ? `<h2>${x.h}</h2>` : '') + x.p.map(g => `<p>${g.map(t => t[0] === '*' ? `<strong>${t.slice(1)}</strong>` : t).join('<br>')}</p>`).join(''); fit(); };
+// 手機的吊牌：字多的那幾題，吊牌跟著變高
+function fit() { const h = $('hang'); h.style.removeProperty('--H'); if (!mob.matches || !$('ans').offsetHeight) return; const b = $('big'), k = $('back'), n = b.offsetTop + b.offsetHeight + 16 + $('ans').offsetHeight + parseFloat(getComputedStyle(k).paddingBottom); if (n > k.offsetHeight) h.style.setProperty('--H', Math.ceil(n) + 'px'); }
+addEventListener('resize', fit);
 const title = x => { $('big').innerHTML = '<span>' + x.t + '</span>'; $('big').classList.remove('in'); void $('big').offsetWidth; $('big').classList.add('in'); };
 function pick(i, spin = true, dir = 1) {
   i = mod(i, N); const x = QA[i], fresh = i !== cur; cur = i;
@@ -367,7 +372,7 @@ const TX = {
  step: ['已下單','回台灣路上','台灣整理中','已寄出'],
  0: ['還在幫妳處理','買到就會更新在這裡唷'], 1: ['已經下單囉','等官網出貨就會飛回台灣'], 2: ['正在回台灣的路上','到台灣會先拆箱核對～'],
  3: ['到台灣囉 整理中','核對好就寄出給妳～'], 4: ['已經寄出囉！','大約兩天到妳的門市'], '-1': ['這項取消囉',''],
- fmt: ['代號不太對耶🥺','代號是 6 個英文或數字唷'], none: ['還查不到這筆訂單🥺','再幫我核對一次代號<br>剛填好的話晚點再看唷～'], hold: ['正在幫妳確認訂單','確認好就看得到囉～'],
+ fmt: ['編號不太對耶🥺','編號是 6 個英文或數字唷'], none: ['還查不到這筆訂單🥺','再幫我核對一次編號<br>剛填好的話晚點再看唷～'], hold: ['正在幫妳確認訂單','確認好就看得到囉～'],
  net: ['現在連不上🥺','等一下再幫我試一次唷'], wait: ['幫妳查一下～',''], at: '更新時間', sent: '寄出', pc: '件'
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
