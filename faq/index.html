@@ -188,7 +188,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  .ans h2{font-size:28px}.ans{font-size:17px}
  .ans.long{display:grid;justify-content:start;align-items:start;gap:16px 36px;max-width:none}@media(min-width:1180px){.ans.long{grid-template-columns:auto auto}}.ans.long p{font-size:15.5px!important;line-height:1.65;margin:0}
 }
-/* 手機：吊牌放大成主畫面，答案直接印在背面；左右滑換下一題 */
+/* 手機：吊牌放大成主畫面，答案直接印在背面 */
 @media(max-width:899px){
  .top{padding-top:0;align-items:center;min-height:44px;font-size:14px}.top h1{font-size:15px}.top span{display:inline}
  .grid{padding-bottom:36px}
@@ -357,7 +357,7 @@ function paint() { const s = $('tag').style; s.setProperty('--a', a + 'deg'); s.
 let z = 0, zv = 0, q = 0, qv = 0, shine = 0;
 const push = n => { if (calm) return; zv = Math.max(-70, Math.min(70, zv + n)); last = raf ? last : performance.now(); run(); };
 function swing(d) {
-  for (let i = 0; i < 2; i++) { const h = d / 2, g = drag ? Math.max(-13, Math.min(13, -(drag.dx || 0) * .055)) : 0, f = drag ? (g - z) * 90 - zv * 14 : -z * 30 - zv * 1.5; zv += f * h; z += zv * h; qv += (-q * 95 - qv * 3.4 - f * .55) * h; q = Math.max(-11, Math.min(11, q + qv * h)); }
+  for (let i = 0; i < 2; i++) { const h = d / 2, g = drag ? Math.max(-9, Math.min(9, -(drag.dx || 0) * .04)) : 0, f = drag ? (g - z) * 90 - zv * 14 : -z * 30 - zv * 1.5; zv += f * h; z += zv * h; qv += (-q * 95 - qv * 3.4 - f * .55) * h; q = Math.max(-11, Math.min(11, q + qv * h)); }
   if (!drag && Math.abs(z) + Math.abs(q) < .06 && Math.abs(zv) + Math.abs(qv) < .4) { z = zv = q = qv = 0; return true; }
   return false;
 }
@@ -377,15 +377,18 @@ const hang = $('hang');
 const linkAt = e => { const l = mob.matches && Math.cos(a * Math.PI / 180) < -.5 && $('ans').querySelector('a'); if (!l) return null; const r = l.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom ? l : null; };
 hang.addEventListener('click', e => { const l = linkAt(e); if (l && !e.target.closest('a')) l.click(); });
 $('ans').addEventListener('click', e => { if (!e.target.closest('a[href="#track"]')) return; e.preventDefault(); stop(); $('track').scrollIntoView({behavior:calm ? 'auto' : 'smooth'}); if (!mob.matches) $('ti').focus({preventScroll:true}); });
-hang.addEventListener('pointerdown', e => { if (linkAt(e)) return; drag = {x:e.clientX, a, m:0, v:0}; hang.setPointerCapture(e.pointerId); run(); });
-hang.addEventListener('pointermove', e => { if (!drag) return brush(e); const dx = e.clientX - drag.x; drag.dx = dx; drag.v = drag.a + dx * .9 - a; a = drag.a + dx * .9; drag.m = Math.max(drag.m, Math.abs(dx)); if (calm) paint(); });
+hang.addEventListener('pointerdown', e => { if (linkAt(e)) return; drag = {x:e.clientX, l:e.clientX, a, m:0, v:0}; hang.setPointerCapture(e.pointerId); run(); });
+// 拉著只會側一點、晃一晃，放開就回到原本那一面；輕輕碰到不會動
+const DEAD = 8, turn = dx => Math.abs(dx) < DEAD ? 0 : 50 * Math.tanh((dx - Math.sign(dx) * DEAD) * .4 / 50);
+hang.addEventListener('pointermove', e => { if (!drag) return brush(e); const dx = e.clientX - drag.x, dt = e.timeStamp - (drag.t || e.timeStamp); if (dt > 0) drag.v = drag.v * .5 + (e.clientX - drag.l) / dt * 500; drag.l = e.clientX; drag.t = e.timeStamp; drag.dx = Math.abs(dx) < DEAD ? 0 : dx; a = drag.a + turn(dx); drag.m = Math.max(drag.m, Math.abs(dx)); if (calm) paint(); });
 // 滑鼠掃過去也會輕輕撥動，珠光跟著滑鼠走
 let bx = null, bt = 0;
-function brush(e) { if (e.pointerType !== 'mouse' || calm) return; const r = hang.getBoundingClientRect(); shine = ((e.clientX - r.left) / r.width - .5) * 26; if (bx !== null && e.timeStamp - bt < 80 && e.target.closest('.tag')) push(Math.max(-5, Math.min(5, -(e.clientX - bx) * .16))); else run(); bx = e.clientX; bt = e.timeStamp; }
+function brush(e) { if (e.pointerType !== 'mouse' || calm) return; const r = hang.getBoundingClientRect(); shine = ((e.clientX - r.left) / r.width - .5) * 26; if (bx !== null && e.timeStamp - bt < 80 && e.target.closest('.tag')) push(Math.max(-2, Math.min(2, -(e.clientX - bx) * .06))); else run(); bx = e.clientX; bt = e.timeStamp; }
 hang.addEventListener('pointerleave', () => { bx = null; });
-const drop = e => { if (!drag) return; const d = drag; drag = null; v = d.v * 30; sway = 0;
-  if (mob.matches) { const dx = e.clientX - d.x; if (e.type === 'pointerup' && (d.m < 6 || Math.abs(dx) > 36)) { const k = d.m >= 6 && dx > 0 ? -1 : 1; stop(); pick(cur + k, true, -k); } else { to = Math.round((d.a - 180) / 360) * 360 + 180; run(); } return; }
-  to = d.m < 6 && e.type === 'pointerup' ? (Math.round(a / 180) + 1) * 180 : Math.round((a + Math.max(-1500, Math.min(1500, v)) * .4) / 180) * 180; if (calm) { a = to; paint(); } };
+const drop = e => { if (!drag) return; const d = drag, dx = d.dx || 0, up = e.type === 'pointerup'; drag = null; if (d.m < DEAD) { run(); return; } v = 0; sway = 3;
+  if (mob.matches) to = Math.round((d.a - 180) / 360) * 360 + 180;   // 手機：永遠回到答案那一面，換題用下面的題目或上一題／下一題
+  else { const s = Math.sign(dx), far = up && s && (Math.abs(dx) > 150 || d.v * s > 900); to = (Math.round(d.a / 180) + (far ? s : 0)) * 180; }   // 電腦：用力甩才翻面，最多翻半圈
+  if (calm) { a = to; paint(); } else run(); };
 hang.addEventListener('pointerup', drop); hang.addEventListener('pointercancel', drop);
 
 // 清單：滑鼠移到就對焦；手機用手指按住左右滑，也會跟著對焦，放開就選那一題
