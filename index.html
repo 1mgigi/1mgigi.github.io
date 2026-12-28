@@ -383,12 +383,13 @@ const PG_SAY = {
   0: ['還在幫您處理', '官網下單後，這裡就會更新。'],
   1: ['已經下單了', '等官網出貨，就會送回台灣。'],
   2: ['正在回台灣的路上', '到台灣後，我們會拆箱核對。'],
+  3: ['現貨，準備寄出', '包好就寄出給您。'],
   4: ['已經寄出了', '大約兩天會到您的 7-11 門市。'],
   '-1': ['這項已取消', '']
 };
 let pgFor = '';
-// 到台灣還在整理的，照樣算回台灣路上；同一樣商品就合成一行
-const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push(Object.assign({}, l, { s: s })); return a; }, []);
+// 到台灣還在整理的，照樣算回台灣路上；現貨（k）本來就在台灣，寫準備寄出、不畫進度條；同一樣商品就合成一行
+const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 && !l.k ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push(Object.assign({}, l, { s: s })); return a; }, []);
 function drawProg(r){
   const box = $('prog'), el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
   box.textContent = '';
@@ -400,7 +401,7 @@ function drawProg(r){
     g.append(el('h3', say[0]));
     const sd = s === 4 && (its.find(l => l.sd) || {}).sd;
     if (say[1]) g.append(el('p', (sd ? sd + ' 寄出，' : '') + say[1], 'say'));
-    if (s >= 0) { const ol = el('ol'); PG_STEP.forEach(([k, t]) => { const li = el('li', t, (k <= s ? 'ok' : '') + (k === s ? ' now' : '')); if (k === s) li.setAttribute('aria-current', 'step'); ol.append(li); }); g.append(ol); }
+    if (s >= 0 && s !== 3) { const ol = el('ol'); PG_STEP.forEach(([k, t]) => { const li = el('li', t, (k <= s ? 'ok' : '') + (k === s ? ' now' : '')); if (k === s) li.setAttribute('aria-current', 'step'); ol.append(li); }); g.append(ol); }
     const ul = el('ul');
     its.forEach(l => { const li = el('li'), p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean); li.append(el('b', p[0])); const sub = p.slice(1).join('・') + (l.n > 1 ? (p.length > 1 ? '　' : '') + l.n + ' 件' : ''); if (sub) li.append(el('span', sub)); ul.append(li); });
     g.append(ul); box.append(g);

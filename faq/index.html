@@ -374,15 +374,15 @@ const API = 'https://script.google.com/macros/s/AKfycbyV_GyCYxmmR57c5NapXS_Mocq8
 const TX = {
  step: [[1,'已下單'],[2,'回台灣路上'],[4,'已寄出']],
  0: ['還在幫妳處理','買到就會更新在這裡唷'], 1: ['已經下單囉','等官網出貨就會飛回台灣'], 2: ['正在回台灣的路上','到台灣會先拆箱核對～'],
- 4: ['已經寄出囉！','大約兩天到妳的門市'], '-1': ['這項取消囉',''],
+ 3: ['現貨 準備寄出囉','包好就寄出給妳～'], 4: ['已經寄出囉！','大約兩天到妳的門市'], '-1': ['這項取消囉',''],
  fmt: ['編號不太對耶🥺','編號是 6 個英文或數字唷'], none: ['還查不到這筆訂單🥺','再幫我核對一次編號<br>剛填好的話晚點再看唷～'], hold: ['正在幫妳確認訂單','確認好就看得到囉～'],
  net: ['現在連不上🥺','等一下再幫我試一次唷'], wait: ['幫妳查一下～',''], at: '更新時間', sent: '寄出', pc: '件'
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? '' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
 const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
-// 到台灣還在整理的，照樣算回台灣路上；同一樣商品就合成一行
-const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push({...l, s}); return a; }, []);
+// 到台灣還在整理的，照樣算回台灣路上；現貨（k）本來就在台灣，寫準備寄出、不畫進度條；同一樣商品就合成一行
+const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 && !l.k ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push({...l, s}); return a; }, []);
 function drawProg(r) {
   // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
   const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd})));
@@ -391,7 +391,7 @@ function drawProg(r) {
   $('res').innerHTML = g.map(k => {
     const its = ls.filter(l => l.s === k), sd = k === 4 && (its.find(l => l.sd) || {}).sd;
     return `<div class="pg${k < 0 ? ' off' : ''}"><h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
-      + (k < 0 ? '' : '<ol>' + TX.step.map(([n, t]) => `<li class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
+      + (k < 0 || k === 3 ? '' : '<ol>' + TX.step.map(([n, t]) => `<li class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
       + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>';
   }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
 }
