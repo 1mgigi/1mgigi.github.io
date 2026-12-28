@@ -73,7 +73,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 
 .ans{margin-top:14px;padding-top:16px;border-top:1px solid var(--line);min-height:148px;scroll-margin-bottom:80px;max-width:36em}
 .ans h2{font-size:23px;line-height:1.35;margin-bottom:6px}
-.ans p+p{margin-top:8px}.ans strong{font-weight:700}
+.ans p+p{margin-top:8px}.ans strong{font-weight:700}.ans a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px 4px;margin:-8px -4px}
 
 /* 播放列 */
 .dock{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -224,7 +224,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  <ol class="steps">
   <li><b>傳商品給我們</b><span>看到喜歡的</span><p>截圖或連結都可以～<br>再加上顏色和尺寸<br>我們在 LINE 報價給妳</p></li>
   <li><b>確認明細 匯款</b><span>決定要買之後</span><p>我們會傳妳專屬的訂單連結<br>幫我核對商品和金額<br>匯款後填好收件和發票資料<br>再上傳匯款截圖就可以囉</p></li>
-  <li><b>等商品回台灣</b><span>大約 30 個工作天</span><p>我們到美國官網下單<br>集運回台灣 拆箱核對好<br>就寄出給妳～</p></li>
+  <li><b>等商品回台灣</b><span>大約 30 天</span><p>我們到美國官網下單<br>集運回台灣 拆箱核對好<br>就寄出給妳～</p></li>
   <li><b>到 7-11 取貨</b><span>寄出後大約 2 天</span><p>記得帶證件！<br>運費和零頭取貨時一起付🥰</p></li>
  </ol>
 </section>
@@ -269,14 +269,14 @@ section{padding-block:clamp(48px,7vw,96px)}
 {
 // 答案是 Gina 自己寫的（12/28），改字照她的原文。q 問題、t 英文大標題、a 吊牌背面短句（電腦版）、h 第一句、p 說明（一句一行；* 開頭是小標；long＝字多，用小一號）
 const QA = [
- {q:'多久到', t:'How Long', a:'30個\n工作天🩵', h:'預購都要30個工作天🩵', p:[['依品牌出貨時間為主'],['偶爾有折扣季/品牌優惠活動','等待時間會延至五週'],['如果想確認商品進度','都可以直接在官方Line聯絡我們！']]},
+ {q:'多久到', t:'How Long', a:'大約\n30天🩵', h:'預購都要30天🩵', p:[['依品牌出貨時間為主'],['偶爾有折扣季/品牌優惠活動','等待時間會延至五週'],['如果想確認商品進度','都可以直接在官方Line聯絡我們！']]},
  {q:'尺寸怎麼選', t:'Your Size', a:'讓我們\n幫妳評估！', h:'常常煩惱應該拿什麼尺寸🤔', p:[['歐美尺寸/台灣尺寸怎麼分？','對商品尺寸有任何問題','不知道怎麼拿'],['只要提供以下資料⬇️','身高、體重','穿衣習慣（寬鬆/合身）','就可以讓我們幫妳評估！']]},
  {q:'怎麼訂', t:'How to Buy', a:'下單\n步驟✨', h:'下單步驟✨', p:[['①提供商品連結/截圖🔗','②告訴我顏色/尺寸','③使用我們下單系統匯款下單','④填寫收件資料📃']]},
  {q:'怎麼付款', t:'Payment', a:'尾數款項\n貨到付款', h:'所有商品都是使用<br>7-11賣貨便配送', p:[['匯款時會保留商品尾數','剩餘的尾數款項使用貨到付款'],['例：商品總金額$520','先匯款$500','貨到付款$20+$38（運費）']]},
  {q:'運費多少', t:'Shipping', a:'賣貨便\n運費$38', long:1, p:[['*▫️7-11賣貨便（貨到付款）','運費：$38','配送時間：兩天配達門市','➡️全年無休'],['*▫️7-11店到店（0元取貨）','運費：$60','配送時間：兩天配達門市','➡️全年無休'],['*▫️黑貓宅急便','運費：$130','配送時間：一天抵達取貨地址','➡️週日不配送']]},
  {q:'可以退換嗎', t:'Returns', a:'退貨/退款\n注意事項', long:1, p:[['*我們可接受的退換貨理由：','商品瑕疵、污損、尺寸/規格有誤'],['*我們拒絕退換貨的理由：','不想要了、尺寸不合、訂錯商品'],['*遇到瑕疵商品如何處理：','①聯絡我們，並提供「開箱影片」','②請選擇需要直接退款/重新補件','③請依我們的退貨方式','　將錯誤的包裹寄回'],['*退換貨商品的狀態：','①不拆吊牌，不下水','②不在原商品包裝上黏貼寄貨單寄回','　應另外使用其他包裝寄出','③連同商品的配件一併寄回','　（外盒/包裝袋）']]},
  {q:'買不到怎麼辦', t:'Sold Out', a:'我們都會\n全額退款', h:'有些熱門商品的尺寸跑非常快', p:[['常常會遇到客人','還沒付款就售完了🥲'],['如果有未購買到的情況','我們都會全額退款'],['也可以告訴我','希望更換成其他商品','讓我們重新幫妳訂購！']]},
- {q:'你們是誰', t:'I’m Gigi', a:'我是Gigi', h:'我是Gigi', p:[['住在臺灣的美國代購🇺🇸','從選品、下單到出貨','都由我一人負責！','妳們的問題 我最清楚！'],['喜歡歐美品牌的姐妹們','一定要逛逛我的Line社群','每天都會更新各種資訊❤️‍🔥']]},
+ {q:'你們是誰', t:'I’m Gigi', a:'我是Gigi', h:'我是Gigi', p:[['住在臺灣的美國代購🇺🇸','從選品、下單到出貨','都由我一人負責！','妳們的問題 我最清楚！'],['喜歡歐美品牌的姐妹們','一定要逛逛我的<a href="https://line.me/ti/g2/uQgJ7qLsZ0eRgwdKx79Gw8XtR6Tj3YewKnwPEQ?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">Line社群</a>','每天都會更新各種資訊❤️‍🔥']]},
  {q:'訂單到哪了', t:'My Order', a:'隨時看到\n商品動態📦', h:'每筆訂單都會有一個訂單編號', p:[['只要往下滑填寫編號查詢','或打開原本填寫的下單連結','就可以隨時看到商品動態囉📦']]}
 ];
 const $ = id => document.getElementById(id), N = QA.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = matchMedia('(max-width:899px)');
@@ -326,7 +326,10 @@ function run() { if (!raf && !calm) raf = requestAnimationFrame(tick); }
 const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) { last = performance.now(); run(); } }); io.observe($('hang'));
 
 const hang = $('hang');
-hang.addEventListener('pointerdown', e => { drag = {x:e.clientX, a, m:0, v:0}; hang.setPointerCapture(e.pointerId); run(); });
+// 手機的連結印在會轉的吊牌上，瀏覽器有時判斷不到點了誰，所以自己看手指是不是落在字上
+const linkAt = e => { const l = mob.matches && Math.cos(a * Math.PI / 180) < -.5 && $('ans').querySelector('a'); if (!l) return null; const r = l.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom ? l : null; };
+hang.addEventListener('click', e => { const l = linkAt(e); if (l && !e.target.closest('a')) l.click(); });
+hang.addEventListener('pointerdown', e => { if (linkAt(e)) return; drag = {x:e.clientX, a, m:0, v:0}; hang.setPointerCapture(e.pointerId); run(); });
 hang.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; drag.v = drag.a + dx * .9 - a; a = drag.a + dx * .9; drag.m = Math.max(drag.m, Math.abs(dx)); if (calm) paint(); });
 const drop = e => { if (!drag) return; const d = drag; drag = null; v = d.v * 30; sway = 0;
   if (mob.matches) { const dx = e.clientX - d.x; if (e.type === 'pointerup' && (d.m < 6 || Math.abs(dx) > 36)) { const k = d.m >= 6 && dx > 0 ? -1 : 1; stop(); pick(cur + k, true, -k); } else { to = Math.round((d.a - 180) / 360) * 360 + 180; run(); } return; }
@@ -404,7 +407,7 @@ $('tf').addEventListener('submit', e => { e.preventDefault(); $('ti').blur(); as
 try { const c = localStorage.getItem('pg-last'); if (c) ask(c, true); } catch (e) {}   // 這台手機查過的，下次打開直接顯示
 
 // 實拍照：[編號, 品牌, 小圖寬度（高度都當 560）, 照片說明]。每次打開順序都不一樣，同品牌盡量不排在一起
-const PH = [['01','rhode',370,'rhode 唇彩四色和包裝'],['02','rhode',584,'手拿 rhode 唇彩四色'],['03','vs',315,'維密粉色水鑽肩帶內衣'],['04','vs',533,'維密粉色緞面短袖睡衣'],['05','owala',506,'owala 粉紫色吸管杯'],['06','hco',405,'Hollister 麻花針織衫三色'],['07','rhode',477,'rhode 灰色泡泡包'],['08','rhode',420,'rhode 橘色禮盒開箱'],['09','brandy',457,'Brandy Melville 碎花上衣'],['10','subdued',477,'Subdued 翅膀牛仔褲'],['11','hco',478,'Hollister 蕾絲背心兩色'],['12','hco',420,'Hollister 背心、上衣和格紋褲'],['13','subdued',420,'Subdued 紫色亮片翅膀背心'],['14','vs',420,'維密粉色水鑽內衣'],['15','rhode',560,'rhode 整批到貨'],['16','rhode',880,'rhode 提亮乳兩色'],['17','vs',457,'維密水鑽肩帶近拍'],['18','vs',447,'維密黑色水鑽肩帶內衣'],['19','subdued',560,'Subdued 亮片翅膀上衣和牛仔褲'],['20','rhode',477,'rhode 灰色禮盒開箱'],['21','rhode',576,'推車上滿滿的 rhode']];
+const PH = [['01','rhode',370,'rhode 唇彩四色和包裝'],['02','rhode',584,'手拿 rhode 唇彩四色'],['03','vs',315,'維密粉色水鑽肩帶內衣'],['04','vs',533,'維密粉色緞面短袖睡衣'],['05','owala',506,'owala 粉紫色吸管杯'],['06','hco',405,'Hollister 麻花針織衫三色'],['07','rhode',477,'rhode 灰色泡泡包'],['08','rhode',420,'rhode 橘色禮盒開箱'],['10','subdued',477,'Subdued 翅膀牛仔褲'],['11','hco',478,'Hollister 蕾絲背心兩色'],['12','hco',420,'Hollister 背心、上衣和格紋褲'],['13','subdued',420,'Subdued 紫色亮片翅膀背心'],['14','vs',420,'維密粉色水鑽內衣'],['15','rhode',560,'rhode 整批到貨'],['16','rhode',880,'rhode 提亮乳兩色'],['17','vs',457,'維密水鑽肩帶近拍'],['18','vs',447,'維密黑色水鑽肩帶內衣'],['19','subdued',560,'Subdued 亮片翅膀上衣和牛仔褲'],['20','rhode',477,'rhode 灰色禮盒開箱'],['21','rhode',576,'推車上滿滿的 rhode']];
 const clash = o => { const h = Math.ceil(o.length / 2), rows = [o.slice(0, h), o.slice(h)]; return rows.reduce((n, r) => n + r.filter((x, i) => x[1] === r[(i + 1) % r.length][1]).length, 0); };
 let best = PH, bad = clash(PH);
 for (let k = 0; k < 400 && bad; k++) { const o = PH.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), c = clash(o); if (c < bad || !k) { best = o; bad = c; } }
