@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-look="mint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>1mgigi 常見問題</title>
+<meta name="description" content="1mgigi 美國代購：多久到、尺寸、付款、運費、退換，還有訂單進度查詢。">
+<meta property="og:title" content="1mgigi 常見問題">
+<meta property="og:description" content="多久到、尺寸、付款、運費、退換，也可以查訂單進度">
+<link rel="icon" href="../icon-180.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="round.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="hand.woff2" as="font" type="font/woff2" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+<style>
+:root{--tc:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;--en:-apple-system,BlinkMacSystemFont,"Segoe UI",var(--tc);--title:"Playfair Display","Didot","Bodoni 72",Georgia,serif}
+[data-look=mint]{color-scheme:light;--bg:#c3e5e0;--bg2:#d9f0ec;--ink:#0f211e;--soft:#2f4f49;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--img:url(mint.jpg);--edge:#6fa8a0}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--cjk,var(--en)),var(--en);-webkit-font-smoothing:antialiased;overflow-x:clip;}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+h2{font-size:clamp(28px,4.4vw,44px);line-height:1.2;font-weight:500;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+
+/* 標題：辰宇落雁體（手寫）；內文：Chiron GoRound TC 細圓。都是 OFL 開源字體，檔案只含頁面用到的字，改字後跑 mk_fonts.py */
+@font-face{font-family:Hand;src:url(hand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Round;src:url(round.woff2) format("woff2");font-weight:300 500;font-display:swap}
+body{font-weight:var(--wb,400);letter-spacing:var(--ls,0)}
+h2,.ans h2,.steps b,.back b{font-family:var(--cjkh,inherit),var(--cjk,inherit),var(--en)!important;font-weight:var(--wh,600)!important}
+.ans h2{font-size:calc(var(--fh)*var(--hs,1))!important}.ans p{font-size:calc(var(--fp)*var(--bs,1))!important}
+section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b{font-size:calc(22px*var(--hs,1))!important;line-height:1.3}.steps p,.steps span,.slip p{font-size:calc(16px*var(--bs,1))}
+.back>b{font-size:clamp(30px,4.2vw,60px)!important;white-space:pre;line-height:1.15!important}
+.list button,.top,.dock .now{font-size:calc(var(--f,15px)*var(--bs,1))!important}.list button{--f:19px;letter-spacing:.02em}.top h1{font-size:inherit!important}
+:root{--cjk:Round;--cjkh:Hand;--wb:300;--wh:400;--hs:1.3;--bs:1;--ls:.04em;--fh:23px;--fp:17px}@media(min-width:900px){:root{--fh:28px}.list button{--f:23px}}@media(max-width:899px) and (max-height:695px){:root{--fh:21px;--fp:15px}.list button{--f:18px}}
+
+
+.stage{position:relative;overflow:hidden;background:var(--bg) var(--img) 50% 30%/cover}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:15px}
+.top h1{font-size:16px;font-weight:500}.top{line-height:1.35;padding-top:8px;align-items:flex-start}.top span{display:block}#pause{text-align:right}
+.grid{display:grid;position:relative;z-index:1;padding-bottom:40px}
+
+/* 會轉的吊牌：--hy 孔的高度、--hr 孔半徑、--k 珍珠鍊的放大倍率、--top 吊牌上緣 */
+.hang{--hy:39px;--hr:10.5px;--k:1.5;--top:86px;--R:26px;position:relative;margin-top:-56px;perspective:1200px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.hang:active{cursor:grabbing}
+.chain{position:absolute;left:50%;width:calc(80px*var(--k));height:calc(300px*var(--k));margin-left:calc(-40px*var(--k));top:calc(var(--top) + var(--hy) - 270px*var(--k));background:url(chain-back.png) 0 0/100% 100%;pointer-events:none}
+.chain.f{background-image:url(chain-front.png)}
+.tag{position:absolute;left:50%;top:var(--top);height:calc(100% - var(--top) - 20px);aspect-ratio:56/78;transform-style:preserve-3d;transform:translateX(-50%) rotateX(3deg) rotateY(var(--a,-24deg))}
+.tag>*{position:absolute;inset:0;border-radius:var(--R);-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 50% var(--hy),#0000 var(--hr),#000 calc(var(--hr) + .6px))}
+.tag>.shade{--m:none;transform:translateZ(-12px);box-shadow:0 24px 40px #0b3a3470,0 10px 18px #0b3a3440}
+.rim{background:linear-gradient(100deg,#4f938b,#a9dcd5 30%,#5fa39b 55%,#c9ece7 80%,#4f938b)}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#c5e8e3 url(tag.jpg) 50% 42%/cover;overflow:hidden;color:#0f211e}
+.front{transform:translateZ(9px)}
+.back{transform:rotateY(180deg) translateZ(9px);background-image:linear-gradient(165deg,#e6f6f3,#b7e1da);display:flex;flex-direction:column;justify-content:flex-end;padding:34px;text-align:left}
+/* 珠光（casper 不要邊框，厚度只靠側面和影子） */
+.face::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,#fff0 30%,#fff9 44%,#f7dcef66 50%,#cfe0ff66 55%,#fff0 68%);background-size:300% 100%;background-position:var(--s,50%) 0;box-shadow:inset 0 1px 0 #ffffffe6,inset 0 0 0 .5px #ffffff80}
+.eye{position:absolute;z-index:2;left:50%;top:var(--hy);width:calc(var(--hr)*3.5);height:calc(var(--hr)*3.5);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#24423e 57%,#0000 61%),conic-gradient(from 300deg,#fff,#8fa9a5 14%,#eef5f4 27%,#6f8d89 42%,#dfeae8 55%,#fff 63%,#7f9b97 78%,#fff);box-shadow:0 1px 1px #fff,1.5px 2.5px 4px #1d4a4480,inset 0 0 1px #24423e}
+.print{position:absolute;z-index:1;inset:auto 30px 26px;display:flex;justify-content:space-between;font-size:14px;color:#2f5f58;text-shadow:0 1px 0 #ffffffcc}
+.back>*{position:relative;z-index:1}.back>.eye{position:absolute;z-index:2}
+.back small{font-size:14px;line-height:1.4}
+.back b{font-weight:600;font-size:clamp(23px,3.1vw,42px);line-height:1.22;margin-top:4px;text-wrap:balance}
+
+.big{font:italic 500 clamp(60px,16vw,92px)/1.05 var(--title);letter-spacing:-.02em;white-space:nowrap;margin:0 0 18px;position:relative;z-index:2;pointer-events:none}
+.big span{display:inline-block}
+.big.in span{animation:focus .55s ease-out both}
+@keyframes focus{from{filter:blur(12px);opacity:.25}to{filter:none;opacity:1}}
+
+.list{display:flex;flex-wrap:wrap;column-gap:16px;margin-inline:-4px}
+.list button{font-size:19px;line-height:1.3;min-height:44px;padding:0 4px;transition:filter .3s,opacity .3s;touch-action:pan-y}
+.list sup{font-size:11px;margin-left:2px;opacity:.75}
+.list button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.list.focus button:not(.on){filter:blur(3.5px);opacity:.6}
+
+.ans{margin-top:14px;padding-top:16px;border-top:1px solid var(--line);min-height:148px;scroll-margin-bottom:80px;max-width:36em}
+.ans h2{font-size:23px;line-height:1.35;margin-bottom:6px}
+.ans p+p{margin-top:8px}
+
+/* 播放列 */
+.dock{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.dock .wrap{display:flex;align-items:center;gap:2px;height:72px}
+.dock button{width:44px;height:44px;display:grid;place-items:center;flex:none}
+.dock svg{width:20px;height:20px;fill:currentColor}
+.dock .now{flex:1;padding-inline:8px;font-size:14px;line-height:1.3;white-space:nowrap;overflow:hidden}
+.bar{height:2px;background:var(--line);margin-top:7px}
+.bar i{display:block;height:100%;background:var(--ink);transform-origin:0 0;transform:scaleX(.111)}
+.line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;border-radius:4px;white-space:nowrap}
+
+section{padding-block:clamp(48px,7vw,96px)}
+.steps{list-style:none;padding:0;margin-top:28px;border-bottom:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:1fr;gap:4px;padding:20px 0;border-top:1px solid var(--line)}
+.steps b{font-size:21px;font-weight:600;line-height:1.35}
+.steps span{color:var(--soft)}
+.steps p{max-width:34em}
+.say{background:var(--bg2)}
+/* 實拍照片牆：兩排往不同方向慢慢流動，手指可以推，點了看大圖 */
+.wall{--ph:clamp(204px,25vw,320px);padding-inline:0;overflow:hidden}
+.wall .sub{margin-top:10px;color:var(--soft)}
+.row{overflow:hidden;margin-top:26px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.row+.row{margin-top:10px}
+.row:active{cursor:grabbing}
+.row>div{display:flex;gap:10px;width:max-content;will-change:transform}
+.row button{flex:none;height:var(--ph);width:calc(var(--ph)*var(--r));border-radius:12px;overflow:hidden;background:#a9d9d2;cursor:inherit;-webkit-touch-callout:none}
+.row button:focus-visible{outline-offset:-4px;outline-color:#fff}
+.row img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .4s}.row img.ok{opacity:1}
+.zoom{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#0b1816;color:#f1f7f5;touch-action:none;user-select:none;-webkit-user-select:none}
+.zoom:not([open]){display:none}.zoom::backdrop{background:none}
+.zoom img{position:absolute;inset:64px 0 84px;margin:auto;max-width:min(100vw - 24px,1100px);max-height:calc(100% - 148px);border-radius:12px;-webkit-user-drag:none}
+.zoom button{position:absolute;width:52px;height:52px;display:grid;place-items:center;border-radius:50%}.zoom button:focus-visible{outline-color:#fff}
+.zoom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#zx{top:calc(6px + env(safe-area-inset-top,0px));right:10px}#zp,#zn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}#zp{left:calc(50% - 84px)}#zn{right:calc(50% - 84px)}
+.slips{display:grid;gap:14px;margin-top:28px}
+.slip{background:linear-gradient(160deg,#d8f1ed,#a9d9d2);border-radius:14px;padding:44px 10px 10px;display:flex;-webkit-mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px)}
+.slip img{width:100%;height:auto;align-self:stretch;object-fit:contain;background:#fff;border-radius:8px;padding:8px 0}
+/* 查訂單進度 */
+.track{padding-bottom:0}
+.track .sub{margin-top:10px;color:var(--soft)}
+.track form{display:flex;gap:8px;margin-top:22px;max-width:430px}
+.track input{flex:1;min-width:0;height:54px;border:1.5px solid var(--ink);border-radius:12px;background:#f3fbf9;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em;padding:0 16px}
+.track input::placeholder{color:#4b6b65;letter-spacing:.04em}
+.track form button{flex:none;height:54px;padding:0 22px;border-radius:12px;background:var(--btn);color:var(--btnink);font-weight:500}
+.res{display:grid;gap:12px;margin-top:20px;max-width:520px}.res:empty{display:none}
+.pg{background:linear-gradient(160deg,#eaf8f5,#c9ebe5);border-radius:16px;padding:20px}
+.pg h3{font-family:var(--cjkh),var(--cjk),var(--en);font-weight:400;font-size:29px;line-height:1.25}
+.pg .st{color:var(--soft);margin-top:4px}
+.pg ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px}
+.pg ol li{position:relative;text-align:center;font-size:12.5px;line-height:1.4;letter-spacing:0;color:var(--soft);padding-top:24px;white-space:nowrap}
+.pg ol li::before{content:"";position:absolute;z-index:1;top:3px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e4f5f2;border:1.5px solid var(--edge)}
+.pg ol li+li::after{content:"";position:absolute;top:8px;right:50%;width:100%;height:2px;background:#8fc3bb}
+.pg ol li.ok::before{background:var(--ink);border-color:var(--ink)}.pg ol li.ok+li.ok::after{background:var(--ink)}
+.pg ol li.now{color:var(--ink);font-weight:500}.pg ol li.now::before{box-shadow:0 0 0 5px #0f211e26}
+.pg ul{list-style:none;padding:0;margin:18px 0 -10px;border-top:1px solid var(--line)}
+.pg ul li{padding:10px 0;line-height:1.45}.pg ul li+li{border-top:1px solid var(--line)}
+.pg ul b{display:block;font-weight:500;letter-spacing:0}.pg ul span{display:block;font-size:14px;color:var(--soft)}
+.pg.off{background:#ffffff59}
+.res .at{font-size:13px;color:var(--soft)}
+.end{position:relative;background:var(--bg) var(--img) 50% 85%/cover}
+.end{padding-bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+.end h2{margin-bottom:22px}
+@media(min-width:700px){
+ .steps li{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,2fr);gap:24px}
+}
+@media(min-width:900px){
+ .slips{grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+ .track .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:start}.track .res{margin-top:0;max-width:none}
+ .top{align-items:center;padding-top:0}.top span{display:inline}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:center;min-height:min(820px,calc(100svh - 172px));padding-bottom:56px}
+ .hang{height:min(78svh,700px);align-self:start}
+ .big{font-size:clamp(84px,8.6vw,126px);margin:0 0 34px -7vw}
+ .list button{font-size:23px}.list{column-gap:22px}
+ .ans h2{font-size:28px}.ans{font-size:17px}
+}
+/* 手機：吊牌放大成主畫面，答案直接印在背面；左右滑換下一題 */
+@media(max-width:899px){
+ .top{padding-top:0;align-items:center;min-height:44px;font-size:14px}.top h1{font-size:15px}.top span{display:inline}
+ .grid{padding-bottom:36px}
+ .hang{--hy:26px;--hr:7px;--k:1;--top:48px;--R:22px;--H:clamp(356px,calc(100svh - 324px),480px);height:calc(var(--H) + 66px);margin-top:-44px;scroll-margin-bottom:220px}
+ .tag{height:var(--H);width:min(80vw,350px);aspect-ratio:auto}
+ .back{padding:22px 24px 26px}
+ .print{inset:auto 26px 24px;font-size:13px}
+ .back>small,.back>b{display:none}
+ .back>.big{position:absolute;top:50px;left:0;right:0;text-align:center;margin:0;font-size:min(13.8vw,62px)}
+ .back .ans{margin:0;padding:14px 0 0;border:0;min-height:0;background:radial-gradient(circle,#3f857c 1px,#0000 1.4px) 0 0/8px 3px repeat-x}
+ .ans h2{font-size:23px;line-height:1.3;margin-bottom:8px;font-weight:600}.ans p{font-size:17px;line-height:1.6}.ans p+p{margin-top:6px}
+ .list{column-gap:14px;justify-content:center}
+ .dock .now b{display:none}
+ h2{font-size:30px}
+ .steps{border:0;margin-left:8px;border-left:1.5px solid var(--edge)}
+ .steps li{border:0;padding:0 0 34px 26px;position:relative}.steps li:last-child{padding-bottom:4px}
+ .steps li::before{content:"";position:absolute;left:-8px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+ .steps b{font-size:23px}
+ .ans h2,.ans p,.steps p,.end h2{white-space:nowrap}
+}
+@supports not (height:1svh){@media(max-width:899px){.hang{--H:410px}}}
+@media(max-width:899px) and (max-height:695px){
+ .hang{--H:clamp(322px,calc(100svh - 292px),384px);--top:42px;height:calc(var(--H) + 56px)}
+ .back>.big{top:44px;font-size:13.4vw}
+ .back{padding:16px 22px 22px}.back .ans{padding-top:10px}.ans h2{font-size:21px;margin-bottom:5px}.ans p{font-size:15px;line-height:1.5}.ans p+p{margin-top:4px}
+ .list button{font-size:18px;min-height:40px}.list{column-gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.big.in span{animation:none}.list button{transition:none}}
+</style>
+</head>
+<body>
+
+<main>
+<div class="stage"><div class="wrap">
+ <header class="top"><h1><span>1mgigi </span><span>美國代購</span></h1><p id="pause" hidden><span>1/5 前</span><span>暫停接單</span></p></header>
+ <div class="grid">
+  <div class="hang" id="hang">
+   <div class="chain"></div>
+   <div class="tag" id="tag">
+    <div class="shade"></div>
+    <div class="rim" style="transform:translateZ(-7.5px)"></div>
+    <div class="rim" style="transform:translateZ(-5px)"></div>
+    <div class="rim" style="transform:translateZ(-2.5px)"></div>
+    <div class="rim" style="transform:translateZ(0px)"></div>
+    <div class="rim" style="transform:translateZ(2.5px)"></div>
+    <div class="rim" style="transform:translateZ(5px)"></div>
+    <div class="rim" style="transform:translateZ(7.5px)"></div>
+    <div class="face front"><i class="eye"></i><p class="print"><span>美國官網代購</span><span>@144oemxd</span></p></div>
+    <div class="face back" id="back"><i class="eye"></i><small id="tq" aria-hidden="true">多久到</small><b id="ta" aria-hidden="true">約 1 個月</b></div>
+   </div>
+   <div class="chain f"></div>
+  </div>
+  <div id="side">
+   <div class="big" id="big" aria-hidden="true"></div>
+   <div class="list" id="list" role="group" aria-label="常見問題"></div>
+   <div class="ans" id="ans" aria-live="polite"></div>
+  </div>
+ </div>
+</div></div>
+
+<section class="track" id="track"><div class="wrap">
+ <div>
+  <h2>我的訂單到哪了</h2>
+  <p class="sub">填過訂單連結的都可以查唷～<br>代號就在那個連結裡面</p>
+  <form id="tf" novalidate><input id="ti" aria-label="訂單代號，或貼上訂單連結" placeholder="訂單代號 6 碼" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查進度</button></form>
+ </div>
+ <div class="res" id="res" aria-live="polite"></div>
+</div></section>
+<section class="wrap">
+ <h2>從傳圖到取貨</h2>
+ <ol class="steps">
+  <li><b>傳商品給我們</b><span>看到喜歡的</span><p>截圖或連結都可以～<br>再加上顏色和尺寸<br>我們在 LINE 報價給妳</p></li>
+  <li><b>確認明細 匯款</b><span>決定要買之後</span><p>我們會傳妳專屬的訂單連結<br>幫我核對商品和金額<br>匯款後填好收件和發票資料<br>再上傳匯款截圖就可以囉</p></li>
+  <li><b>等商品回台灣</b><span>大約 3 到 5 週</span><p>我們到美國官網下單<br>集運回台灣 拆箱核對好<br>就寄出給妳～</p></li>
+  <li><b>到 7-11 取貨</b><span>寄出後大約 2 天</span><p>記得帶證件！<br>運費和零頭取貨時一起付🥰</p></li>
+ </ol>
+</section>
+
+<section class="wall" id="wall">
+ <div class="wrap"><h2>商品實拍</h2><p class="sub">全部都是實拍唷～<br>點照片可以放大看🩵</p></div>
+ <div class="row"><div></div></div>
+ <div class="row"><div></div></div>
+</section>
+
+<section class="say"><div class="wrap">
+ <h2>客人怎麼說</h2>
+ <div class="slips">
+  <div class="slip"><img src="p/s1.webp" width="1052" height="254" loading="lazy" alt="客人的 LINE 截圖：本來有好幾間代購在選，最後發現妳真的很用心，所以果斷選擇妳！之後有需要的話我也還會再跟妳買！謝謝妳～"></div>
+  <div class="slip"><img src="p/s2.webp" width="1052" height="250" loading="lazy" alt="客人的 LINE 截圖：您好～我收到商品了！好喜歡 謝謝您，好開心用這麼便宜的價格買到 辛苦了！"></div>
+  <div class="slip"><img src="p/s3.webp" width="1052" height="424" loading="lazy" alt="客人的 LINE 截圖：我收到了 謝謝妳。真的太美了。而且你的價格真的好棒"></div>
+ </div>
+</div></section>
+
+<section class="end"><div class="wrap">
+ <h2>沒找到答案？<br>直接問我們就可以囉！</h2>
+ <a class="line" href="https://line.me/R/ti/p/@144oemxd">加 LINE：@144oemxd</a>
+</div></section>
+</main>
+
+<nav class="dock" aria-label="切換問題"><div class="wrap">
+ <button id="prev" aria-label="上一題"><svg viewBox="0 0 20 20"><path d="M3 3h2.5v14H3zM17 3v14L6.5 10z"/></svg></button>
+ <button id="play" aria-label="自動播放"><svg viewBox="0 0 20 20"><path id="pi" d="M5 2.5v15L17.5 10z"/></svg></button>
+ <button id="next" aria-label="下一題"><svg viewBox="0 0 20 20"><path d="M14.5 3H17v14h-2.5zM3 3v14l10.5-7z"/></svg></button>
+ <div class="now"><span id="now"></span><div class="bar"><i id="fill"></i></div></div>
+ <a class="line" href="https://line.me/R/ti/p/@144oemxd">加 LINE</a>
+</div></nav>
+
+<dialog class="zoom" id="zoom" aria-label="商品實拍大圖">
+ <img id="zi" alt="">
+ <button id="zx" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+ <button id="zp" aria-label="上一張"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+ <button id="zn" aria-label="下一張"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+</dialog>
+
+<script>
+{
+// 要改答案，改這裡就好。q 問題、t 英文大標題、a 吊牌背面短句（電腦版）、h 一句話答案、p 說明（每一組裡一句一行，一行最多 14 個字，手機才不會跨行）
+const QA = [
+ {q:'多久到', t:'One Month', a:'一個月\n左右唷', h:'預購大約一個月唷！', p:[['大部分是 3 到 5 週～','遇到活動可能會晚幾天🥹','有延誤會在 LINE 跟妳說'],['現貨不用等！','寄出後大約兩天到門市']]},
+ {q:'尺寸怎麼選', t:'Your Size', a:'傳身高體重\n給我～', h:'抓不好尺寸直接問我！', p:[['寶寶幫我提供身高體重～','還有平常穿的尺寸','喜歡合身或寬鬆也跟我說'],['內衣再跟我說下圍和罩杯🩵']]},
+ {q:'怎麼訂', t:'How to Buy', a:'傳圖給我\n報價！', h:'喜歡的直接傳給我！', p:[['截圖或連結都可以～','再跟我說顏色和尺寸','我幫妳報價'],['確認明細、匯款完成','訂單就成立囉🥰']]},
+ {q:'怎麼付款', t:'Payment', a:'先匯整數\n就好！', h:'先匯整數 零頭取貨付～', p:[['像商品是 $560','先匯 $500 就好','剩下 $60 取貨時再付～'],['匯款帳號看 LINE 的明細唷','也可以無卡！只限中信']]},
+ {q:'運費多少', t:'Shipping', a:'運費 $38 唷', h:'賣貨便運費 $38 唷！', p:[['取貨的時候再付就可以～','沒有含在商品金額裡'],['兩筆訂單可以一起寄','不用付兩次運費🩵']]},
+ {q:'可以退換嗎', t:'Returns', a:'先拍照\n給我看！', h:'寄錯或瑕疵可以唷！', p:[['吊牌先不要剪','拍照傳到 LINE 給我們～','會幫妳更換、補寄或退款'],['不合身或不喜歡沒辦法退🥺','下單前先確認好尺寸唷']]},
+ {q:'買不到怎麼辦', t:'Sold Out', a:'會全額\n退款唷', h:'沒買到會全額退款！', p:[['有時候款式太搶手','我們結帳前就缺貨了🥲','買不到會在 LINE 跟妳說'],['公司戶要上班日才能轉帳','再麻煩等我們一下唷～']]},
+ {q:'你們是誰', t:'Hello Gigi', a:'美國官網\n代購', h:'哈囉～我們是 1mgigi！', p:[['幫妳在美國官網買','Hollister、Victoria’s Secret','集運回台灣再寄到 7-11'],['我們是代購 不是品牌官方唷']]},
+ {q:'訂單到哪了', t:'My Order', a:'輸入代號\n查進度～', h:'輸入代號就查得到唷！', p:[['往下滑一點就可以查～','或打開妳填過的訂單連結','也會直接看到進度🩵'],['還沒填過連結的查不到唷']]}
+];
+const $ = id => document.getElementById(id), N = QA.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = matchMedia('(max-width:899px)');
+const mod = (n, m) => ((n % m) + m) % m;
+let cur = -1, blurT = 0;
+
+$('list').innerHTML = QA.map((x, i) => `<button data-i="${i}" aria-pressed="false">${x.q}<sup aria-hidden="true">${i + 1}</sup></button>`).join('');
+const btns = [...$('list').children];
+const focusOn = i => { $('list').classList.toggle('focus', i >= 0); btns.forEach((b, k) => b.classList.toggle('on', k === i)); };
+
+const answer = x => { $('ans').innerHTML = `<h2>${x.h}</h2>` + x.p.map(g => `<p>${g.join('<br>')}</p>`).join(''); };
+const title = x => { $('big').innerHTML = '<span>' + x.t + '</span>'; $('big').classList.remove('in'); void $('big').offsetWidth; $('big').classList.add('in'); };
+function pick(i, spin = true, dir = 1) {
+  i = mod(i, N); const x = QA[i], fresh = i !== cur; cur = i;
+  btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  $('now').innerHTML = `${i + 1}/${N}<b style="font-weight:500">　${x.q}</b>`;
+  if (fresh) {
+    if (!mob.matches) { title(x); answer(x); }
+  }
+  if (!playing) $('fill').style.transform = `scaleX(${(i + 1) / N})`;
+  if (spin) flip(x, dir);
+}
+
+// 吊牌：平常慢慢轉；選了問題就轉到背面，停下來微微晃
+let cur0 = true, a = -24, to = null, v = 0, sway = 0, drag = null, pend = null, last = 0, seen = true, raf = 0;
+const setBack = x => { $('tq').textContent = x.q; $('ta').textContent = x.a; if (mob.matches) { title(x); answer(x); } };
+function flip(x, dir) {
+  if (calm) { setBack(x); a = to = 180; paint(); return; }
+  if (Math.cos(a * Math.PI / 180) > .02) setBack(x); else pend = x;   // 背面朝外時，等轉過去再換字
+  let g = dir * (Math.ceil((a * dir - 180) / 360) * 360 + 180); if ((g - a) * dir < (mob.matches && cur0 ? 100 : 200)) g += 360 * dir;
+  cur0 = false;
+  to = g; sway = 0; run();
+}
+function paint() { $('tag').style.setProperty('--a', a + 'deg'); $('tag').style.setProperty('--s', mod(50 + a * .55, 100) + '%'); }
+function tick(t) {
+  raf = 0; const d = Math.min(50, t - last || 16) / 1000; last = t;
+  if (drag) {} else if (to === null) a += d * 34;
+  else { sway += d; const g = to + (mob.matches ? -9 + Math.sin(sway * 2.2) * 6 * Math.max(0, 1 - sway / 4) : Math.sin(sway * .9) * 13 * Math.min(1, sway / 2)); v += ((g - a) * 22 - v * 7.5) * d; a += v * d; }
+  if (pend && Math.cos(a * Math.PI / 180) > .02) { setBack(pend); pend = null; }
+  if (mob.matches && to !== null && !drag && !pend && sway > 4.5 && Math.abs(v) < .3) { a = to - 9; paint(); return; }   // 手機轉完就停在微側的角度：看得到厚度，字也好讀
+  paint(); if (seen) run();
+}
+function run() { if (!raf && !calm) raf = requestAnimationFrame(tick); }
+const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) { last = performance.now(); run(); } }); io.observe($('hang'));
+
+const hang = $('hang');
+hang.addEventListener('pointerdown', e => { drag = {x:e.clientX, a, m:0, v:0}; hang.setPointerCapture(e.pointerId); run(); });
+hang.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; drag.v = drag.a + dx * .9 - a; a = drag.a + dx * .9; drag.m = Math.max(drag.m, Math.abs(dx)); if (calm) paint(); });
+const drop = e => { if (!drag) return; const d = drag; drag = null; v = d.v * 30; sway = 0;
+  if (mob.matches) { const dx = e.clientX - d.x; if (e.type === 'pointerup' && (d.m < 6 || Math.abs(dx) > 36)) { const k = d.m >= 6 && dx > 0 ? -1 : 1; stop(); pick(cur + k, true, -k); } else { to = Math.round((d.a - 180) / 360) * 360 + 180; run(); } return; }
+  to = d.m < 6 && e.type === 'pointerup' ? (Math.round(a / 180) + 1) * 180 : Math.round((a + v * .22) / 180) * 180; if (calm) { a = to; paint(); } };
+hang.addEventListener('pointerup', drop); hang.addEventListener('pointercancel', drop);
+
+// 清單：滑鼠移到就對焦；手機用手指按住左右滑，也會跟著對焦，放開就選那一題
+const at = e => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest('#list button'); return b ? +b.dataset.i : -1; };
+let touch = -1;
+$('list').addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') { clearTimeout(blurT); touch = at(e); focusOn(touch); } });
+$('list').addEventListener('pointermove', e => { const i = at(e); if (e.pointerType === 'mouse') focusOn(i); else if (touch >= 0 && i >= 0 && i !== touch) focusOn(touch = i); });
+$('list').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') focusOn(-1); });
+const settle = () => { clearTimeout(blurT); blurT = setTimeout(() => focusOn(-1), 900); };   // 放開後 0.9 秒全部恢復清楚
+$('list').addEventListener('pointercancel', () => { touch = -1; focusOn(-1); });
+$('list').addEventListener('pointerup', e => { if (e.pointerType !== 'mouse' && touch >= 0) { const i = touch; touch = -1; choose(i); } });
+$('list').addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.i !== cur) choose(+b.dataset.i); });
+function choose(i) { stop(); pick(i); focusOn(i); settle(); show(); }
+const show = () => $(mob.matches ? 'hang' : 'ans').scrollIntoView({block:'nearest', behavior:calm ? 'auto' : 'smooth'});
+
+// 播放列
+let playing = false, anim = null;
+function stop() { if (!playing) return; playing = false; anim?.cancel(); $('pi').setAttribute('d', 'M5 2.5v15L17.5 10z'); $('play').setAttribute('aria-label', '自動播放'); $('fill').style.transform = `scaleX(${(cur + 1) / N})`; }
+function lap() { anim = $('fill').animate([{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], {duration:8000}); anim.onfinish = () => { if (playing) { pick(cur + 1); lap(); } }; }
+$('play').onclick = () => { if (playing) return stop(); playing = true; $('pi').setAttribute('d', 'M4 3h4v14H4zM12 3h4v14h-4z'); $('play').setAttribute('aria-label', '暫停'); show(); lap(); };
+$('prev').onclick = () => { stop(); pick(cur - 1); show(); };
+$('next').onclick = () => { stop(); pick(cur + 1); show(); };
+
+$('pause').hidden = Date.now() >= new Date(2027, 0, 5).getTime();
+// 手機把大標題和答案搬到吊牌上，電腦放在右邊
+function place() {
+  if (mob.matches) { $('back').append($('big')); $('back').append($('ans')); }
+  else { $('side').prepend($('big')); $('side').append($('ans')); }
+}
+mob.addEventListener('change', () => { place(); title(QA[Math.max(cur, 0)]); answer(QA[Math.max(cur, 0)]); to = 180; a = 180; run(); });
+place();
+if (mob.matches && !calm) { a = -70; to = 0; $('now').textContent = `1/${N}`; setTimeout(() => { if (cur < 0) pick(0); }, 1300); }   // 先看到 logo，再翻到第一題
+else { setBack(QA[0]); pick(0, mob.matches); }
+paint(); run();
+
+// 查訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 台灣整理中、4 已寄出、-1 已取消
+const API = 'https://script.google.com/macros/s/AKfycbyV_GyCYxmmR57c5NapXS_Mocq8nM0dxsH-lBfzNmYQ4oDolAj1IWk8SGzDNHXE9nFX/exec';
+const TX = {
+ step: ['已下單','回台灣路上','台灣整理中','已寄出'],
+ 0: ['還在幫妳處理','買到就會更新在這裡唷'], 1: ['已經下單囉','等官網出貨就會飛回台灣'], 2: ['正在回台灣的路上','到台灣會先拆箱核對～'],
+ 3: ['到台灣囉 整理中','核對好就寄出給妳～'], 4: ['已經寄出囉！','大約兩天到妳的門市'], '-1': ['這項取消囉',''],
+ fmt: ['代號不太對耶🥺','代號是 6 個英文或數字唷'], none: ['還查不到這筆訂單🥺','再幫我核對一次代號<br>剛填好的話晚點再看唷～'], hold: ['正在幫妳確認訂單','確認好就看得到囉～'],
+ net: ['現在連不上🥺','等一下再幫我試一次唷'], wait: ['幫妳查一下～',''], at: '更新時間', sent: '寄出', pc: '件'
+};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? '' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
+const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
+function drawProg(r) {
+  // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
+  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => (o.ls || []).map(l => ({...l, sd:o.sd})));
+  if (!ls.length) return note(r.hold ? 'hold' : 'none');
+  const g = [...new Set(ls.map(l => l.s))].filter(k => TX[k]).sort((p, q) => (p < 0) - (q < 0) || q - p);
+  $('res').innerHTML = g.map(k => {
+    const its = ls.filter(l => l.s === k), sd = k === 4 && (its.find(l => l.sd) || {}).sd;
+    return `<div class="pg${k < 0 ? ' off' : ''}"><h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
+      + (k < 0 ? '' : '<ol>' + TX.step.map((t, n) => `<li class="${n < k ? 'ok' : ''}${n + 1 === k ? ' now' : ''}"${n + 1 === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
+      + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>';
+  }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
+}
+let asking = 0;
+async function ask(v, quiet) {
+  const c = codeOf(v), me = ++asking; if (!c) return quiet || note('fmt');
+  $('ti').value = c; if (!quiet) note('wait');
+  try {
+    const r = JSON.parse(await (await fetch(API + '?prog=' + c)).text());
+    if (me !== asking) return; if (!r.ok) throw 0;
+    drawProg(r); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
+  } catch (e) { if (me === asking && !quiet) note('net'); }
+}
+$('tf').addEventListener('submit', e => { e.preventDefault(); $('ti').blur(); ask($('ti').value); });
+try { const c = localStorage.getItem('pg-last'); if (c) ask(c, true); } catch (e) {}   // 這台手機查過的，下次打開直接顯示
+
+// 實拍照：[編號, 品牌, 小圖寬度（高度都當 560）, 照片說明]。每次打開順序都不一樣，同品牌盡量不排在一起
+const PH = [['01','rhode',370,'rhode 唇彩四色和包裝'],['02','rhode',584,'手拿 rhode 唇彩四色'],['03','vs',315,'維密粉色水鑽肩帶內衣'],['04','vs',533,'維密粉色緞面短袖睡衣'],['05','owala',506,'owala 粉紫色吸管杯'],['06','hco',405,'Hollister 麻花針織衫三色'],['07','rhode',477,'rhode 灰色泡泡包'],['08','rhode',420,'rhode 橘色禮盒開箱'],['09','brandy',457,'Brandy Melville 碎花上衣'],['10','subdued',477,'Subdued 翅膀牛仔褲'],['11','hco',478,'Hollister 蕾絲背心兩色'],['12','hco',420,'Hollister 背心、上衣和格紋褲'],['13','subdued',420,'Subdued 紫色亮片翅膀背心'],['14','vs',420,'維密粉色水鑽內衣'],['15','rhode',560,'rhode 整批到貨'],['16','rhode',880,'rhode 提亮乳兩色'],['17','vs',457,'維密水鑽肩帶近拍'],['18','vs',447,'維密黑色水鑽肩帶內衣'],['19','subdued',560,'Subdued 亮片翅膀上衣和牛仔褲'],['20','rhode',477,'rhode 灰色禮盒開箱'],['21','rhode',576,'推車上滿滿的 rhode']];
+const clash = o => { const h = Math.ceil(o.length / 2), rows = [o.slice(0, h), o.slice(h)]; return rows.reduce((n, r) => n + r.filter((x, i) => x[1] === r[(i + 1) % r.length][1]).length, 0); };
+let best = PH, bad = clash(PH);
+for (let k = 0; k < 400 && bad; k++) { const o = PH.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), c = clash(o); if (c < bad || !k) { best = o; bad = c; } }
+const half = Math.ceil(best.length / 2);
+const rows = [...document.querySelectorAll('.row')].map((el, r) => {
+  const set = best.slice(r * half, (r + 1) * half), box = el.firstElementChild;
+  box.innerHTML = [0, 1].map(c => set.map((x, i) => `<button data-i="${r * half + i}" style="--r:${x[2] / 560}"${c ? ' aria-hidden="true" tabindex="-1"' : ''}><img data-src="p/t${x[0]}.webp" alt="${x[3]}"></button>`).join('')).join('');
+  return {el, box, n:set.length, x:0, w:1, v:0, dir:r ? 1 : -1, d:null, hover:false, moved:false};
+});
+let wallOn = false, wr = 0, wl = 0;
+const measure = () => rows.forEach(R => { const k = R.box.children, w = k[R.n].offsetLeft - k[0].offsetLeft; R.x = R.x / R.w * w; R.w = w; });
+const put = R => { R.box.style.transform = `translate3d(${-mod(R.x, R.w)}px,0,0)`; };
+function flow(t) {
+  wr = 0; const d = Math.min(50, t - wl || 16) / 1000; wl = t;
+  for (const R of rows) { if (R.d) continue; R.v *= Math.exp(-3 * d); R.x += (R.v - (calm || R.hover ? 0 : R.dir * 20)) * d; put(R); }
+  if (wallOn && !$('zoom').open) wake();
+}
+const wake = () => { if (!wr) wr = requestAnimationFrame(flow); };
+new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); document.querySelectorAll('.row img').forEach(m => { m.onload = () => m.classList.add('ok'); m.src = m.dataset.src; }); }, {rootMargin:'900px'}).observe($('wall'));
+new IntersectionObserver(e => { wallOn = e[0].isIntersecting; if (wallOn) { wl = performance.now(); wake(); } }).observe($('wall'));
+new ResizeObserver(() => { measure(); rows.forEach(put); }).observe($('wall'));
+measure();
+rows.forEach(R => {
+  const el = R.el;
+  el.addEventListener('pointerdown', e => { if (e.button) return; R.d = {x:e.clientX, s:R.x, t:e.timeStamp, px:e.clientX}; R.moved = false; R.v = 0; });
+  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !R.d) { R.hover = true; return; } const d = R.d; if (!d) return; const dx = e.clientX - d.x;
+    if (!R.moved && Math.abs(dx) > 6) { R.moved = true; el.setPointerCapture(e.pointerId); }
+    if (R.moved) { const dt = e.timeStamp - d.t; if (dt > 0) R.v = R.v * .5 - (e.clientX - d.px) / dt * 500; d.px = e.clientX; d.t = e.timeStamp; R.x = d.s - dx; put(R); } });
+  const up = e => { if (!R.d) return; if (e.timeStamp - R.d.t > 90) R.v = 0; R.v = Math.max(-1600, Math.min(1600, R.v)); R.d = null; wake(); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+  el.addEventListener('pointerleave', e => { R.hover = false; if (!R.moved) up(e); });
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !(R.moved && e.detail)) open(+b.dataset.i); });
+  el.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; el.scrollLeft = 0; R.hover = true; R.x = e.target.offsetLeft - R.box.offsetLeft - 20; put(R); });
+  el.addEventListener('focusout', () => { R.hover = false; });
+});
+
+// 點照片看大圖：左右滑換張，點旁邊或叉叉關掉
+let zi = 0, zd = null;
+function see(i) { zi = mod(i, best.length); const x = best[zi], m = $('zi'), k = zi, b = new Image(), big = `p/b${x[0]}.webp`; m.alt = x[3]; m.style.aspectRatio = x[2] + '/560'; m.style.width = `min(100vw - 24px, 1100px, (100dvh - 148px)*${x[2] / 560})`; m.src = `p/t${x[0]}.webp`; b.onload = () => { if (k === zi) m.src = big; }; b.src = big; }
+function open(i) { stop(); see(i); $('zoom').showModal(); document.documentElement.style.overflow = 'hidden'; }
+$('zoom').addEventListener('close', () => { document.documentElement.style.overflow = ''; wl = performance.now(); wake(); });
+$('zx').onclick = () => $('zoom').close();
+$('zp').onclick = () => see(zi - 1); $('zn').onclick = () => see(zi + 1);
+$('zoom').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') see(zi - 1); if (e.key === 'ArrowRight') see(zi + 1); });
+$('zoom').addEventListener('pointerdown', e => { zd = e.target.closest('button') ? null : {x:e.clientX, y:e.clientY, t:e.target}; });
+$('zoom').addEventListener('pointerup', e => { if (!zd) return; const dx = e.clientX - zd.x, dy = e.clientY - zd.y, t = zd.t; zd = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) see(zi + (dx < 0 ? 1 : -1)); else if (dy > 80 || (t.id === 'zoom' && Math.abs(dx) < 8 && Math.abs(dy) < 8)) setTimeout(() => $('zoom').close(), 0); });
+}
+</script>
+</body>
+</html>
