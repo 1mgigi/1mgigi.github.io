@@ -18,15 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<script>try{if(!localStorage.getItem('hi')&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('box')}catch(e){}</script>
 <style>
-/* 第一次來的開箱：緞帶解開、盒蓋往兩邊打開、吊牌掉下來。只播一次，點一下就跳過 */
-.box body::before{content:"";position:fixed;inset:0;z-index:98;background:#a9d7d0;animation:gone .01s 5s forwards}@keyframes gone{to{visibility:hidden}}
-.gift{position:fixed;inset:0;z-index:99;overflow:hidden;cursor:pointer}.gift i,.gift svg{position:absolute;display:block}
-.lid{top:0;bottom:0;width:50%;overflow:hidden}.lid::before{content:"";position:absolute;top:0;bottom:0;width:200%;background:var(--img) 50% 40%/cover}.lid.l{left:0}.lid.l::before{left:0}.lid.r{right:0}.lid.r::before{right:0}.lid::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#ffffff80}.lid.l::after{right:0}.lid.r::after{left:0;background:#0f211e24}
-.rb{background:linear-gradient(90deg,#cfeae5,#fff 22%,#e4f4f1 48%,#fff 74%,#c4e3de)}.rb.v{top:0;bottom:0;left:50%;width:46px;margin-left:-23px;box-shadow:0 0 16px #0b3a3440}
-.rb.h{height:46px;top:46%;margin-top:-23px;width:50.2%;background:linear-gradient(#cfeae5,#fff 22%,#e4f4f1 48%,#fff 74%,#c4e3de);box-shadow:0 5px 16px #0b3a3440}.rb.h.l{left:0}.rb.h.r{right:0}
-.bow{left:50%;top:46%;width:230px;height:190px;margin:-86px 0 0 -115px;overflow:visible;filter:drop-shadow(0 8px 10px #0b3a344d)}
 :root{--en:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;--tf:"Source Serif 4","Noto Serif TC","Songti TC",serif}
 [data-look=mint]{color-scheme:light;--bg:#c3e5e0;--bg2:#d9f0ec;--ink:#0f211e;--soft:#2f4f49;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--img:url(mint.jpg);--edge:#6fa8a0}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -425,29 +417,9 @@ function place() {
 }
 mob.addEventListener('change', () => { place(); setBack(QA[Math.max(cur, 0)]); answer(QA[Math.max(cur, 0)]); to = 180; a = 180; run(); });
 place();
-if (mob.matches && !calm) { a = -70; to = 0; $('now').textContent = `1/${N}`; setTimeout(() => { if (cur < 0) pick(0); }, document.documentElement.classList.contains('box') ? 3300 : 1300); }   // 先看到 logo，再翻到第一題
+if (mob.matches && !calm) { a = -70; to = 0; $('now').textContent = `1/${N}`; setTimeout(() => { if (cur < 0) pick(0); }, 1300); }   // 先看到 logo，再翻到第一題
 else { setBack(QA[0]); pick(0, mob.matches); }
 paint(); run();
-
-// 第一次來的開箱：緞帶解開、盒蓋打開、吊牌掉下來晃一晃
-if (document.documentElement.classList.contains('box')) {
-  const o = document.createElement('div'), lp = 'M115 86C96 40 30 14 14 44S62 104 115 86Z', rp = 'M115 86C134 40 200 14 216 44S168 104 115 86Z'; o.className = 'gift'; o.setAttribute('aria-hidden', 'true');
-  o.innerHTML = `<i class="lid l"></i><i class="lid r"></i><i class="rb v"></i><i class="rb h l"></i><i class="rb h r"></i><svg class="bow" viewBox="0 0 230 190"><defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e2f3f0"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#b4d9d3"/></linearGradient><linearGradient id="g2" x1="1" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e2f3f0"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#b4d9d3"/></linearGradient></defs>
-<g class="tl"><path d="M108 88C96 118 74 140 50 172L74 168 82 188C102 152 118 124 122 92Z" fill="url(#g2)"/></g><g class="tr"><path d="M122 88C134 118 156 140 180 172L156 168 148 188C128 152 112 124 108 92Z" fill="url(#g1)"/></g>
-<g class="bl"><path d="${lp}" fill="url(#g1)"/><path d="M106 82C88 62 52 42 34 52S72 88 106 82Z" fill="#9fcdc6"/></g><g class="br"><path d="${rp}" fill="url(#g2)"/><path d="M124 82C142 62 178 42 196 52S158 88 124 82Z" fill="#9fcdc6"/></g><rect class="kn" x="99" y="68" width="32" height="36" rx="11" fill="url(#g1)"/></svg>`;
-  document.body.append(o); document.documentElement.classList.remove('box'); try { localStorage.setItem('hi', 1); } catch (e) {}
-  const E = 'cubic-bezier(.6,0,.3,1)', $q = s => o.querySelector(s), an = (s, k, delay, duration, easing = E) => { const e = typeof s === 'string' ? $q(s) : s; if (e.closest('svg') && e.tagName !== 'svg') { e.style.transformBox = 'view-box'; e.style.transformOrigin = '115px 86px'; } return e.animate(k, {delay, duration, easing, fill:'both'}); }, hangY = [{transform:'translateY(-130%)'}, {transform:'translateY(0)'}];
-  const all = [
-    an('.bl', [{transform:'none'}, {transform:'scale(1.06,.94)', offset:.25}, {transform:'scale(.05,.3) rotate(-14deg)'}], 380, 420), an('.br', [{transform:'none'}, {transform:'scale(1.06,.94)', offset:.25}, {transform:'scale(.05,.3) rotate(14deg)'}], 430, 420),
-    an('.tl', [{transform:'none'}, {transform:'translate(-34px,40px) rotate(16deg) scale(1.12)'}], 380, 470), an('.tr', [{transform:'none'}, {transform:'translate(34px,40px) rotate(-16deg) scale(1.12)'}], 430, 470),
-    an('.kn', [{transform:'none'}, {transform:'scale(0)'}], 720, 160), an('.bow', [{opacity:1, transform:'none'}, {opacity:1, transform:'translateY(30px)', offset:.4}, {opacity:0, transform:'translateY(150px)'}], 790, 380, 'ease-in'),
-    an('.rb.h.l', [{transform:'none'}, {transform:'translateX(-104%)'}], 800, 420), an('.rb.h.r', [{transform:'none'}, {transform:'translateX(104%)'}], 800, 420), an('.rb.v', [{transform:'none'}, {transform:'translateY(105%)'}], 860, 440),
-    an('.lid.l', [{transform:'none'}, {transform:'translateX(-102%)'}], 1130, 680), an('.lid.r', [{transform:'none'}, {transform:'translateX(102%)'}], 1130, 680),
-    an(document.querySelector('.hang'), hangY, 1330, 520, 'cubic-bezier(.5,0,.8,1)')];
-  all.at(-1).onfinish = () => { all.at(-1).cancel(); push(44); };
-  const end = () => { o.remove(); }; all.at(-2).onfinish = end; setTimeout(end, 3500);
-  o.addEventListener('pointerdown', () => { all.forEach(x => x.finish()); });
-}
 
 // 查訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 到台灣整理中（不給客人看，當成 2）、4 已寄出、-1 已取消
 const API = 'https://script.google.com/macros/s/AKfycbyV_GyCYxmmR57c5NapXS_Mocq8nM0dxsH-lBfzNmYQ4oDolAj1IWk8SGzDNHXE9nFX/exec';
