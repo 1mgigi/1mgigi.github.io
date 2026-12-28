@@ -98,7 +98,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 .steps b{font-size:21px;font-weight:600;line-height:1.35}
 .steps span{color:var(--soft)}
 .steps p{max-width:34em}
-.say{background:var(--bg2)}
+.say{background:var(--bg2);position:relative;overflow:hidden}
 /* 實拍照片牆：兩排往不同方向慢慢流動，手指可以推，點了看大圖 */
 .wall{--ph:clamp(204px,25vw,320px);padding-inline:0;overflow:hidden}
 .wall .sub{margin-top:10px;color:var(--soft)}
@@ -114,8 +114,14 @@ section{padding-block:clamp(48px,7vw,96px)}
 .zoom button{position:absolute;width:52px;height:52px;display:grid;place-items:center;border-radius:50%}.zoom button:focus-visible{outline-color:#fff}
 .zoom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #zx{top:calc(6px + env(safe-area-inset-top,0px));right:10px}#zp,#zn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}#zp{left:calc(50% - 84px)}#zn{right:calc(50% - 84px)}
-.slips{display:grid;gap:14px;margin-top:28px}
-.slip{background:linear-gradient(160deg,#d8f1ed,#a9d9d2);border-radius:14px;padding:44px 10px 10px;display:flex;-webkit-mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px)}
+/* 回饋卡用珍珠鍊掛著：--l 從橫的珍珠鍊到卡片孔的長度，--k 鍊子放大倍率（圖跟吊牌同一張） */
+.slips{--k:.85;--l:88px;display:grid;gap:52px;padding-top:112px}
+#cord{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.slip{position:relative;transform-origin:50% calc(22px - var(--l));transform:rotate(var(--r,0deg));filter:drop-shadow(0 10px 14px #0b3a3426)}
+.slip:nth-child(1){z-index:3}.slip:nth-child(2){z-index:2}.slip:nth-child(3){z-index:1}
+.slip::before,.slip::after{content:"";position:absolute;left:50%;top:calc(22px - var(--l));width:calc(80px*var(--k));height:calc(var(--l) + 30px*var(--k));margin-left:calc(-40px*var(--k));background:url(chain-back.png) 50% 100%/calc(80px*var(--k)) auto no-repeat;pointer-events:none}
+.slip::after{background-image:url(chain-front.png)}
+.slip>div{position:relative;background:linear-gradient(160deg,#d8f1ed,#a9d9d2);border-radius:14px;padding:44px 10px 10px;display:flex;-webkit-mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px)}
 .slip img{width:100%;height:auto;align-self:stretch;object-fit:contain;background:#fff;border-radius:8px;padding:8px 0}
 /* 查訂單進度 */
 .track{padding-bottom:0}
@@ -146,7 +152,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  .steps li{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,2fr);gap:24px}
 }
 @media(min-width:900px){
- .slips{grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+ .slips{--l:74px;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;padding-top:104px}
  .track .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:start}.track .res{margin-top:0;max-width:none}
  .top{align-items:center;padding-top:0}.top span{display:inline}
  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:center;min-height:min(820px,calc(100svh - 172px));padding-bottom:56px}
@@ -240,12 +246,12 @@ section{padding-block:clamp(48px,7vw,96px)}
  <div class="row"><div></div></div>
 </section>
 
-<section class="say"><div class="wrap">
+<section class="say" id="say"><canvas id="cord" aria-hidden="true"></canvas><div class="wrap">
  <h2>客人回饋🩵</h2>
  <div class="slips">
-  <div class="slip"><img src="p/s1.webp" width="1052" height="254" loading="lazy" alt="客人的 LINE 截圖：本來有好幾間代購在選，最後發現妳真的很用心，所以果斷選擇妳！之後有需要的話我也還會再跟妳買！謝謝妳～"></div>
-  <div class="slip"><img src="p/s2.webp" width="1052" height="250" loading="lazy" alt="客人的 LINE 截圖：您好～我收到商品了！好喜歡 謝謝您，好開心用這麼便宜的價格買到 辛苦了！"></div>
-  <div class="slip"><img src="p/s3.webp" width="1052" height="424" loading="lazy" alt="客人的 LINE 截圖：我收到了 謝謝妳。真的太美了。而且你的價格真的好棒"></div>
+  <div class="slip"><div><img src="p/s1.webp" width="1052" height="254" loading="lazy" alt="客人的 LINE 截圖：本來有好幾間代購在選，最後發現妳真的很用心，所以果斷選擇妳！之後有需要的話我也還會再跟妳買！謝謝妳～"></div></div>
+  <div class="slip"><div><img src="p/s2.webp" width="1052" height="250" loading="lazy" alt="客人的 LINE 截圖：您好～我收到商品了！好喜歡 謝謝您，好開心用這麼便宜的價格買到 辛苦了！"></div></div>
+  <div class="slip"><div><img src="p/s3.webp" width="1052" height="424" loading="lazy" alt="客人的 LINE 截圖：我收到了 謝謝妳。真的太美了。而且你的價格真的好棒"></div></div>
  </div>
 </div></section>
 
@@ -461,6 +467,35 @@ $('zp').onclick = () => see(zi - 1); $('zn').onclick = () => see(zi + 1);
 $('zoom').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') see(zi - 1); if (e.key === 'ArrowRight') see(zi + 1); });
 $('zoom').addEventListener('pointerdown', e => { zd = e.target.closest('button') ? null : {x:e.clientX, y:e.clientY, t:e.target}; });
 $('zoom').addEventListener('pointerup', e => { if (!zd) return; const dx = e.clientX - zd.x, dy = e.clientY - zd.y, t = zd.t; zd = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) see(zi + (dx < 0 ? 1 : -1)); else if (dy > 80 || (t.id === 'zoom' && Math.abs(dx) < 8 && Math.abs(dy) < 8)) setTimeout(() => $('zoom').close(), 0); });
+
+// 客人回饋：畫橫的珍珠鍊，卡片掛在上面，看到時和碰到時輕輕晃，晃完就停
+{
+const say = $('say'), cv = $('cord'), slips = [...say.querySelectorAll('.slip')], pearl = new Image();
+const S = slips.map(el => ({el, a:0, v:0}));
+let rafS = 0, ts = 0;
+function cord() {
+  if (!pearl.naturalWidth) return;
+  const box = say.getBoundingClientRect(), W = say.clientWidth, w3 = !mob.matches, k = .85, dpr = Math.min(3, devicePixelRatio || 1), g = say.querySelector('.slips').getBoundingClientRect().top - box.top;
+  const base = g + 6, sag = w3 ? 46 : 26, y = x => base + sag * (1 - (2 * x / W - 1) ** 2), H = Math.ceil(base + sag + 10);
+  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
+  const c = cv.getContext('2d'); c.scale(dpr, dpr);
+  const d = 9.4 * k, st = 8.5 * k; let x = -4;
+  while (x < W + 6) { c.drawImage(pearl, 141.2, 891.6, 37.6, 37.6, x - d / 2, y(x) - d / 2, d, d); const m = sag * 4 / W * (1 - 2 * x / W); x += st / Math.hypot(1, m); }
+  // 卡片掛的位置跟著珍珠鍊的弧度
+  slips.forEach((el, i) => { if (!w3 && i) { el.style.marginTop = ''; el.style.removeProperty('--l'); return; } const l = parseFloat(getComputedStyle(el).getPropertyValue('--l')) || 80; el.style.marginTop = Math.round(y(el.offsetLeft + el.offsetWidth / 2) - g - parseFloat(getComputedStyle(el.parentNode).paddingTop) - 22 + l) + 'px'; });
+}
+function swing(t) {
+  const dt = Math.min(.033, (t - ts) / 1000 || .016); ts = t; let go = false;
+  S.forEach(o => { o.v += (-30 * o.a - 1.5 * o.v) * dt; o.a += o.v * dt; if (Math.abs(o.a) < .02 && Math.abs(o.v) < .1) o.a = o.v = 0; else go = true; o.el.style.setProperty('--r', o.a.toFixed(3) + 'deg'); });
+  rafS = go ? requestAnimationFrame(swing) : 0;
+}
+const push = (o, v) => { if (calm) return; o.v = Math.max(-14, Math.min(14, o.v + v)); if (!rafS) { ts = performance.now(); rafS = requestAnimationFrame(swing); } };
+S.forEach((o, i) => {
+  o.el.addEventListener('pointerenter', e => push(o, e.offsetX < o.el.offsetWidth / 2 ? 9 : -9));
+  new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); setTimeout(() => push(o, i % 2 ? -11 : 11), i * 90); } }, {threshold:.4}).observe(o.el);
+});
+pearl.onload = cord; pearl.src = 'chain-front.png'; new ResizeObserver(cord).observe(say);
+}
 }
 </script>
 </body>
