@@ -205,7 +205,7 @@ body.ended .app{padding-bottom:0}
 /* 訂單進度 */
 .prog{margin:24px 0 0}
 .prog[hidden],body.moving .wait{display:none}
-body.ended.moving .bar{height:min(26vh,210px)}
+body.ended.moving .bar,body.ended.loading .bar{height:min(26vh,210px)}
 .pg{background:linear-gradient(150deg,#e6f5f2,#d0ebe7);border-radius:24px;padding:20px}
 .pg+.pg{margin-top:12px}
 .pg h3,.pg .say,.pg ol li{white-space:pre-line!important}
@@ -433,12 +433,35 @@ function taiwan(el, city, skip){
   need('makeGlobe', 'faq/globe.js', () => need('twLand', 'faq/taiwan.js', () => makeGlobe(el, { parcels: [{ f: 1 }], fly: skip ? 0 : 1, fast: 1, land: twLand(city), earth: 'faq/earth.webp', size: 13, pad: 22, at: (w, h) => { const R = Math.min(w * .4, (h - 46) / 2.16); return [w / 2, 24 + R * 1.08, R]; } })));
 }
 // 查不到、連不上、或後台還沒有這個功能：什麼都不顯示，畫面和原本一樣
+// 全部準備好才一次出現：進度、地球和地圖的檔案都好了才收起載入畫面，最多等 8 秒
+let pgHold = null;
+const load1 = u => new Promise(ok => { const e = document.createElement(/js$/.test(u) ? 'script' : 'img'); e.onload = e.onerror = ok; e.src = u; if (e.tagName === 'SCRIPT') document.head.append(e); });
+let pgFiles = null;
+const progFiles = () => pgFiles || (pgFiles = Promise.all([window.makeGlobe ? 0 : load1('faq/globe.js'), window.twLand ? 0 : load1('faq/taiwan.js'), load1('faq/earth.webp')]));
 async function loadProg(id){
   if (!id || pgFor === id) return; pgFor = id;
-  try { const r = JSON.parse(await (await fetch(API + '?prog=' + encodeURIComponent(id))).text()); if (order.id === id) drawProg(r); } catch (e) { pgFor = ''; }
+  const ck = 'prog-' + id, core = r => JSON.stringify((r && r.ok && r.os) || []), mine = () => pgFor === id && order.id === id && document.body.classList.contains('ended');
+  const hold = pgHold = {}, open = () => { if (pgHold !== hold) return; pgHold = null; document.body.classList.remove('loading'); };
+  document.body.classList.add('loading'); setTimeout(open, 8000);
+  // 這台手機上次查到的先用，不用等後台那一兩秒；後台回來有變才重畫
+  let old = null; try { old = JSON.parse(localStorage.getItem(ck)); } catch (e) {}
+  if (core(old) === '[]') old = null;
+  const files = progFiles(), shown = old && files.then(() => { if (mine()) drawProg(old); open(); });
+  try {
+    const r = JSON.parse(await (await fetch(API + '?prog=' + encodeURIComponent(id))).text());
+    if (r && r.ok) try { localStorage.setItem(ck, JSON.stringify(r)); } catch (e) {}
+    await (shown || files);
+    if (mine()) {
+      const st = document.querySelector('#prog .stamp');
+      if (!old || (r && r.ok && core(r) !== core(old))) drawProg(r);
+      else if (st && r && r.at) st.textContent = '更新時間 ' + r.at;
+    }
+  } catch (e) { if (pgFor === id) pgFor = ''; }
+  if (!old) open();
 }
 function finish(txt){
   drawProg(null);
+  try { localStorage.removeItem('prog-' + order.id); } catch (e) {}
   drawEnd(txt);
   document.body.classList.add('ended');
   try { localStorage.setItem(sentKey(), txt); } catch (e) {}
@@ -535,7 +558,7 @@ async function load(){
   if (bk) { document.body.classList.remove('ended', 'loading', 'seller-mode'); loadBuy(bk); return; }
   const h = location.hash.slice(1) || urlCode();
   document.body.classList.toggle('seller-mode', h === 'seller');
-  setRedo(null); redoSay(''); document.body.classList.remove('ended', 'loading', 'voided'); pgFor = ''; drawProg(null);
+  setRedo(null); redoSay(''); document.body.classList.remove('ended', 'loading', 'voided'); pgFor = ''; pgHold = null; drawProg(null);
   if (h === 'seller') { $('seller').classList.add('on'); return; }
   $('seller').classList.remove('on');
   if (/^[A-Za-z0-9]{6}$/.test(h)) {
@@ -547,7 +570,7 @@ async function load(){
       if (r.rep) { dropDraft(); drawEnd(repText(order, r.rep)); document.body.classList.add('ended'); }
       else if (done) { drawEnd(done); document.body.classList.add('ended'); }
       else { document.body.classList.remove('ended'); loadDraft(r.id); ensureLogin(r.id); }
-      if (r.rep) loadProg(r.id);
+      if (r.rep || done) loadProg(r.id); // 這台手機送出過就先查，不用等訂單資料回來
     };
     // 先用這台裝置上次存的資料立刻顯示，再到後台更新
     let cached = null; try { cached = localStorage.getItem(ck); } catch (e) {}
@@ -559,7 +582,7 @@ async function load(){
       if (r && r.ok) { if (txt !== cached) { try { localStorage.setItem(ck, txt); } catch (e) {} apply(r); } }
       else { try { localStorage.removeItem(ck); } catch (e) {} ready = false; document.body.classList.toggle('voided', !!r && r.err === 'void'); blank(r && r.err === 'void' ? VOID_MSG : '找不到這筆訂單，請向賣家確認連結是否正確'); document.body.classList.remove('ended'); }
     } catch (e) { if (!cached) blank('訂單載入失敗，請重新整理頁面再試一次'); }
-    document.body.classList.remove('loading');
+    if (!pgHold) document.body.classList.remove('loading'); // 有進度要一起出現的，等 loadProg 收
     return;
   }
   const o = dec(h);
