@@ -208,6 +208,7 @@ body.ended .app{padding-bottom:0}
 body.ended.moving .bar{height:min(26vh,210px)}
 .pg{background:linear-gradient(150deg,#e6f5f2,#d0ebe7);border-radius:24px;padding:20px}
 .pg+.pg{margin-top:12px}
+.pg h3,.pg .say,.pg ol li{white-space:pre-line!important}
 .pg h3{font-family:var(--tf);font-size:23px;font-weight:600;line-height:1.35;color:var(--ink)}
 .pg .say{font-size:14.5px;color:#3b5751;margin-top:4px}
 .pg ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 0;padding:0}
@@ -379,14 +380,15 @@ function drawEnd(txt){
   rows.forEach(r => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1].replace(/｜LINE：/, '\nLINE：'); d.append(a, b); box.append(d); });
 }
 // ===== 訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 到台灣整理中（不給客人看，當成 2）、4 已寄出、-1 已取消 =====
-const PG_STEP = [[1, '已下單'], [2, '回台灣路上'], [4, '已寄出']];
+// 文字是 Gina 寫的，跟官網查進度（faq/index.html 的 TX）一樣，要改兩邊一起改
+const PG_STEP = [[1, '已下單'], [2, '包裹正在\n回台的路上'], [4, '已寄出']];
 const PG_SAY = {
-  0: ['還在幫您處理', '官網下單後，這裡就會更新。'],
-  1: ['已經下單了', '等官網出貨，就會送回台灣。'],
-  2: ['正在回台灣的路上', '到台灣後，我們會拆箱核對。'],
-  3: ['現貨，準備寄出', '包好就寄出給您。'],
-  4: ['已經寄出了', '大約兩天會到您的 7-11 門市。'],
-  '-1': ['這項已取消', '']
+  0: ['商品準備中', '已收到您的訂單，正在處理中'],
+  1: ['已收到您的訂單，\n待官網出貨', '官方出貨時間約6-8天'],
+  2: ['商品回台作業中', '依航班和清關時間為準\n遇到旺季可能會稍微延後'],
+  3: ['在台現貨', '現貨商品1-3天內寄出'],
+  4: ['您的包裹已經寄出囉', '約兩天配達指定門市'],
+  '-1': ['很抱歉，此訂單已被取消', '目前無法購買此商品']
 };
 let pgFor = '';
 // 到台灣還在整理的，照樣算回台灣路上；現貨（k）本來就在台灣，寫準備寄出、不畫進度條；同一樣商品就合成一行
@@ -403,7 +405,7 @@ function drawProg(r){
     const its = ls.filter(l => l.s === s), g = el('div', '', 'pg' + (s < 0 ? ' off' : '')), say = PG_SAY[s]; if (!say) return;
     g.append(el('h3', say[0]));
     const sd = s === 4 && (its.find(l => l.sd) || {}).sd;
-    if (say[1]) g.append(el('p', (sd ? sd + ' 寄出，' : '') + say[1], 'say'));
+    if (say[1]) g.append(el('p', (sd ? sd + ' 寄出 ' : '') + say[1], 'say'));
     if (s === 4 || (s === gk && gk)) {
       const gb = el('div', '', 'gb' + (s === 4 ? ' tw' : '')); g.classList.add('fly'); gb.setAttribute('role', 'img');
       gb.setAttribute('aria-label', s < 4 ? '包裹從美國飛回台灣，位置依訂單狀態推估' : city ? '包裹從高雄寄到' + city : '包裹已從高雄寄出');
