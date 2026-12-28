@@ -18,7 +18,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<script>try{if(!localStorage.getItem('hi')&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('box')}catch(e){}</script>
 <style>
+/* 第一次來的開箱：緞帶解開、盒蓋往兩邊打開、吊牌掉下來。只播一次，點一下就跳過 */
+.box body::before{content:"";position:fixed;inset:0;z-index:98;background:#a9d7d0;animation:gone .01s 5s forwards}@keyframes gone{to{visibility:hidden}}
+.gift{position:fixed;inset:0;z-index:99;overflow:hidden;cursor:pointer}.gift i,.gift svg{position:absolute;display:block}
+.lid{top:0;bottom:0;width:50%;overflow:hidden}.lid::before{content:"";position:absolute;top:0;bottom:0;width:200%;background:var(--img) 50% 40%/cover}.lid.l{left:0}.lid.l::before{left:0}.lid.r{right:0}.lid.r::before{right:0}.lid::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:#ffffff80}.lid.l::after{right:0}.lid.r::after{left:0;background:#0f211e24}
+.rb{background:linear-gradient(90deg,#cfeae5,#fff 22%,#e4f4f1 48%,#fff 74%,#c4e3de)}.rb.v{top:0;bottom:0;left:50%;width:46px;margin-left:-23px;box-shadow:0 0 16px #0b3a3440}
+.rb.h{height:46px;top:46%;margin-top:-23px;width:50.2%;background:linear-gradient(#cfeae5,#fff 22%,#e4f4f1 48%,#fff 74%,#c4e3de);box-shadow:0 5px 16px #0b3a3440}.rb.h.l{left:0}.rb.h.r{right:0}
+.bow{left:50%;top:46%;width:230px;height:190px;margin:-86px 0 0 -115px;overflow:visible;filter:drop-shadow(0 8px 10px #0b3a344d)}
 :root{--en:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;--tf:"Source Serif 4","Noto Serif TC","Songti TC",serif}
 [data-look=mint]{color-scheme:light;--bg:#c3e5e0;--bg2:#d9f0ec;--ink:#0f211e;--soft:#2f4f49;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--img:url(mint.jpg);--edge:#6fa8a0}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -50,11 +58,11 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 .grid{display:grid;position:relative;z-index:1;padding-bottom:40px}
 
 /* 會轉的吊牌：--hy 孔的高度、--hr 孔半徑、--k 珍珠鍊的放大倍率、--top 吊牌上緣 */
-.hang{--hy:39px;--hr:10.5px;--k:1.5;--top:86px;--R:26px;position:relative;margin-top:-56px;perspective:1200px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.hang{--hy:39px;--hr:10.5px;--k:1.5;--top:86px;--R:26px;position:relative;margin-top:-56px;perspective:1200px;touch-action:pan-y;transform:rotate(var(--z,0deg));transform-origin:50% -190px;cursor:grab;user-select:none;-webkit-user-select:none}
 .hang:active{cursor:grabbing}
 .chain{position:absolute;left:50%;width:calc(80px*var(--k));height:calc(300px*var(--k));margin-left:calc(-40px*var(--k));top:calc(var(--top) + var(--hy) - 270px*var(--k));background:url(chain-back.png) 0 0/100% 100%;pointer-events:none}
 .chain.f{background-image:url(chain-front.png)}
-.tag{position:absolute;left:50%;top:var(--top);height:calc(100% - var(--top) - 20px);aspect-ratio:56/78;transform-style:preserve-3d;transform:translateX(-50%) rotateX(3deg) rotateY(var(--a,-24deg))}
+.tag{position:absolute;left:50%;top:var(--top);height:calc(100% - var(--top) - 20px);aspect-ratio:56/78;transform-style:preserve-3d;transform-origin:50% var(--hy);transform:translateX(-50%) rotate(var(--q,0deg)) rotateX(var(--x,3deg)) rotateY(var(--a,-24deg))}
 .tag>*{position:absolute;inset:0;border-radius:var(--R);-webkit-mask:var(--m);mask:var(--m);--m:radial-gradient(circle at 50% var(--hy),#0000 var(--hr),#000 calc(var(--hr) + .6px))}
 .tag>.shade{--m:none;transform:translateZ(-12px);box-shadow:0 24px 40px #0b3a3470,0 10px 18px #0b3a3440}
 .rim{background:linear-gradient(100deg,#4f938b,#a9dcd5 30%,#5fa39b 55%,#c9ece7 80%,#4f938b)}
@@ -144,6 +152,8 @@ section{padding-block:clamp(48px,7vw,96px)}
 .pg ul{list-style:none;padding:0;margin:18px 0 -10px;border-top:1px solid var(--line)}
 .pg ul li{padding:10px 0;line-height:1.45}.pg ul li+li{border-top:1px solid var(--line)}
 .pg ul b{display:block;font-weight:600;letter-spacing:0}.pg ul span{display:block;font-size:14px;color:var(--soft)}
+/* 回台灣路上（沒有的話就是已下單）那張卡放飛行地球，玻璃蓋在地球下半 */
+.pg .gb{position:relative;height:246px;margin:-14px -10px 0}.pg .gb+.gl{position:relative;margin-top:-52px;background:#f6fcfba6}
 /* 查到時：線從第一站跑到現在那一站，停下來亮一圈。pre 是還沒跑、run 是在跑 */
 .pg ol.pre .ok::before,.pg ol.pre .ok+.ok::after,.pg ol.run .ok::before,.pg ol.run .ok+.ok::after{animation:.01s both paused pgd}.pg ol.pre .ok+.ok::after,.pg ol.run .ok+.ok::after{animation-name:pgl;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 100% no-repeat #8fc3bb}
 .pg ol.run .ok::before{animation:pgd .25s calc(var(--i)*.55s) both}.pg ol.run .ok+.ok::after{animation:pgl .5s calc(var(--i)*.55s - .45s) both ease-in-out}
@@ -348,15 +358,23 @@ function flip(x, dir) {
   if (Math.cos(a * Math.PI / 180) > .02) setBack(x); else pend = x;   // 背面朝外時，等轉過去再換字
   let g = dir * (Math.ceil((a * dir - 180) / 360) * 360 + 180); if ((g - a) * dir < (mob.matches && cur0 ? 100 : 200)) g += 360 * dir;
   cur0 = false;
-  to = g; sway = 0; run();
+  to = g; sway = 0; push(-dir * 26);
 }
-function paint() { $('tag').style.setProperty('--a', a + 'deg'); $('tag').style.setProperty('--s', mod(50 + a * .55, 100) + '%'); }
+function paint() { const s = $('tag').style; s.setProperty('--a', a + 'deg'); s.setProperty('--s', mod(50 + a * .55 + z * 2.4 + shine, 100) + '%'); s.setProperty('--q', q + 'deg'); s.setProperty('--x', 3 + Math.abs(z) * .5 + 'deg'); $('hang').style.setProperty('--z', z + 'deg'); }
+// 晃：鍊子帶著吊牌一起擺（z），吊牌在扣環上再多擺一點（q）。撥一下、甩一下、換題都會晃，晃完自己停
+let z = 0, zv = 0, q = 0, qv = 0, shine = 0;
+const push = n => { if (calm) return; zv = Math.max(-70, Math.min(70, zv + n)); last = raf ? last : performance.now(); run(); };
+function swing(d) {
+  for (let i = 0; i < 2; i++) { const h = d / 2, g = drag ? Math.max(-13, Math.min(13, -(drag.dx || 0) * .055)) : 0, f = drag ? (g - z) * 90 - zv * 14 : -z * 30 - zv * 1.5; zv += f * h; z += zv * h; qv += (-q * 95 - qv * 3.4 - f * .55) * h; q = Math.max(-11, Math.min(11, q + qv * h)); }
+  if (!drag && Math.abs(z) + Math.abs(q) < .06 && Math.abs(zv) + Math.abs(qv) < .4) { z = zv = q = qv = 0; return true; }
+  return false;
+}
 function tick(t) {
-  raf = 0; const d = Math.min(50, t - last || 16) / 1000; last = t;
+  raf = 0; const d = Math.min(50, t - last || 16) / 1000; last = t; const still = swing(d);
   if (drag) {} else if (to === null) a += d * 34;
   else { sway += d; const g = to + (mob.matches ? -9 + Math.sin(sway * 2.2) * 6 * Math.max(0, 1 - sway / 4) : Math.sin(sway * .9) * 13 * Math.min(1, sway / 2)); v += ((g - a) * 22 - v * 7.5) * d; a += v * d; }
   if (pend && Math.cos(a * Math.PI / 180) > .02) { setBack(pend); pend = null; }
-  if (mob.matches && to !== null && !drag && !pend && sway > 4.5 && Math.abs(v) < .3) { a = to - 9; paint(); return; }   // 手機轉完就停在微側的角度：看得到厚度，字也好讀
+  if (mob.matches && to !== null && !drag && !pend && sway > 4.5 && Math.abs(v) < .3 && still) { a = to - 9; paint(); return; }   // 手機轉完就停在微側的角度：看得到厚度，字也好讀
   paint(); if (seen) run();
 }
 function run() { if (!raf && !calm) raf = requestAnimationFrame(tick); }
@@ -368,10 +386,14 @@ const linkAt = e => { const l = mob.matches && Math.cos(a * Math.PI / 180) < -.5
 hang.addEventListener('click', e => { const l = linkAt(e); if (l && !e.target.closest('a')) l.click(); });
 $('ans').addEventListener('click', e => { if (!e.target.closest('a[href="#track"]')) return; e.preventDefault(); stop(); $('track').scrollIntoView({behavior:calm ? 'auto' : 'smooth'}); if (!mob.matches) $('ti').focus({preventScroll:true}); });
 hang.addEventListener('pointerdown', e => { if (linkAt(e)) return; drag = {x:e.clientX, a, m:0, v:0}; hang.setPointerCapture(e.pointerId); run(); });
-hang.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; drag.v = drag.a + dx * .9 - a; a = drag.a + dx * .9; drag.m = Math.max(drag.m, Math.abs(dx)); if (calm) paint(); });
+hang.addEventListener('pointermove', e => { if (!drag) return brush(e); const dx = e.clientX - drag.x; drag.dx = dx; drag.v = drag.a + dx * .9 - a; a = drag.a + dx * .9; drag.m = Math.max(drag.m, Math.abs(dx)); if (calm) paint(); });
+// 滑鼠掃過去也會輕輕撥動，珠光跟著滑鼠走
+let bx = null, bt = 0;
+function brush(e) { if (e.pointerType !== 'mouse' || calm) return; const r = hang.getBoundingClientRect(); shine = ((e.clientX - r.left) / r.width - .5) * 26; if (bx !== null && e.timeStamp - bt < 80 && e.target.closest('.tag')) push(Math.max(-5, Math.min(5, -(e.clientX - bx) * .16))); else run(); bx = e.clientX; bt = e.timeStamp; }
+hang.addEventListener('pointerleave', () => { bx = null; });
 const drop = e => { if (!drag) return; const d = drag; drag = null; v = d.v * 30; sway = 0;
   if (mob.matches) { const dx = e.clientX - d.x; if (e.type === 'pointerup' && (d.m < 6 || Math.abs(dx) > 36)) { const k = d.m >= 6 && dx > 0 ? -1 : 1; stop(); pick(cur + k, true, -k); } else { to = Math.round((d.a - 180) / 360) * 360 + 180; run(); } return; }
-  to = d.m < 6 && e.type === 'pointerup' ? (Math.round(a / 180) + 1) * 180 : Math.round((a + v * .22) / 180) * 180; if (calm) { a = to; paint(); } };
+  to = d.m < 6 && e.type === 'pointerup' ? (Math.round(a / 180) + 1) * 180 : Math.round((a + Math.max(-1500, Math.min(1500, v)) * .4) / 180) * 180; if (calm) { a = to; paint(); } };
 hang.addEventListener('pointerup', drop); hang.addEventListener('pointercancel', drop);
 
 // 清單：滑鼠移到就對焦；手機用手指按住左右滑，也會跟著對焦，放開就選那一題
@@ -403,9 +425,29 @@ function place() {
 }
 mob.addEventListener('change', () => { place(); setBack(QA[Math.max(cur, 0)]); answer(QA[Math.max(cur, 0)]); to = 180; a = 180; run(); });
 place();
-if (mob.matches && !calm) { a = -70; to = 0; $('now').textContent = `1/${N}`; setTimeout(() => { if (cur < 0) pick(0); }, 1300); }   // 先看到 logo，再翻到第一題
+if (mob.matches && !calm) { a = -70; to = 0; $('now').textContent = `1/${N}`; setTimeout(() => { if (cur < 0) pick(0); }, document.documentElement.classList.contains('box') ? 3300 : 1300); }   // 先看到 logo，再翻到第一題
 else { setBack(QA[0]); pick(0, mob.matches); }
 paint(); run();
+
+// 第一次來的開箱：緞帶解開、盒蓋打開、吊牌掉下來晃一晃
+if (document.documentElement.classList.contains('box')) {
+  const o = document.createElement('div'), lp = 'M115 86C96 40 30 14 14 44S62 104 115 86Z', rp = 'M115 86C134 40 200 14 216 44S168 104 115 86Z'; o.className = 'gift'; o.setAttribute('aria-hidden', 'true');
+  o.innerHTML = `<i class="lid l"></i><i class="lid r"></i><i class="rb v"></i><i class="rb h l"></i><i class="rb h r"></i><svg class="bow" viewBox="0 0 230 190"><defs><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e2f3f0"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#b4d9d3"/></linearGradient><linearGradient id="g2" x1="1" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#e2f3f0"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#b4d9d3"/></linearGradient></defs>
+<g class="tl"><path d="M108 88C96 118 74 140 50 172L74 168 82 188C102 152 118 124 122 92Z" fill="url(#g2)"/></g><g class="tr"><path d="M122 88C134 118 156 140 180 172L156 168 148 188C128 152 112 124 108 92Z" fill="url(#g1)"/></g>
+<g class="bl"><path d="${lp}" fill="url(#g1)"/><path d="M106 82C88 62 52 42 34 52S72 88 106 82Z" fill="#9fcdc6"/></g><g class="br"><path d="${rp}" fill="url(#g2)"/><path d="M124 82C142 62 178 42 196 52S158 88 124 82Z" fill="#9fcdc6"/></g><rect class="kn" x="99" y="68" width="32" height="36" rx="11" fill="url(#g1)"/></svg>`;
+  document.body.append(o); document.documentElement.classList.remove('box'); try { localStorage.setItem('hi', 1); } catch (e) {}
+  const E = 'cubic-bezier(.6,0,.3,1)', $q = s => o.querySelector(s), an = (s, k, delay, duration, easing = E) => { const e = typeof s === 'string' ? $q(s) : s; if (e.closest('svg') && e.tagName !== 'svg') { e.style.transformBox = 'view-box'; e.style.transformOrigin = '115px 86px'; } return e.animate(k, {delay, duration, easing, fill:'both'}); }, hangY = [{transform:'translateY(-130%)'}, {transform:'translateY(0)'}];
+  const all = [
+    an('.bl', [{transform:'none'}, {transform:'scale(1.06,.94)', offset:.25}, {transform:'scale(.05,.3) rotate(-14deg)'}], 380, 420), an('.br', [{transform:'none'}, {transform:'scale(1.06,.94)', offset:.25}, {transform:'scale(.05,.3) rotate(14deg)'}], 430, 420),
+    an('.tl', [{transform:'none'}, {transform:'translate(-34px,40px) rotate(16deg) scale(1.12)'}], 380, 470), an('.tr', [{transform:'none'}, {transform:'translate(34px,40px) rotate(-16deg) scale(1.12)'}], 430, 470),
+    an('.kn', [{transform:'none'}, {transform:'scale(0)'}], 720, 160), an('.bow', [{opacity:1, transform:'none'}, {opacity:1, transform:'translateY(30px)', offset:.4}, {opacity:0, transform:'translateY(150px)'}], 790, 380, 'ease-in'),
+    an('.rb.h.l', [{transform:'none'}, {transform:'translateX(-104%)'}], 800, 420), an('.rb.h.r', [{transform:'none'}, {transform:'translateX(104%)'}], 800, 420), an('.rb.v', [{transform:'none'}, {transform:'translateY(105%)'}], 860, 440),
+    an('.lid.l', [{transform:'none'}, {transform:'translateX(-102%)'}], 1130, 680), an('.lid.r', [{transform:'none'}, {transform:'translateX(102%)'}], 1130, 680),
+    an(document.querySelector('.hang'), hangY, 1330, 520, 'cubic-bezier(.5,0,.8,1)')];
+  all.at(-1).onfinish = () => { all.at(-1).cancel(); push(44); };
+  const end = () => { o.remove(); }; all.at(-2).onfinish = end; setTimeout(end, 3500);
+  o.addEventListener('pointerdown', () => { all.forEach(x => x.finish()); });
+}
 
 // 查訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 到台灣整理中（不給客人看，當成 2）、4 已寄出、-1 已取消
 const API = 'https://script.google.com/macros/s/AKfycbyV_GyCYxmmR57c5NapXS_Mocq8nM0dxsH-lBfzNmYQ4oDolAj1IWk8SGzDNHXE9nFX/exec';
@@ -426,14 +468,22 @@ function drawProg(r) {
   const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd})));
   if (!ls.length) return note(r.hold ? 'hold' : 'none');
   const g = [...new Set(ls.map(l => l.s))].filter(k => TX[k]).sort((p, q) => (p < 0) - (q < 0) || q - p);
+  const gk = g.includes(2) ? 2 : g.includes(1) ? 1 : 0;   // 只放一顆地球
   $('res').innerHTML = g.map(k => {
     const its = ls.filter(l => l.s === k), sd = k === 4 && (its.find(l => l.sd) || {}).sd;
     return `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
-      + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
+      + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
       + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>' + (k < 0 ? '' : '</div>');
   }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
+  if (gk) globe($('res').querySelector('.gb'), gk === 1 ? [0] : ls.filter(l => l.s === 2).map(l => typeof l.f === 'number' ? l.f : .5));
   $('res').querySelectorAll('.sky').forEach(c => { c.classList.add('still'); new IntersectionObserver(e => c.classList.toggle('still', !e[e.length - 1].isIntersecting), {threshold:.2}).observe(c); });   // 看不到就停
   $('res').querySelectorAll('ol.pre').forEach(o => new IntersectionObserver((e, ob) => { if (e[e.length - 1].isIntersecting) { ob.disconnect(); o.className = 'run'; } }, {threshold:.6}).observe(o));   // 看得到才開始跑
+}
+// 同一段路上的包裹疊在一起看不清楚，太近的只畫一個
+function globe(el, fs) {
+  const ps = fs.sort((a, b) => b - a).filter((f, i, a) => !i || a[i - 1] - f > .07).map(f => ({f}));
+  const go = () => makeGlobe(el, {parcels:ps, fly:1, earth:'earth.webp', size:13, at:(w, h) => { const R = Math.min(w * .42, 150); return [w / 2, 58 + R, R]; }});
+  if (window.makeGlobe) return go(); const s = document.createElement('script'); s.src = 'globe.js'; s.onload = go; document.head.append(s);
 }
 let asking = 0;
 async function ask(v, quiet) {
