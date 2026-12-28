@@ -121,7 +121,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 .pg{background:linear-gradient(160deg,#eaf8f5,#c9ebe5);border-radius:16px;padding:20px}
 .pg h3{font-family:var(--tf);font-weight:600;font-size:23px;line-height:1.35}
 .pg .st{color:var(--soft);margin-top:4px}
-.pg ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);margin-top:20px}
+.pg ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}
 .pg ol li{position:relative;text-align:center;font-size:12.5px;line-height:1.4;letter-spacing:0;color:var(--soft);padding-top:24px;white-space:nowrap}
 .pg ol li::before{content:"";position:absolute;z-index:1;top:3px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e4f5f2;border:1.5px solid var(--edge)}
 .pg ol li+li::after{content:"";position:absolute;top:8px;right:50%;width:100%;height:2px;background:#8fc3bb}
@@ -369,27 +369,29 @@ if (mob.matches && !calm) { a = -70; to = 0; $('now').textContent = `1/${N}`; se
 else { setBack(QA[0]); pick(0, mob.matches); }
 paint(); run();
 
-// 查訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 台灣整理中、4 已寄出、-1 已取消
+// 查訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 到台灣整理中（不給客人看，當成 2）、4 已寄出、-1 已取消
 const API = 'https://script.google.com/macros/s/AKfycbyV_GyCYxmmR57c5NapXS_Mocq8nM0dxsH-lBfzNmYQ4oDolAj1IWk8SGzDNHXE9nFX/exec';
 const TX = {
- step: ['已下單','回台灣路上','台灣整理中','已寄出'],
+ step: [[1,'已下單'],[2,'回台灣路上'],[4,'已寄出']],
  0: ['還在幫妳處理','買到就會更新在這裡唷'], 1: ['已經下單囉','等官網出貨就會飛回台灣'], 2: ['正在回台灣的路上','到台灣會先拆箱核對～'],
- 3: ['到台灣囉 整理中','核對好就寄出給妳～'], 4: ['已經寄出囉！','大約兩天到妳的門市'], '-1': ['這項取消囉',''],
+ 4: ['已經寄出囉！','大約兩天到妳的門市'], '-1': ['這項取消囉',''],
  fmt: ['編號不太對耶🥺','編號是 6 個英文或數字唷'], none: ['還查不到這筆訂單🥺','再幫我核對一次編號<br>剛填好的話晚點再看唷～'], hold: ['正在幫妳確認訂單','確認好就看得到囉～'],
  net: ['現在連不上🥺','等一下再幫我試一次唷'], wait: ['幫妳查一下～',''], at: '更新時間', sent: '寄出', pc: '件'
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? '' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
 const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
+// 到台灣還在整理的，照樣算回台灣路上；同一樣商品就合成一行
+const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push({...l, s}); return a; }, []);
 function drawProg(r) {
   // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
-  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => (o.ls || []).map(l => ({...l, sd:o.sd})));
+  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd})));
   if (!ls.length) return note(r.hold ? 'hold' : 'none');
   const g = [...new Set(ls.map(l => l.s))].filter(k => TX[k]).sort((p, q) => (p < 0) - (q < 0) || q - p);
   $('res').innerHTML = g.map(k => {
     const its = ls.filter(l => l.s === k), sd = k === 4 && (its.find(l => l.sd) || {}).sd;
     return `<div class="pg${k < 0 ? ' off' : ''}"><h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
-      + (k < 0 ? '' : '<ol>' + TX.step.map((t, n) => `<li class="${n < k ? 'ok' : ''}${n + 1 === k ? ' now' : ''}"${n + 1 === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
+      + (k < 0 ? '' : '<ol>' + TX.step.map(([n, t]) => `<li class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
       + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>';
   }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
 }
