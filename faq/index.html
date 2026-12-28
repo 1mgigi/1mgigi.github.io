@@ -147,6 +147,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 .pg ol.run .ok::before{animation:pgd .25s calc(var(--i)*.55s) both}.pg ol.run .ok+.ok::after{animation:pgl .5s calc(var(--i)*.55s - .45s) both ease-in-out}
 .pg ol.pre .now::before{box-shadow:none}.pg ol.run .now::before{animation:pgd .25s calc(var(--i)*.55s) both,pgr .7s calc(var(--i)*.55s + .1s) both ease-out}
 @keyframes pgd{from{background:#e4f5f2;border-color:var(--edge)}}@keyframes pgl{from{background-size:0 100%}}@keyframes pgr{from{box-shadow:0 0 0 0 #0f211e80}45%{box-shadow:0 0 0 11px #0f211e1f}to{box-shadow:0 0 0 5px #0f211e26}}
+.pg .gb.tw{height:360px;margin:-22px -10px 0}
 .pg.off{background:#ffffff59}
 /* 有查到的：上半是景色，下半是玻璃。景色跟著狀態走：已下單是安靜的緞面、路上有雲飄過、已寄出雲散開變亮 */
 .pg.sky{position:relative;overflow:hidden;isolation:isolate;padding:22px 10px 10px;background:#a9d7d0;color:var(--ink)}
@@ -429,14 +430,16 @@ function drawProg(r) {
   const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd})));
   if (!ls.length) return note(r.hold ? 'hold' : 'none');
   const g = [...new Set(ls.map(l => l.s))].filter(k => TX[k]).sort((p, q) => (p < 0) - (q < 0) || q - p);
-  const gk = g.includes(2) ? 2 : g.includes(1) ? 1 : 0;   // 只放一顆地球
+  const gk = g.includes(2) ? 2 : g.includes(1) ? 1 : 0, sent = g.includes(4);   // 已寄出放台灣地圖，還在路上的放地球
+  const cs = [...new Set((on.length ? on : os).filter(o => (o.ls || []).some(l => l.s === 4)).map(o => o.ct || ''))], city = cs.length === 1 ? cs[0] : '';   // 後台只給縣市，認不出來就是空的
   $('res').innerHTML = g.map(k => {
     const its = ls.filter(l => l.s === k), sd = k === 4 && (its.find(l => l.sd) || {}).sd;
     return `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
-      + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
+      + (k === 4 ? `<div class="gb tw" role="img" aria-label="${city ? '包裹從高雄寄到' + esc(city) : '包裹已從高雄寄出'}"></div>` : '') + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
       + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>' + (k < 0 ? '' : '</div>');
   }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
-  if (gk) globe($('res').querySelector('.gb'), gk === 1 ? [0] : ls.filter(l => l.s === 2).map(l => typeof l.f === 'number' ? l.f : .5));
+  if (sent) taiwan($('res').querySelector('.gb.tw'), city, gk);
+  if (gk) globe($('res').querySelector('.gb:not(.tw)'), gk === 1 ? [0] : ls.filter(l => l.s === 2).map(l => typeof l.f === 'number' ? l.f : .5));
   $('res').querySelectorAll('.sky').forEach(c => { c.classList.add('still'); new IntersectionObserver(e => c.classList.toggle('still', !e[e.length - 1].isIntersecting), {threshold:.2}).observe(c); });   // 看不到就停
   $('res').querySelectorAll('ol.pre').forEach(o => new IntersectionObserver((e, ob) => { if (e[e.length - 1].isIntersecting) { ob.disconnect(); o.className = 'run'; } }, {threshold:.6}).observe(o));   // 看得到才開始跑
 }
@@ -444,7 +447,12 @@ function drawProg(r) {
 function globe(el, fs) {
   const ps = fs.sort((a, b) => b - a).filter((f, i, a) => !i || a[i - 1] - f > .07).map(f => ({f}));
   const go = () => makeGlobe(el, {parcels:ps, fly:1, earth:'earth.webp', size:13, at:(w, h) => { const R = Math.min(w * .42, 150); return [w / 2, 58 + R, R]; }});
-  if (window.makeGlobe) return go(); const s = document.createElement('script'); s.src = 'globe.js'; s.onload = go; document.head.append(s);
+  need('makeGlobe', 'globe.js', go);
+}
+const need = (n, src, go) => { if (window[n]) return go(); const s = document.createElement('script'); s.src = src; s.onload = go; s.onerror = () => document.querySelectorAll('.gb').forEach(e => e.remove()); document.head.append(s); };
+// 已寄出：地球飛到台灣，拉近，再從高雄畫線到客人的縣市。同一頁已經有一顆地球時就不重飛，直接拉近
+function taiwan(el, city, skip) {
+  need('makeGlobe', 'globe.js', () => need('twLand', 'taiwan.js', () => makeGlobe(el, {parcels:[{f:1}], fly:skip ? 0 : 1, fast:1, land:twLand(city), earth:'earth.webp', size:13, pad:70, at:(w, h) => { const R = Math.min(w * .42, 150); return [w / 2, 66 + R, R]; }})));
 }
 let asking = 0;
 async function ask(v, quiet) {
