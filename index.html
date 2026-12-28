@@ -92,6 +92,9 @@ input:focus{border-color:var(--pine);outline:none}
 .seg label:has(input:focus-visible){outline:3px solid #7cc0b8}
 #invFields{display:flex;flex-direction:column;gap:20px}#invFields:empty{display:none}
 .err{color:var(--cran);font-size:15px;font-weight:600;background:#f9e9ea;border-radius:16px;padding:12px 16px}.err:empty{display:none}
+.fe{color:var(--cran);font-size:14px;font-weight:600;margin-top:7px}
+.bad input[type=text],.bad input[type=tel],.bad input[type=email]{border-color:var(--cran);background:#fdf6f6}
+.bad .addshot{box-shadow:inset 0 0 0 1.5px var(--cran);background:#fdf6f6}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .shots:empty{display:none}
 .shot{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#eaf1ef}
@@ -314,6 +317,7 @@ function finish(txt){
   drawEnd(txt);
   document.body.classList.add('ended');
   try { localStorage.setItem(sentKey(), txt); } catch (e) {}
+  dropDraft();
   scrollTo(0, 0);
 }
 // ===== 採購頁 =====
@@ -414,9 +418,9 @@ async function load(){
     const apply = r => {
       show({id:r.id, l:r.l, i:r.i, a:r.a, s:r.s || '賣貨便', p:r.p}); ready = true;
       let done = null; try { done = localStorage.getItem(sentKey()); } catch (e) {}
-      if (r.rep) { drawEnd(repText(order, r.rep)); document.body.classList.add('ended'); }
+      if (r.rep) { dropDraft(); drawEnd(repText(order, r.rep)); document.body.classList.add('ended'); }
       else if (done) { drawEnd(done); document.body.classList.add('ended'); }
-      else { document.body.classList.remove('ended'); ensureLogin(r.id); }
+      else { document.body.classList.remove('ended'); loadDraft(r.id); ensureLogin(r.id); }
     };
     // 先用這台裝置上次存的資料立刻顯示，再到後台更新
     let cached = null; try { cached = localStorage.getItem(ck); } catch (e) {}
@@ -455,7 +459,7 @@ const liffReady = (async () => {
 })();
 // 從 LINE 打開時，網址先帶 liff.state，LIFF 初始化後才換成正式網址：等它換好再載入，避免查兩次
 if (new URLSearchParams(location.search).has('liff.state')) { document.body.classList.add('loading'); liffReady.then(() => load()); }
-else load();
+else Promise.resolve().then(load); // 等下面的程式都準備好再載入
 addEventListener('hashchange', load);
 addEventListener('pageshow', e => { if (e.persisted) load(); });
 
@@ -471,13 +475,85 @@ const INV = {
   email: {label:'Email', ph:'name@example.com', type:'email'},
   tax: {label:'公司統一編號', ph:'8 碼數字', type:'text'}
 };
+// 換發票方式時，把打過的先記著，換回來還在
+let invKind = '';
+const invKept = {};
 function invField(){
   const k = document.querySelector('input[name=inv]:checked').value, c = INV[k];
+  if (invKind) invKept[invKind] = [$('invVal').value, $('invMail') ? $('invMail').value : ''];
+  invKind = k;
   $('invFields').innerHTML = `<div><label for="invVal">${c.label}</label><input type="${c.type}" id="invVal" placeholder="${c.ph}"></div>` +
     (k === 'tax' ? `<div><label for="invMail">寄送發票的 Email</label><input type="email" id="invMail" placeholder="name@example.com"></div>` : '');
+  const was = invKept[k] || ['', ''];
+  $('invVal').value = was[0];
+  if ($('invMail')) $('invMail').value = was[1];
 }
 document.querySelectorAll('input[name=inv]').forEach(r => r.addEventListener('change', invField));
 invField();
+
+// 填到一半先存在客人自己的手機裡，關掉再打開還在；送出或過 7 天就清掉
+const DRAFT_DAYS = 7, DRAFT_IDS = ['name', 'phone', 'store', 'last5'];
+let draftId = '', draftTimer = 0;
+const draftKey = id => 'draft-' + id;
+function dropDraft(){
+  clearTimeout(draftTimer);
+  const id = order.id || draftId;
+  if (id) try { localStorage.removeItem(draftKey(id)); localStorage.removeItem(draftKey(id) + '-shots'); } catch (e) {}
+}
+function saveDraft(withShots){
+  if (!draftId || draftId !== order.id || document.body.classList.contains('ended')) return;
+  const f = {t: Date.now(), k: invKind, inv: Object.assign({}, invKept, {[invKind]: [$('invVal').value, $('invMail') ? $('invMail').value : '']})};
+  DRAFT_IDS.forEach(id => { f[id] = $(id).value; });
+  try { localStorage.setItem(draftKey(draftId), JSON.stringify(f)); } catch (e) {}
+  // 截圖比較大，手機放不下就只存文字
+  if (withShots) try { localStorage.setItem(draftKey(draftId) + '-shots', JSON.stringify(shots)); } catch (e) { try { localStorage.removeItem(draftKey(draftId) + '-shots'); } catch (x) {} }
+}
+function loadDraft(id){
+  if (draftId === id) return;
+  draftId = id;
+  try {
+    const f = JSON.parse(localStorage.getItem(draftKey(id)) || 'null');
+    if (!f) return;
+    if (!(Date.now() - f.t < DRAFT_DAYS * 864e5)) { dropDraft(); return; }
+    DRAFT_IDS.forEach(k => { if (f[k] && !$(k).value) $(k).value = f[k]; });
+    Object.assign(invKept, f.inv);
+    const r = document.querySelector('input[name=inv][value="' + f.k + '"]');
+    if (r) { r.checked = true; invKind = ''; invField(); }
+    const x = JSON.parse(localStorage.getItem(draftKey(id) + '-shots') || '[]');
+    if (!shots.length && Array.isArray(x)) { shots = x.filter(v => v && /^data:image\/jpeg/.test(v.data)); drawShots(); }
+  } catch (e) {}
+}
+$('f').addEventListener('input', e => { clearBad(e.target.id); clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 300); });
+$('f').addEventListener('change', e => { if (e.target.name === 'inv') clearBad('invVal'); if (e.target.id !== 'shotIn') saveDraft(); });
+addEventListener('pagehide', () => saveDraft());
+
+// 沒填或填錯的欄位一次全部標出來
+const boxOf = id => $(id) && $(id).closest('#invFields > div, form > div');
+function clearBad(id){
+  const b = boxOf(id);
+  if (!b || !b.classList.contains('bad')) return;
+  b.classList.remove('bad');
+  b.querySelectorAll('.fe').forEach(x => x.remove());
+  b.querySelectorAll('input').forEach(x => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); });
+  const n = document.querySelectorAll('#f .bad').length;
+  $('err').textContent = n ? badText(n) : '';
+}
+const badText = n => '還有 ' + n + ' 個地方要補，上面用紅字標出來了';
+function markBad(list){
+  document.querySelectorAll('#f .bad').forEach(b => { const x = b.querySelector('input'); clearBad(x.id); });
+  list.forEach(([id, msg]) => {
+    const b = boxOf(id), p = document.createElement('p');
+    b.classList.add('bad');
+    p.className = 'fe'; p.id = 'fe-' + id; p.textContent = msg;
+    $(id).setAttribute('aria-invalid', 'true'); $(id).setAttribute('aria-describedby', p.id);
+    (id === 'shotIn' ? b.querySelector('.addshot') : $(id)).after(p);
+  });
+  if (!list.length) return;
+  $('err').textContent = badText(list.length);
+  const b = boxOf(list[0][0]);
+  b.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'center'});
+  if (list[0][0] !== 'shotIn') $(list[0][0]).focus({preventScroll:true});
+}
 
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeR_JA1d_IJiB9-WjUH2taEWctvGfcmYCOW6To3w1vRn40U7A/formResponse';
 const E = {item:'entry.715749650', amt:'entry.710305011', last5:'entry.259426733', name:'entry.1129932314', phone:'entry.2009597744', store:'entry.368477615', invType:'entry.1942819767', invVal:'entry.309767029', code:'entry.239108016', uid:'entry.762176511'};
@@ -505,7 +581,7 @@ function drawShots(){
     const d = document.createElement('div'); d.className = 'shot';
     d.innerHTML = '<img alt="匯款截圖 ' + (i + 1) + '"><button type="button" aria-label="移除這張">×</button>';
     d.querySelector('img').src = x.data;
-    d.querySelector('button').addEventListener('click', () => { shots.splice(i, 1); drawShots(); });
+    d.querySelector('button').addEventListener('click', () => { shots.splice(i, 1); drawShots(); saveDraft(true); });
     $('shots').appendChild(d);
   });
   $('shotIn').previousElementSibling.textContent = shots.length ? '＋ 再加一張' : '＋ 上傳匯款截圖';
@@ -518,6 +594,8 @@ $('shotIn').addEventListener('change', async e => {
     catch (x) { $('err').textContent = '有一張圖片讀不到，請改傳手機截圖（JPG 或 PNG）'; }
   }
   drawShots();
+  if (shots.length) { const t = $('err').textContent; clearBad('shotIn'); if (/張|讀不到/.test(t)) $('err').textContent = t; }
+  saveDraft(true);
 });
 async function uploadShots(code){
   for (let i = 0; i < shots.length; i++) {
@@ -526,6 +604,7 @@ async function uploadShots(code){
     const r = await (await fetch(API, {method:'POST', body:JSON.stringify({shot:{code, data:shots[i].data}})})).json();
     if (!r || !r.ok) throw new Error((r && r.err) || 'fail');
     shots[i].done = true;
+    saveDraft(true);
   }
 }
 function collect(){
@@ -533,19 +612,20 @@ function collect(){
   const k = document.querySelector('input[name=inv]:checked').value;
   const iv = k === 'carrier' ? v('invVal').toUpperCase() : v('invVal');
   const phone = v('phone').replace(/[\s-]/g, '');
-  let err = '';
-  if (!ready) err = '訂單還沒載入成功，請重新整理頁面';
-  else if (!v('name') || !v('phone') || !v('store')) err = '請填寫姓名、手機和取貨門市';
-  else if (!/^09\d{8}$/.test(phone)) err = '手機號碼請填 09 開頭的 10 位數字，例：0912345678';
-  else if (!/^\d{5}$/.test(v('last5'))) err = '請填寫匯款帳號末五碼（5 位數字）';
-  else if (!shots.length) err = '請上傳匯款截圖';
-  else if (k === 'carrier' && !/^\/[0-9A-Z.+-]{7}$/.test(iv)) err = '手機條碼為 / 開頭共 8 碼，例：/ABC1234';
-  else if (k === 'email' && !/^\S+@\S+\.\S+$/.test(iv)) err = '請填寫正確的 Email';
-  else if (k === 'tax' && !/^\d{8}$/.test(iv)) err = '統一編號為 8 位數字';
+  const err = ready ? '' : '訂單還沒載入成功，請重新整理頁面';
+  const bad = [], need = (ok, id, msg) => { if (!ok) bad.push([id, msg]); };
+  need(v('name'), 'name', '請填收件人姓名');
+  need(/^09\d{8}$/.test(phone), 'phone', phone ? '手機號碼要 09 開頭、共 10 位數字' : '請填手機號碼');
+  need(v('store'), 'store', '請填取貨門市');
+  need(/^\d{5}$/.test(v('last5')), 'last5', v('last5') ? '末五碼要剛好 5 位數字' : '請填匯款帳號末五碼');
+  need(shots.length, 'shotIn', '請上傳匯款截圖');
+  if (k === 'carrier') need(/^\/[0-9A-Z.+-]{7}$/.test(iv), 'invVal', iv ? '手機條碼是 / 開頭、共 8 碼，例：/ABC1234' : '請填手機條碼');
+  else if (k === 'email') need(/^\S+@\S+\.\S+$/.test(iv), 'invVal', iv ? 'Email 格式不對，請再看一下' : '請填 Email');
+  else need(/^\d{8}$/.test(iv), 'invVal', iv ? '統一編號要 8 位數字' : '請填統一編號');
   const invData = k === 'tax' && v('invMail') ? `${iv}／${v('invMail')}` : iv;
   const ln = order.l || '';
   const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:phone, store:v('store'), invType:INVNAME[k], invVal:invData, code:order.id || '', uid:LINE_UID};
-  return {err, d};
+  return {err, bad, d};
 }
 // 送出後，由客人自己的 LINE 把「訂單已成立」圖卡傳進 1mgigi 聊天室（不佔官方帳號的推播額度）
 function cardOf(d){
@@ -610,11 +690,13 @@ function sendFail(msg){
   sending = false; $('send').textContent = '再試一次';
 }
 let sending = false;
-$('f').addEventListener('submit', e => { e.preventDefault(); $('err').textContent = collect().err; });
+$('f').addEventListener('submit', e => { e.preventDefault(); const c = collect(); $('err').textContent = c.err; if (!c.err) markBad(c.bad); });
 $('send').addEventListener('click', async () => {
   if (sending) return;
-  const {err, d} = collect();
+  const {err, bad, d} = collect();
   $('err').textContent = err;
+  if (!err) markBad(bad);
+  if (!err && bad.length) return;
   if (err) { $('err').scrollIntoView({behavior:'smooth', block:'center'}); return; }
   sending = true; $('send').textContent = '送出中…';
   await Promise.race([liffReady, new Promise(ok => setTimeout(ok, 8000))]);
@@ -662,6 +744,7 @@ $('redo').addEventListener('click', () => {
   try { localStorage.removeItem(sentKey()); } catch (e) {}
   sending = false; $('send').textContent = '送出訂單';
   document.body.classList.remove('ended'); scrollTo(0, 0);
+  if (order.id) loadDraft(order.id);
 });
 
 $('closeSeller').addEventListener('click', () => $('seller').classList.remove('on'));
