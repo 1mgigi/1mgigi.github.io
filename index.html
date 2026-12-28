@@ -223,6 +223,7 @@ body.ended.moving .bar{height:min(26vh,210px)}
 .pg ul li::before,.pg ul li::after{content:none!important}
 .pg ul li+li{border-top:1px solid rgba(24,35,31,.09)}
 .pg ul b{display:block;font-weight:600}.pg ul span{display:block;font-size:14px;color:#3b5751}
+.pg .gb{position:relative;height:290px;margin:-10px -12px -6px}.pg .gb.tw{height:320px;margin-top:-18px}.pg.fly{background:linear-gradient(170deg,#b3dcd6,#d8f0ec)}
 .pg.off{background:#eef3f1}.pg.off h3{font-size:18px;color:var(--mute)}.pg.off ul li{color:var(--mute)}
 .endpage .stamp{font-size:13px;margin:10px 4px 0;font-variant-numeric:tabular-nums}
 .endpage .redomsg{text-align:center;color:var(--ink);margin:0 auto 14px;max-width:22em}
@@ -396,11 +397,18 @@ function drawProg(r){
   // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
   const os0 = (r && r.ok && r.os) || [], on = os0.filter(o => (o.ls || []).some(l => l.s >= 0)), os = on.length ? on : os0, ls = os.flatMap(o => noTidy(o.ls).map(l => Object.assign({ sd: o.sd }, l)));
   const live = ls.filter(l => l.s >= 0), all = [...new Set(ls.map(l => l.s))].sort((a, b) => (a < 0) - (b < 0) || b - a);
+  // 動畫和官網查進度共用：已寄出放台灣地圖，已下單或還在路上的放地球（只放一顆）
+  const gk = all.includes(2) ? 2 : all.includes(1) ? 1 : 0, cs = [...new Set(os.filter(o => (o.ls || []).some(l => l.s === 4)).map(o => o.ct || ''))], city = cs.length === 1 ? cs[0] : '', show = [];
   all.forEach(s => {
     const its = ls.filter(l => l.s === s), g = el('div', '', 'pg' + (s < 0 ? ' off' : '')), say = PG_SAY[s]; if (!say) return;
     g.append(el('h3', say[0]));
     const sd = s === 4 && (its.find(l => l.sd) || {}).sd;
     if (say[1]) g.append(el('p', (sd ? sd + ' 寄出，' : '') + say[1], 'say'));
+    if (s === 4 || (s === gk && gk)) {
+      const gb = el('div', '', 'gb' + (s === 4 ? ' tw' : '')); g.classList.add('fly'); gb.setAttribute('role', 'img');
+      gb.setAttribute('aria-label', s < 4 ? '包裹從美國飛回台灣，位置依訂單狀態推估' : city ? '包裹從高雄寄到' + city : '包裹已從高雄寄出');
+      g.append(gb); show.push(() => s === 4 ? taiwan(gb, city, gk) : globe(gb, s === 1 ? [0] : its.map(l => typeof l.f === 'number' ? l.f : .5)));
+    }
     if (s >= 0 && s !== 3) { const ol = el('ol'); PG_STEP.forEach(([k, t]) => { const li = el('li', t, (k <= s ? 'ok' : '') + (k === s ? ' now' : '')); if (k === s) li.setAttribute('aria-current', 'step'); ol.append(li); }); g.append(ol); }
     const ul = el('ul');
     its.forEach(l => { const li = el('li'), p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean); li.append(el('b', p[0])); const sub = p.slice(1).join('・') + (l.n > 1 ? (p.length > 1 ? '　' : '') + l.n + ' 件' : ''); if (sub) li.append(el('span', sub)); ul.append(li); });
@@ -410,7 +418,17 @@ function drawProg(r){
   if (ls.length && r.at) box.append(el('p', '更新時間 ' + r.at, 'stamp'));
   box.hidden = !ls.length;
   document.body.classList.toggle('moving', moving);
+  show.forEach(f => f());
   $('endTitle').textContent = moving ? '訂單進度' : '訂單已送出';
+}
+// 地球和台灣地圖的程式在 faq/，要用到才載；載不到就拿掉那一塊，進度文字照樣看得到
+const need = (n, src, go) => { if (window[n]) return go(); const s = document.createElement('script'); s.src = src; s.onload = go; s.onerror = () => document.querySelectorAll('.gb').forEach(e => e.remove()); document.head.append(s); };
+function globe(el, fs){
+  const ps = fs.sort((a, b) => b - a).filter((f, i, a) => !i || a[i - 1] - f > .07).map(f => ({ f: f }));
+  need('makeGlobe', 'faq/globe.js', () => makeGlobe(el, { parcels: ps, fly: 1, earth: 'faq/earth.webp', size: 13, at: (w, h) => { const R = Math.min(w * .4, (h - 46) / 2.16); return [w / 2, 24 + R * 1.08, R]; } }));
+}
+function taiwan(el, city, skip){
+  need('makeGlobe', 'faq/globe.js', () => need('twLand', 'faq/taiwan.js', () => makeGlobe(el, { parcels: [{ f: 1 }], fly: skip ? 0 : 1, fast: 1, land: twLand(city), earth: 'faq/earth.webp', size: 13, pad: 22, at: (w, h) => { const R = Math.min(w * .4, (h - 46) / 2.16); return [w / 2, 24 + R * 1.08, R]; } })));
 }
 // 查不到、連不上、或後台還沒有這個功能：什麼都不顯示，畫面和原本一樣
 async function loadProg(id){
