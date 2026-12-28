@@ -60,9 +60,6 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 .back small{font-size:14px;line-height:1.4}
 .back b{font-weight:600;font-size:clamp(23px,3.1vw,42px);line-height:1.22;margin-top:4px;text-wrap:balance}
 
-.big{font:600 clamp(60px,16vw,92px)/1.05 var(--en);letter-spacing:-.035em;white-space:nowrap;margin:0 0 18px;position:relative;z-index:2;pointer-events:none}
-.big span{display:inline-block}
-.big.in span{animation:focus .55s ease-out both}
 @keyframes focus{from{filter:blur(12px);opacity:.25}to{filter:none;opacity:1}}
 
 .list{display:flex;flex-wrap:wrap;column-gap:16px;margin-inline:-4px}
@@ -144,7 +141,6 @@ section{padding-block:clamp(48px,7vw,96px)}
  .top{align-items:center;padding-top:0}.top span{display:inline}
  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:center;min-height:min(820px,calc(100svh - 172px));padding-bottom:56px}
  .hang{height:min(78svh,700px);align-self:start}
- .big{font-size:clamp(84px,8.6vw,126px);margin:0 0 34px -7vw}
  .list button{font-size:23px}.list{column-gap:22px}
  .ans h2{font-size:28px}.ans{font-size:17px}
  .ans.long{display:grid;justify-content:start;align-items:start;gap:16px 36px;max-width:none}@media(min-width:1180px){.ans.long{grid-template-columns:auto auto}}.ans.long p{font-size:15.5px!important;line-height:1.65;margin:0}
@@ -153,13 +149,13 @@ section{padding-block:clamp(48px,7vw,96px)}
 @media(max-width:899px){
  .top{padding-top:0;align-items:center;min-height:44px;font-size:14px}.top h1{font-size:15px}.top span{display:inline}
  .grid{padding-bottom:36px}
- .hang{--hy:26px;--hr:7px;--k:1;--top:48px;--R:22px;--H:clamp(356px,calc(100svh - 324px),480px);height:calc(var(--H) + 66px);margin-top:-44px;scroll-margin-bottom:220px}
+ .hang{--hy:26px;--hr:7px;--k:1;--top:48px;--R:22px;--H:clamp(356px,calc(100svh - 324px),420px);height:calc(var(--H) + 66px);margin-top:-44px;scroll-margin-bottom:220px}
  .tag{height:var(--H);width:min(80vw,350px);aspect-ratio:auto}
- .back{padding:22px 24px 26px}
+ .back{padding:122px 24px 26px;justify-content:flex-start}
  .print{inset:auto 26px 24px;font-size:13px}
- .back>small,.back>b{display:none}
- .back>.big{position:absolute;top:50px;left:0;right:0;text-align:center;margin:0;font-size:min(12.6vw,56px)}
- .back .ans{flex:none;margin:0;padding:14px 0 0;border:0;min-height:0;background:radial-gradient(circle,#3f857c 1px,#0000 1.4px) 0 0/8px 3px repeat-x}
+ .back>b{display:none}
+ .back>small{position:absolute;top:50px;left:24px;right:24px;text-align:center;font:600 31px/1.3 var(--tf);padding-bottom:14px;background:radial-gradient(circle,#3f857c 1px,#0000 1.4px) 0 100%/8px 3px repeat-x}
+ .back .ans{flex:none;margin:auto 0;padding:0;border:0;min-height:0}
  .ans h2{font-size:23px;line-height:1.3;margin-bottom:8px;font-weight:600}.ans p{font-size:17px;line-height:1.6}.ans p+p{margin-top:6px}
  .ans.long p{font-size:14px!important;line-height:1.5}.ans.long p+p{margin-top:9px}
  .list{column-gap:14px;justify-content:center}
@@ -171,14 +167,14 @@ section{padding-block:clamp(48px,7vw,96px)}
  .steps b{font-size:23px}
  .ans h2,.ans p,.steps p,.end h2{white-space:nowrap}
 }
-@supports not (height:1svh){@media(max-width:899px){.hang{--H:410px}}}
+@supports not (height:1svh){@media(max-width:899px){.hang{--H:400px}}}
 @media(max-width:899px) and (max-height:695px){
  .hang{--H:clamp(322px,calc(100svh - 292px),384px);--top:42px;height:calc(var(--H) + 56px)}
- .back>.big{top:44px;font-size:12.4vw}
- .back{padding:16px 22px 22px}.back .ans{padding-top:10px}.ans h2{font-size:21px;margin-bottom:5px}.ans p{font-size:15px;line-height:1.5}.ans p+p{margin-top:4px}
+ .back>small{top:42px;left:22px;right:22px;font-size:27px;padding-bottom:10px}
+ .back{padding:100px 22px 22px}.ans h2{font-size:21px;margin-bottom:5px}.ans p{font-size:15px;line-height:1.5}.ans p+p{margin-top:4px}
  .list button{font-size:18px;min-height:40px}.list{column-gap:10px}
 }
-@media(prefers-reduced-motion:reduce){.big.in span{animation:none}.list button{transition:none}}
+@media(prefers-reduced-motion:reduce){.list button{transition:none}}
 </style>
 </head>
 <body>
@@ -198,13 +194,12 @@ section{padding-block:clamp(48px,7vw,96px)}
     <div class="rim" style="transform:translateZ(2.5px)"></div>
     <div class="rim" style="transform:translateZ(5px)"></div>
     <div class="rim" style="transform:translateZ(7.5px)"></div>
-    <div class="face front"><i class="eye"></i><p class="print"><span>美國官網代購</span><span>@144oemxd</span></p></div>
+    <div class="face front"><i class="eye"></i><p class="print"><span>美國官網代購</span></p></div>
     <div class="face back" id="back"><i class="eye"></i><small id="tq" aria-hidden="true">多久到</small><b id="ta" aria-hidden="true">約 1 個月</b></div>
    </div>
    <div class="chain f"></div>
   </div>
   <div id="side">
-   <div class="big" id="big" aria-hidden="true"></div>
    <div class="list" id="list" role="group" aria-label="常見問題"></div>
    <div class="ans" id="ans" aria-live="polite"></div>
   </div>
@@ -267,17 +262,17 @@ section{padding-block:clamp(48px,7vw,96px)}
 
 <script>
 {
-// 答案是 Gina 自己寫的（12/28），改字照她的原文。q 問題、t 英文大標題、a 吊牌背面短句（電腦版）、h 第一句、p 說明（一句一行；* 開頭是小標；long＝字多，用小一號）
+// 答案是 Gina 自己寫的（12/28），改字照她的原文。q 問題（手機吊牌的標題）、a 吊牌背面短句（電腦版）、h 第一句、p 說明（一句一行；* 開頭是小標；long＝字多，用小一號）
 const QA = [
- {q:'多久到', t:'How Long', a:'大約\n30天🩵', h:'預購都要30天🩵', p:[['依品牌出貨時間為主'],['偶爾有折扣季/品牌優惠活動','等待時間會延至五週'],['如果想確認商品進度','都可以直接在官方Line聯絡我們！']]},
- {q:'尺寸怎麼選', t:'Your Size', a:'讓我們\n幫妳評估！', h:'常常煩惱應該拿什麼尺寸🤔', p:[['歐美尺寸/台灣尺寸怎麼分？','對商品尺寸有任何問題','不知道怎麼拿'],['只要提供以下資料⬇️','身高、體重','穿衣習慣（寬鬆/合身）','就可以讓我們幫妳評估！']]},
- {q:'怎麼訂', t:'How to Buy', a:'下單\n步驟✨', h:'下單步驟✨', p:[['①提供商品連結/截圖🔗','②告訴我顏色/尺寸','③使用我們下單系統匯款下單','④填寫收件資料📃']]},
- {q:'怎麼付款', t:'Payment', a:'尾數款項\n貨到付款', h:'所有商品都是使用<br>7-11賣貨便配送', p:[['匯款時會保留商品尾數','剩餘的尾數款項使用貨到付款'],['例：商品總金額$520','先匯款$500','貨到付款$20+$38（運費）']]},
- {q:'運費多少', t:'Shipping', a:'賣貨便\n運費$38', long:1, p:[['*▫️7-11賣貨便（貨到付款）','運費：$38','配送時間：兩天配達門市','➡️全年無休'],['*▫️7-11店到店（0元取貨）','運費：$60','配送時間：兩天配達門市','➡️全年無休'],['*▫️黑貓宅急便','運費：$130','配送時間：一天抵達取貨地址','➡️週日不配送']]},
- {q:'可以退換嗎', t:'Returns', a:'退貨/退款\n注意事項', long:1, p:[['*我們可接受的退換貨理由：','商品瑕疵、污損、尺寸/規格有誤'],['*我們拒絕退換貨的理由：','不想要了、尺寸不合、訂錯商品'],['*遇到瑕疵商品如何處理：','①聯絡我們，並提供「開箱影片」','②請選擇需要直接退款/重新補件','③請依我們的退貨方式','　將錯誤的包裹寄回'],['*退換貨商品的狀態：','①不拆吊牌，不下水','②不在原商品包裝上黏貼寄貨單寄回','　應另外使用其他包裝寄出','③連同商品的配件一併寄回','　（外盒/包裝袋）']]},
- {q:'買不到怎麼辦', t:'Sold Out', a:'我們都會\n全額退款', h:'有些熱門商品的尺寸跑非常快', p:[['常常會遇到客人','還沒付款就售完了🥲'],['如果有未購買到的情況','我們都會全額退款'],['也可以告訴我','希望更換成其他商品','讓我們重新幫妳訂購！']]},
- {q:'你們是誰', t:'I’m Gigi', a:'我是Gigi', h:'我是Gigi', p:[['住在臺灣的美國代購🇺🇸','從選品、下單到出貨','都由我一人負責！','妳們的問題 我最清楚！'],['喜歡歐美品牌的姐妹們','一定要逛逛我的<a href="https://line.me/ti/g2/uQgJ7qLsZ0eRgwdKx79Gw8XtR6Tj3YewKnwPEQ?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">Line社群</a>','每天都會更新各種資訊❤️‍🔥']]},
- {q:'訂單到哪了', t:'My Order', a:'隨時看到\n商品動態📦', h:'每筆訂單都會有一個訂單編號', p:[['只要往下滑填寫編號查詢','或打開原本填寫的下單連結','就可以隨時看到商品動態囉📦']]}
+ {q:'多久到', a:'大約\n30天🩵', h:'預購都要30天🩵', p:[['依品牌出貨時間為主'],['偶爾有折扣季/品牌優惠活動','等待時間會延至五週'],['如果想確認商品進度','都可以直接在官方Line聯絡我們！']]},
+ {q:'尺寸怎麼選', a:'讓我們\n幫妳評估！', h:'常常煩惱應該拿什麼尺寸🤔', p:[['歐美尺寸/台灣尺寸怎麼分？','對商品尺寸有任何問題','不知道怎麼拿'],['只要提供以下資料⬇️','身高、體重','穿衣習慣（寬鬆/合身）','就可以讓我們幫妳評估！']]},
+ {q:'怎麼訂', a:'下單\n步驟✨', h:'下單步驟✨', p:[['①提供商品連結/截圖🔗','②告訴我顏色/尺寸','③使用我們下單系統匯款下單','④填寫收件資料📃']]},
+ {q:'怎麼付款', a:'尾數款項\n貨到付款', h:'所有商品都是使用<br>7-11賣貨便配送', p:[['匯款時會保留商品尾數','剩餘的尾數款項使用貨到付款'],['例：商品總金額$520','先匯款$500','貨到付款$20+$38（運費）']]},
+ {q:'運費多少', a:'賣貨便\n運費$38', long:1, p:[['*▫️7-11賣貨便（貨到付款）','運費：$38','配送時間：兩天配達門市','➡️全年無休'],['*▫️7-11店到店（0元取貨）','運費：$60','配送時間：兩天配達門市','➡️全年無休'],['*▫️黑貓宅急便','運費：$130','配送時間：一天抵達取貨地址','➡️週日不配送']]},
+ {q:'可以退換嗎', a:'退貨/退款\n注意事項', long:1, p:[['*我們可接受的退換貨理由：','商品瑕疵、污損、尺寸/規格有誤'],['*我們拒絕退換貨的理由：','不想要了、尺寸不合、訂錯商品'],['*遇到瑕疵商品如何處理：','①聯絡我們，並提供「開箱影片」','②請選擇需要直接退款/重新補件','③請依我們的退貨方式','　將錯誤的包裹寄回'],['*退換貨商品的狀態：','①不拆吊牌，不下水','②不在原商品包裝上黏貼寄貨單寄回','　應另外使用其他包裝寄出','③連同商品的配件一併寄回','　（外盒/包裝袋）']]},
+ {q:'買不到怎麼辦', a:'我們都會\n全額退款', h:'有些熱門商品的尺寸跑非常快', p:[['常常會遇到客人','還沒付款就售完了🥲'],['如果有未購買到的情況','我們都會全額退款'],['也可以告訴我','希望更換成其他商品','讓我們重新幫妳訂購！']]},
+ {q:'你們是誰', a:'我是Gigi', h:'我是Gigi', p:[['住在臺灣的美國代購🇺🇸','從選品、下單到出貨','都由我一人負責！','妳們的問題 我最清楚！'],['喜歡歐美品牌的姐妹們','一定要逛逛我的<a href="https://line.me/ti/g2/uQgJ7qLsZ0eRgwdKx79Gw8XtR6Tj3YewKnwPEQ?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">Line社群</a>','每天都會更新各種資訊❤️‍🔥']]},
+ {q:'訂單到哪了', a:'隨時看到\n商品動態📦', h:'每筆訂單都會有一個訂單編號', p:[['只要往下滑填寫編號查詢','或打開原本填寫的下單連結','就可以隨時看到商品動態囉📦']]}
 ];
 const $ = id => document.getElementById(id), N = QA.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = matchMedia('(max-width:899px)');
 const mod = (n, m) => ((n % m) + m) % m;
@@ -289,15 +284,14 @@ const focusOn = i => { $('list').classList.toggle('focus', i >= 0); btns.forEach
 
 const answer = x => { $('ans').classList.toggle('long', !!x.long); $('ans').innerHTML = (x.h ? `<h2>${x.h}</h2>` : '') + x.p.map(g => `<p>${g.map(t => t[0] === '*' ? `<strong>${t.slice(1)}</strong>` : t).join('<br>')}</p>`).join(''); fit(); };
 // 手機的吊牌：字多的那幾題，吊牌跟著變高
-function fit() { const h = $('hang'); h.style.removeProperty('--H'); if (!mob.matches || !$('ans').offsetHeight) return; const b = $('big'), k = $('back'), n = b.offsetTop + b.offsetHeight + 16 + $('ans').offsetHeight + parseFloat(getComputedStyle(k).paddingBottom); if (n > k.offsetHeight) h.style.setProperty('--H', Math.ceil(n) + 'px'); }
+function fit() { const h = $('hang'); h.style.removeProperty('--H'); if (!mob.matches || !$('ans').offsetHeight) return; const k = $('back'), c = getComputedStyle(k), n = parseFloat(c.paddingTop) + $('ans').offsetHeight + parseFloat(c.paddingBottom); if (n > k.offsetHeight) h.style.setProperty('--H', Math.ceil(n) + 'px'); }
 addEventListener('resize', fit);
-const title = x => { $('big').innerHTML = '<span>' + x.t + '</span>'; $('big').classList.remove('in'); void $('big').offsetWidth; $('big').classList.add('in'); };
 function pick(i, spin = true, dir = 1) {
   i = mod(i, N); const x = QA[i], fresh = i !== cur; cur = i;
   btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   $('now').innerHTML = `${i + 1}/${N}<b style="font-weight:500">　${x.q}</b>`;
   if (fresh) {
-    if (!mob.matches) { title(x); answer(x); }
+    if (!mob.matches) answer(x);
   }
   if (!playing) $('fill').style.transform = `scaleX(${(i + 1) / N})`;
   if (spin) flip(x, dir);
@@ -305,7 +299,7 @@ function pick(i, spin = true, dir = 1) {
 
 // 吊牌：平常慢慢轉；選了問題就轉到背面，停下來微微晃
 let cur0 = true, a = -24, to = null, v = 0, sway = 0, drag = null, pend = null, last = 0, seen = true, raf = 0;
-const setBack = x => { $('tq').textContent = x.q; $('ta').textContent = x.a; if (mob.matches) { title(x); answer(x); } };
+const setBack = x => { $('tq').textContent = x.q; $('ta').textContent = x.a; if (mob.matches) answer(x); };
 function flip(x, dir) {
   if (calm) { setBack(x); a = to = 180; paint(); return; }
   if (Math.cos(a * Math.PI / 180) > .02) setBack(x); else pend = x;   // 背面朝外時，等轉過去再換字
@@ -358,12 +352,12 @@ $('prev').onclick = () => { stop(); pick(cur - 1); show(); };
 $('next').onclick = () => { stop(); pick(cur + 1); show(); };
 
 $('pause').hidden = Date.now() >= new Date(2027, 0, 5).getTime();
-// 手機把大標題和答案搬到吊牌上，電腦放在右邊
+// 手機把答案搬到吊牌上，電腦放在右邊
 function place() {
-  if (mob.matches) { $('back').append($('big')); $('back').append($('ans')); }
-  else { $('side').prepend($('big')); $('side').append($('ans')); }
+  if (mob.matches) $('back').append($('ans'));
+  else $('side').append($('ans'));
 }
-mob.addEventListener('change', () => { place(); title(QA[Math.max(cur, 0)]); answer(QA[Math.max(cur, 0)]); to = 180; a = 180; run(); });
+mob.addEventListener('change', () => { place(); setBack(QA[Math.max(cur, 0)]); answer(QA[Math.max(cur, 0)]); to = 180; a = 180; run(); });
 place();
 if (mob.matches && !calm) { a = -70; to = 0; $('now').textContent = `1/${N}`; setTimeout(() => { if (cur < 0) pick(0); }, 1300); }   // 先看到 logo，再翻到第一題
 else { setBack(QA[0]); pick(0, mob.matches); }
