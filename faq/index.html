@@ -43,7 +43,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 
 
 .stage{position:relative;overflow:hidden;background:var(--bg) var(--img) 50% 30%/cover}
-.stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:clamp(120px,15vw,230px);background:linear-gradient(#a9d6cf00,#a9d6cf1f 22%,#a9d6cf80 50%,#a9d6cfe0 78%,#a9d6cf);pointer-events:none}
 .silk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.end>.wrap{position:relative;z-index:2}
 .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:15px}
 .top h1{font-size:16px;font-weight:500}.top{line-height:1.35;padding-top:8px;align-items:flex-start}.top span{display:block}#pause{text-align:right}
@@ -126,7 +126,8 @@ section{padding-block:clamp(48px,7vw,96px)}
 .slip>div{position:relative;background:linear-gradient(160deg,#d8f1ed,#a9d9d2);border-radius:14px;padding:44px 10px 10px;display:flex;-webkit-mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px)}
 .slip img{width:100%;height:auto;align-self:stretch;object-fit:contain;background:#fff;border-radius:8px;padding:8px 0}
 /* 查訂單進度 */
-.track{padding-bottom:0}
+/* 開頭的緞面先變成單一薄荷綠，再慢慢淡到底色，跟結尾同一種接法 */
+.track{padding-bottom:0;position:relative}.track>.wrap{position:relative;z-index:1}.track::before{content:"";position:absolute;inset:0 0 auto;height:clamp(150px,16vw,250px);background:linear-gradient(#a9d6cf,#a9d6cfe0 22%,#a9d6cf80 50%,#a9d6cf1f 78%,#a9d6cf00);pointer-events:none}
 .track .sub{margin-top:10px;color:var(--soft)}
 .track form{position:relative;margin-top:22px;max-width:430px}
 /* 查詢欄位：凹進去的一整顆，按鈕嵌在右邊，不要黑框 */
