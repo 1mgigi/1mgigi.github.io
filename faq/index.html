@@ -44,7 +44,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 
 .stage{position:relative;overflow:hidden;background:var(--bg) var(--img) 50% 30%/cover}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
-.silk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.end>.wrap{position:relative}
+.silk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.end>.wrap{position:relative;z-index:2}
 .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:15px}
 .top h1{font-size:16px;font-weight:500}.top{line-height:1.35;padding-top:8px;align-items:flex-start}.top span{display:block}#pause{text-align:right}
 /* 暫停接單：深色底，一打開就看得到 */
@@ -100,7 +100,9 @@ section{padding-block:clamp(48px,7vw,96px)}
 .steps p{max-width:34em}
 .say{background:var(--bg2);position:relative;overflow:hidden}
 /* 商品實拍輪播：兩排往不同方向慢慢流動，左右兩邊像透過玻璃看。平常由 canvas 畫；不支援時就是一般的照片輪播 */
-.wall{padding-inline:0;overflow:hidden}
+/* 區塊交界不要硬切：實拍慢慢變成回饋的底色，回饋再慢慢變成結尾的緞面 */
+.wall{padding-inline:0;overflow:hidden;background:linear-gradient(#0000 55%,var(--bg2))}
+.say::after,.end::before{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}.say::after{bottom:0;background:linear-gradient(#a9d6cf00,#a9d6cf)}.end::before{top:0;z-index:1;background:linear-gradient(#a9d6cf,#a9d6cf00)}.say>.wrap{position:relative;z-index:1}
 .prism{--ph:clamp(168px,47vw,250px);position:relative;height:var(--ph);margin-top:44px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .prism+.prism{margin-top:14px;margin-bottom:18px}.prism:active{cursor:grabbing}
 .prism canvas{position:absolute;left:0;top:-16%;width:100%;height:132%;pointer-events:none}
@@ -125,10 +127,11 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* 查訂單進度 */
 .track{padding-bottom:0}
 .track .sub{margin-top:10px;color:var(--soft)}
-.track form{display:flex;gap:8px;margin-top:22px;max-width:430px}
-.track input{flex:1;min-width:0;height:54px;border:1.5px solid var(--ink);border-radius:12px;background:#f3fbf9;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em;padding:0 16px}
+.track form{position:relative;margin-top:22px;max-width:430px}
+/* 查詢欄位：凹進去的一整顆，按鈕嵌在右邊，不要黑框 */
+.track input{display:block;width:100%;height:58px;border:0;border-radius:99px;-webkit-appearance:none;appearance:none;background:linear-gradient(180deg,#e4f4f1,#f7fdfb);box-shadow:inset 0 2px 5px #0b3a3433,inset 0 0 0 .5px #0b3a3426,0 1px 0 #ffffffcc;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em;padding:0 100px 0 24px}.track input:focus-visible{outline-offset:2px;border-radius:99px}
 .track input::placeholder{color:#4b6b65;letter-spacing:.04em}
-.track form button{flex:none;height:54px;padding:0 22px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:500}
+.track form button{position:absolute;right:6px;top:6px;height:46px;padding:0 22px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:500}
 .res{display:grid;gap:12px;margin-top:20px;max-width:520px}.res:empty{display:none}
 .pg{background:linear-gradient(160deg,#eaf8f5,#c9ebe5);border-radius:16px;padding:20px}
 .pg h3{font-family:var(--tf);font-weight:600;font-size:23px;line-height:1.35;text-wrap:balance}.pg .st .line{margin-top:10px;min-height:44px}
@@ -178,6 +181,11 @@ section{padding-block:clamp(48px,7vw,96px)}
  .steps li{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,2fr);gap:24px}
 }
 @media(min-width:900px){
+ /* 流程四張卡：一高一低排一排；下面接商品實拍的空白收緊（casper 12/29） */
+ .flow{padding-bottom:0}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px;padding-bottom:22px;border:0}.flow+.wall{padding-top:64px}
+ .steps li{display:block;padding:22px 20px 24px;border:0;border-radius:22px;background:linear-gradient(165deg,#f3fbf9,#d5efea);box-shadow:0 14px 28px #0b3a341f,inset 0 1px 0 #fff}.steps li:nth-child(even){transform:translateY(22px)}
+ .steps b,.steps span{display:block}.steps b{font-size:clamp(16px,1.36vw,19px)!important;white-space:nowrap;letter-spacing:-.01em}.steps span{font-size:14px;margin:4px 0 16px}.steps p{font-size:clamp(14px,1.12vw,15.5px);line-height:1.75}
+ @media(max-width:1099px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps b{font-size:19px!important}.steps p{font-size:15.5px}}
  .end .wrap{position:relative}.sign{position:absolute;right:20px;top:50%;width:min(40vw,520px);margin:0;transform:translateY(-50%)}
  .slips{--l:74px;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;padding-top:104px}
  .track .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:start}.track .res{margin-top:0;max-width:none}
@@ -260,7 +268,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  </div>
  <div class="res" id="res" aria-live="polite"></div>
 </div></section>
-<section class="wrap">
+<section class="wrap flow">
  <h2>從傳圖到取貨</h2>
  <ol class="steps">
   <li><b>傳送商品資訊（連結/圖片）</b><span>截圖或連結都可以！</span><p>傳送需要的商品後<br>附上顏色和尺寸<br>我們收到訊息後會報價給您</p></li>
