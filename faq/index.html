@@ -168,6 +168,17 @@ section{padding-block:clamp(48px,7vw,96px)}
 @keyframes cr{from{transform:translateX(-190px);opacity:.85}}@keyframes cb{from{transform:translateX(190px);opacity:.85}}@keyframes sl{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){.pg .bg *,.pg .bg::before,.pg .bg::after{animation:none!important}}
 .res .at{font-size:13px;color:var(--soft)}
+/* 查進度像一張票：上半是地圖和進度，下半的票根是商品和訂單編號。已寄出的，票根會自己撕開。
+   上半的缺口是蓋上去的底色圓點（裡面有會動的地球，用遮罩手機會慢）；--c 缺口半徑 */
+.tk{--c:11px}.tk .tb{border-radius:18px 18px 0 0;box-shadow:0 12px 24px #0b3a3426}.tk .pg.sky{border-radius:18px 18px 0 0;padding-bottom:16px}
+.tk .pg.sky::before,.tk .pg.sky::after{content:"";position:absolute;z-index:2;bottom:calc(var(--c)*-1);width:calc(var(--c)*2);height:calc(var(--c)*2);border-radius:50%;background:var(--bg)}.tk .pg.sky::before{left:calc(var(--c)*-1)}.tk .pg.sky::after{right:calc(var(--c)*-1)}
+.tk .gl{padding-bottom:14px}
+.sr{filter:drop-shadow(0 12px 14px #0b3a3426);transform-origin:0 0}
+.stub{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;padding:18px 22px 16px;border-radius:0 0 18px 18px;background:linear-gradient(170deg,#f4fbf9,#dff3ef);--m:#0000 var(--c),#000 calc(var(--c) + .6px);-webkit-mask:radial-gradient(circle at 0 0,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,var(--m)) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 0,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,var(--m)) 100% 0/51% 100% no-repeat}
+.stub::before{content:"";position:absolute;top:0;left:18px;right:18px;height:2px;background:linear-gradient(90deg,#4f938b 50%,#0000 0) 0 0/10px 2px repeat-x;transition:opacity .2s}
+.stub ul{list-style:none;padding:0}.stub li{line-height:1.4}.stub li+li{margin-top:10px}.stub li b{display:block;font-weight:600;overflow-wrap:anywhere}.stub li span{display:block;font-size:14px;color:var(--soft)}
+.stub .cd{text-align:right;font-size:13px;line-height:1.3;color:var(--soft)}.stub .cd b{display:block;font:600 24px/1.25 var(--tf);letter-spacing:.05em;color:var(--ink)}
+.tk.tear{padding-bottom:26px}.sr.cut{transform:translateY(16px) rotate(2deg);transition:transform .8s cubic-bezier(.3,1.25,.5,1)}.sr.cut .stub::before{opacity:0}
 .end{position:relative;background:var(--bg) var(--img) 50% 85%/cover}
 .end{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* 結尾的大 logo：手機在按鈕下面，電腦在右邊；捲到結尾時下面那列收起來，畫面上只留一顆「加 LINE」 */
@@ -204,12 +215,15 @@ section{padding-block:clamp(48px,7vw,96px)}
  .ans.long p{font-size:14px!important;line-height:1.5}.ans.long p+p{margin-top:9px}
  .list{column-gap:14px;justify-content:center}
  h2{font-size:30px}
- .steps{border:0;margin-left:8px;border-left:1.5px solid var(--edge)}
- .steps li{border:0;padding:0 0 34px 26px;position:relative}.steps li:last-child{padding-bottom:4px}
- .steps li::before{content:"";position:absolute;left:-8px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
- .steps b{font-size:23px}
+ /* 流程四張卡：往下滑一張張疊上來，前面的只露出標題。--n 第幾張；margin 是讓四張疊好後一起離開 */
+ .steps{margin-top:26px;border:0}
+ .steps li{--n:0;position:sticky;top:calc(14px + var(--n)*52px);min-height:250px;align-content:start;margin:14px 0 calc((3 - var(--n))*52px);padding:15px 20px 22px;border:0;border-radius:20px;background:linear-gradient(165deg,#f3fbf9,#d5efea);box-shadow:0 -8px 22px #0b3a341f,inset 0 1px 0 #fff}
+ .steps li+li{margin-top:calc(14px - (4 - var(--n))*52px)}.steps li:nth-child(2){--n:1}.steps li:nth-child(3){--n:2}.steps li:nth-child(4){--n:3}
+ .steps b{font-size:21px;margin-bottom:8px}
  .ans h2,.ans p,.steps p,.end h2{white-space:nowrap}
 }
+/* 太矮的畫面（手機橫放）不疊，照順序排 */
+@media(max-width:899px) and (max-height:520px){.steps li,.steps li+li{position:relative;top:0;min-height:0;margin:14px 0 0}}
 @supports not (height:1svh){@media(max-width:899px){.hang{--H:350px}}}
 @media(max-width:899px) and (max-height:695px){
  .hang{--H:clamp(296px,calc(100svh - 330px),340px);--top:42px;height:calc(var(--H) + 54px)}
@@ -218,7 +232,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  .back{padding:88px 15px 15px}.ans h2{font-size:21px;margin-bottom:5px}.ans p{font-size:15px;line-height:1.5}.ans p+p{margin-top:4px}
  .list button{font-size:18px;min-height:40px}.list{column-gap:10px}
 }
-@media(prefers-reduced-motion:reduce){.dock{transition:none}.list button{transition:none}}
+@media(prefers-reduced-motion:reduce){.dock,.sr.cut{transition:none}.list button{transition:none}}
 </style>
 </head>
 <body>
@@ -421,14 +435,14 @@ const TX = {   // Gina 12/29 自己改的字，照原文
  0: ['商品準備中','已收到您的訂單，正在處理中'], 1: ['已收到您的訂單，<br>待官網出貨','官方出貨時間約6-8天'], 2: ['商品回台作業中','依航班和清關時間為準<br>遇到旺季可能會稍微延後'],
  3: ['在台現貨','現貨商品1-3天內寄出'], 4: ['您的包裹已經寄出囉','約兩天配達指定門市'], '-1': ['很抱歉，此訂單已被取消','目前無法購買此商品'],
  fmt: ['查無進度，<br>請確認編號是否正確','編號是6個英文或數字'], none: ['目前還沒搜尋到相關的訂單','可能是系統尚未更新，請稍後再試'], hold: ['正在處理您的訂單','訂單動態尚未更新'],
- net: ['沒有網路連線','<button class="line" id="again">重試</button>'], wait: ['正在為您查詢🔍',''], at: '更新時間', sent: '寄出', pc: '件'
+ net: ['沒有網路連線','<button class="line" id="again">重試</button>'], wait: ['正在為您查詢🔍',''], at: '更新時間', sent: '寄出', pc: '件', no: '訂單編號'
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? '' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
 const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
 // 到台灣還在整理的，照樣算回台灣路上；現貨（k）本來就在台灣，寫準備寄出、不畫進度條；同一樣商品就合成一行
 const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 && !l.k ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push({...l, s}); return a; }, []);
-function drawProg(r) {
+function drawProg(r, c) {
   // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
   const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd})));
   if (!ls.length) return note(r.hold ? 'hold' : 'none');
@@ -436,15 +450,17 @@ function drawProg(r) {
   const gk = g.includes(2) ? 2 : g.includes(1) ? 1 : 0, sent = g.includes(4);   // 已寄出放台灣地圖，還在路上的放地球
   const cs = [...new Set((on.length ? on : os).filter(o => (o.ls || []).some(l => l.s === 4)).map(o => o.ct || ''))], city = cs.length === 1 ? cs[0] : '';   // 後台只給縣市，認不出來就是空的
   $('res').innerHTML = g.map(k => {
+    const live = k >= 0;   // 已取消的不做成票
     const its = ls.filter(l => l.s === k), sd = k === 4 && (its.find(l => l.sd) || {}).sd;
-    return `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
-      + (k === 4 ? `<div class="gb tw" role="img" aria-label="${city ? '包裹從高雄寄到' + esc(city) : '包裹已從高雄寄出'}"></div>` : '') + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
-      + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>' + (k < 0 ? '' : '</div>');
+    return (live ? `<div class="tk${k === 4 ? ' tear' : ''}"><div class="tb">` : '') + `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
+      + (k === 4 ? `<div class="gb tw" role="img" aria-label="${city ? '包裹從高雄寄到' + esc(city) : '包裹已從高雄寄出'}"></div>` : '') + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 || k === 3 ? '' : `<div class="gl"><ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol></div>') + (live ? '</div></div><div class="sr"><div class="stub">' : '')
+      + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul>' + (live ? (c ? `<p class="cd">${TX.no}<b>${esc(c)}</b></p>` : '') + '</div></div></div>' : '</div>');
   }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
   if (sent) taiwan($('res').querySelector('.gb.tw'), city, gk);
   if (gk) globe($('res').querySelector('.gb:not(.tw)'), gk === 1 ? [0] : ls.filter(l => l.s === 2).map(l => typeof l.f === 'number' ? l.f : .5));
   $('res').querySelectorAll('.sky').forEach(c => { c.classList.add('still'); new IntersectionObserver(e => c.classList.toggle('still', !e[e.length - 1].isIntersecting), {threshold:.2}).observe(c); });   // 看不到就停
   $('res').querySelectorAll('ol.pre').forEach(o => new IntersectionObserver((e, ob) => { if (e[e.length - 1].isIntersecting) { ob.disconnect(); o.className = 'run'; } }, {threshold:.6}).observe(o));   // 看得到才開始跑
+  $('res').querySelectorAll('.tear .sr').forEach(o => new IntersectionObserver((e, ob) => { if (e[e.length - 1].isIntersecting) { ob.disconnect(); setTimeout(() => o.classList.add('cut'), calm ? 0 : 900); } }, {threshold:.35}).observe(o));   // 看得到票根才撕
 }
 // 同一段路上的包裹疊在一起看不清楚，太近的只畫一個
 function globe(el, fs) {
@@ -464,7 +480,7 @@ async function ask(v, quiet) {
   try {
     const r = JSON.parse(await (await fetch(API + '?prog=' + c)).text());
     if (me !== asking) return; if (!r.ok) throw 0;
-    drawProg(r); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
+    drawProg(r, c); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
   } catch (e) { if (me === asking && !quiet) note('net'); }
 }
 $('res').addEventListener('click', e => { if (e.target.id === 'again') ask($('ti').value); });
