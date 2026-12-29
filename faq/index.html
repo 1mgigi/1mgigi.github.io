@@ -259,8 +259,8 @@ section{padding-block:clamp(48px,7vw,96px)}
 <section class="track" id="track"><div class="wrap">
  <div>
   <h2>我的訂單進度</h2>
-  <p class="sub">下單過的訂單都可以查唷～<br>編號就是連結裡的「訂單代號」</p>
-  <form id="tf" novalidate><input id="ti" aria-label="訂單編號，或貼上訂單連結" placeholder="訂單編號 6 碼" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查詢</button></form>
+  <p class="sub">下單過的訂單都可以查唷～<br>輸入訂單留的手機號碼，或連結裡的「訂單代號」</p>
+  <form id="tf" novalidate><input id="ti" aria-label="手機號碼或訂單編號，也可以貼上訂單連結" placeholder="手機號碼或訂單編號" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查詢</button></form>
  </div>
  <div class="res" id="res" aria-live="polite"></div>
 </div></section>
@@ -426,26 +426,29 @@ const TX = {   // Gina 12/29 自己改的字，照原文
  step: [[1,'已下單'],[2,'包裹正在<br>回台的路上'],[4,'已寄出']],
  0: ['商品準備中','已收到您的訂單，正在處理中'], 1: ['已收到您的訂單，<br>待官網出貨','官方出貨時間約6-8天'], 2: ['商品回台作業中','依航班和清關時間為準<br>遇到旺季可能會稍微延後'],
  3: ['在台現貨','現貨商品1-3天內寄出'], 4: ['您的包裹已經寄出囉','約兩天配達指定門市'], '-1': ['很抱歉，此訂單已被取消','目前無法購買此商品'],
- fmt: ['查無進度，<br>請確認編號是否正確','編號是6個英文或數字'], none: ['目前還沒搜尋到相關的訂單','可能是系統尚未更新，請稍後再試'], hold: ['正在處理您的訂單','訂單動態尚未更新'],
+ fmt: ['查無進度，<br>請確認編號是否正確','手機號碼是10個數字<br>訂單編號是6個英文或數字'], none: ['目前還沒搜尋到相關的訂單','可能是系統尚未更新，請稍後再試'], notel: ['目前還沒搜尋到相關的訂單','請確認是訂單上留的手機號碼<br>還是查不到，請用 LINE 問我們'], busy: ['現在查詢的人比較多','請過10分鐘再試一次'], hold: ['正在處理您的訂單','訂單動態尚未更新'],
  net: ['沒有網路連線','<button class="line" id="again">重試</button>'], wait: ['正在為您查詢🔍',''], at: '更新時間', sent: '寄出', pc: '件'
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? '' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
 const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
+// 手機號碼整理成 09 開頭 10 碼，跟後台 progTel_ 一樣；不是手機號碼就是空的
+const telOf = v => { const d = String(v).normalize('NFKC').replace(/[\s\-().+]/g, '').replace(/^(00)?8860?(?=9\d{8}$)/, '0').replace(/^9(?=\d{8}$)/, '09'); return /^09\d{8}$/.test(d) ? d : ''; };
 // 到台灣還在整理的，照樣算回台灣路上；現貨（k）本來就在台灣，寫準備寄出、不畫進度條；同一樣商品就合成一行
 const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 && !l.k ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push({...l, s}); return a; }, []);
-function drawProg(r) {
+function drawProg(r, tel) {
   // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
-  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd})));
-  if (!ls.length) return note(r.hold ? 'hold' : 'none');
+  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd, d:o.d})));
+  const many = new Set(ls.map(l => l.d)).size > 1;   // 用手機查到好幾筆訂單：每件寫是哪一天訂的
+  if (!ls.length) return note(r.hold ? 'hold' : tel ? 'notel' : 'none');
   const g = [...new Set(ls.map(l => l.s))].filter(k => TX[k]).sort((p, q) => (p < 0) - (q < 0) || q - p);
   const gk = g.includes(2) ? 2 : g.includes(1) ? 1 : 0, sent = g.includes(4);   // 已寄出放台灣地圖，還在路上的放地球
   const cs = [...new Set((on.length ? on : os).filter(o => (o.ls || []).some(l => l.s === 4)).map(o => o.ct || ''))], city = cs.length === 1 ? cs[0] : '';   // 後台只給縣市，認不出來就是空的
   $('res').innerHTML = g.map(k => {
-    const its = ls.filter(l => l.s === k), sd = k === 4 && (its.find(l => l.sd) || {}).sd;
+    const its = ls.filter(l => l.s === k), sds = k === 4 ? [...new Set(its.map(l => l.sd || ''))] : [], sd = sds.length === 1 && sds[0];
     return `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
       + (k === 4 ? `<div class="gb tw" role="img" aria-label="${city ? '包裹從高雄寄到' + esc(city) : '包裹已從高雄寄出'}"></div>` : '') + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
-      + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>' + (k < 0 ? '' : '</div>');
+      + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : '') + (many && l.d ? `　${l.d} 訂購` : '') + (sds.length > 1 && l.sd ? `　${l.sd} ${TX.sent}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>' + (k < 0 ? '' : '</div>');
   }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
   if (sent) taiwan($('res').querySelector('.gb.tw'), city, gk);
   if (gk) globe($('res').querySelector('.gb:not(.tw)'), gk === 1 ? [0] : ls.filter(l => l.s === 2).map(l => typeof l.f === 'number' ? l.f : .5));
@@ -465,12 +468,12 @@ function taiwan(el, city, skip) {
 }
 let asking = 0;
 async function ask(v, quiet) {
-  const c = codeOf(v), me = ++asking; if (!c) return quiet || note('fmt');
+  const t = telOf(v), c = t || codeOf(v), me = ++asking; if (!c) return quiet || note('fmt');
   $('ti').value = c; if (!quiet) note('wait');
   try {
-    const r = JSON.parse(await (await fetch(API + '?prog=' + c)).text());
-    if (me !== asking) return; if (!r.ok) throw 0;
-    drawProg(r); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
+    const r = JSON.parse(await (await fetch(API + (t ? '?tel=' : '?prog=') + c)).text());
+    if (me !== asking) return; if (r.err === 'busy') return quiet || note('busy'); if (!r.ok) throw 0;
+    drawProg(r, t); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
   } catch (e) { if (me === asking && !quiet) note('net'); }
 }
 $('res').addEventListener('click', e => { if (e.target.id === 'again') ask($('ti').value); });
