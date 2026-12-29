@@ -789,7 +789,7 @@ function cardOf(d, again){
   const uri = 'https://liff.line.me/' + LIFF_ID + '?o=' + d.code;
   return {type:'flex', altText:'1mgigi ' + (again ? '訂單資料已更新（' : '訂單已成立（') + s(d.code) + '）', contents:{
     type:'bubble', size:'mega',
-    hero:{type:'image', url:'https://1mgigi.github.io/card.jpg', size:'full', aspectRatio:'20:10', aspectMode:'cover'},
+    hero:{type:'image', url:'https://1mgigi.com/card.jpg', size:'full', aspectRatio:'20:10', aspectMode:'cover'},
     body:{type:'box', layout:'vertical', backgroundColor:'#FFFFFF', paddingAll:'20px', contents:[
       text(again ? '訂單資料已更新' : '訂單已成立', {size:'xl', weight:'bold'}), text(again ? '原本的訂單已改成新的資料' : '謝謝您的訂購', {color:'#5D6C67', margin:'xs'}),
       text(s(order.i).slice(0, 500), {size:'md', weight:'bold', margin:'xl'}),
