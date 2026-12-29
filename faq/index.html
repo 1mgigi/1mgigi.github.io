@@ -99,7 +99,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 .steps span{color:var(--soft)}
 .steps p{max-width:34em}
 .say{background:var(--bg2);position:relative;overflow:hidden}
-/* 商品實拍輪播：兩排往不同方向換，左右兩邊像透過玻璃看。平常由 canvas 畫；不支援時就是一般的照片輪播 */
+/* 商品實拍輪播：兩排往不同方向慢慢流動，左右兩邊像透過玻璃看。平常由 canvas 畫；不支援時就是一般的照片輪播 */
 .wall{padding-inline:0;overflow:hidden}
 .prism{--ph:clamp(168px,47vw,250px);position:relative;height:var(--ph);margin-top:44px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .prism+.prism{margin-top:14px;margin-bottom:18px}.prism:active{cursor:grabbing}
@@ -476,30 +476,32 @@ const half = PH.length >> 1, clash = o => [o.slice(0, half), o.slice(half)].redu
 const best = PH.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
 for (let k = 0, n = clash(best); k < 900 && n; k++) { const i = Math.random() * best.length | 0, j = Math.random() * best.length | 0, sw = () => { [best[i], best[j]] = [best[j], best[i]]; }; sw(); const c = clash(best); if (c > n) sw(); else n = c; }
 
-// 輪播：x 是現在的位置、goal 是要停的位置（整圈接起來，沒有頭尾）。2.2 秒換一張，兩排錯開；手指推過就先停 3.5 秒
+// 輪播：x 是現在的位置（整圈接起來，沒有頭尾），一直慢慢流動、不停格；推一下會順著滑、再慢慢回到原本的速度。goal 只有鍵盤選到或大圖換張時才用
 // 形狀四種輪流：0 拱門、1 花邊、2 葉子、3 橢圓
 const rings = [...document.querySelectorAll('.prism')].map((el, row) => {
   const best2 = best.slice(row * half, row ? undefined : half), base = row * half, dir = row ? -1 : 1, shape = i => (i + row * 2) % 4, n = best2.length, C = [], S = [];
-  let W = 0, H = 0, T = 1, Z = 0, x = 0, v = 0, goal = 0, cur = 0, wait = 0, d = null, moved = false, hover = false, on = false, near = false, raf = 0, last = 0, dirty = true, glass = null;
+  let W = 0, H = 0, T = 1, Z = 0, x = 0, v = 0, goal = null, cur = 0, d = null, moved = false, hover = false, on = false, near = false, raf = 0, last = 0, dirty = true, glass = null;
   el.innerHTML = best2.map((x, i) => `<button data-i="${base + i}" aria-label="${x[3]}，看大圖"></button>`).join('');
   const B = [...el.children], I = best2.map(() => null), wrap = p => mod(p + T / 2, T) - T / 2;
   const size = () => {
     W = el.clientWidth; H = el.clientHeight; if (!W) return; T = 0; Z = Math.min(W * .15, 150);
     best2.forEach((p, i) => { S[i] = Math.round(Math.min(H * p[2] / 560, W * .7)); C[i] = T + S[i] / 2; T += S[i] + 14; B[i].style.width = S[i] + 'px'; const m = Math.min(S[i], H) / 2; B[i].style.borderRadius = [`${m}px ${m}px 14px 14px`, '22px', `${m * .9}px 14px`, m + 'px'][shape(i)]; });
-    x = goal = C[cur]; v = 0; dirty = true; if (glass) glass.size(); wake();
+    x = C[cur]; goal = null; v = 0; dirty = true; if (glass) glass.size(); wake();
   };
   // 快輪到的照片才下載，省流量
-  const load = () => { if (near) for (let i = 0; i < n; i++) { if (I[i] || Math.abs(wrap(C[i] - goal)) > W / 2 + H * 1.8) continue; const m = I[i] = new Image(); m.decoding = 'async'; m.alt = ''; m.onload = () => { dirty = true; wake(); }; m.onerror = () => { I[i] = null; }; m.src = `p/c${best2[i][0]}.webp`; if (!glass) B[i].append(m); } };
-  const go = i => { cur = mod(i, n); goal = x + wrap(C[cur] - x); wait = 2.2; load(); if (calm) { x = goal; v = 0; dirty = true; } wake(); };
+  const load = () => { if (near) for (let i = 0; i < n; i++) { if (I[i] || Math.abs(wrap(C[i] - x)) > W / 2 + H * 1.8) continue; const m = I[i] = new Image(); m.decoding = 'async'; m.alt = ''; m.onload = () => { dirty = true; wake(); }; m.onerror = () => { I[i] = null; }; m.src = `p/c${best2[i][0]}.webp`; if (!glass) B[i].append(m); } };
+  const go = i => { cur = mod(i, n); goal = x + wrap(C[cur] - x); if (calm) { x = goal; v = 0; dirty = true; } load(); wake(); };
   const closest = p => C.reduce((a, c, i) => Math.abs(wrap(c - p)) < Math.abs(wrap(C[a] - p)) ? i : a, 0);
   const draw = () => { dirty = false; B.forEach((b, i) => { b.style.transform = `translate3d(${(wrap(C[i] - x) - S[i] / 2).toFixed(2)}px,0,0)`; }); if (glass) glass.draw(); };
   function step(t) {
     raf = 0; const dt = Math.min(50, t - last || 16) / 1000; last = t;
     if (!d) {
-      for (let k = 0; k < 4; k++) { v += (58 * (goal - x) - 15.2 * v) * dt / 4; x += v * dt / 4; }
-      if (Math.abs(goal - x) < .15 && Math.abs(v) < 2) { if (x !== goal) dirty = true; x = goal = mod(goal, T); v = 0; } else dirty = true;
-      if (!calm && !hover && (wait -= dt) <= 0) go(cur + dir);
+      if (goal !== null) {
+        for (let k = 0; k < 4; k++) { v += (58 * (goal - x) - 15.2 * v) * dt / 4; x += v * dt / 4; }
+        if (Math.abs(goal - x) < .15 && Math.abs(v) < 2) { x = goal; goal = null; v = 0; } dirty = true;
+      } else { const u = calm || hover ? 0 : dir * 26; v += (u - v) * (1 - Math.exp(-2.6 * dt)); if (Math.abs(v) > .3) { x += v * dt; dirty = true; } }
     } else dirty = true;
+    if (dirty) { cur = closest(x); load(); }
     if (dirty || (glass && glass.busy)) draw();
     if (on && !$('zoom').open) wake();
   }
@@ -509,25 +511,23 @@ const rings = [...document.querySelectorAll('.prism')].map((el, row) => {
   el.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary) return; d = {x:e.clientX, s:x, t:e.timeStamp, px:e.clientX, v:0}; moved = false; });
   el.addEventListener('pointermove', e => {
     if (!d) { if (e.pointerType === 'mouse') hover = true; return; }
-    const dx = e.clientX - d.x; if (!moved && Math.abs(dx) > 6) { moved = true; d.x = e.clientX; d.s = x; el.setPointerCapture(e.pointerId); }
+    const dx = e.clientX - d.x; if (!moved && Math.abs(dx) > 6) { goal = null; moved = true; d.x = e.clientX; d.s = x; el.setPointerCapture(e.pointerId); }
     if (!moved) return; const dt = e.timeStamp - d.t; if (dt > 0) d.v = d.v * .4 - (e.clientX - d.px) / dt * 600; d.px = e.clientX; d.t = e.timeStamp; x = d.s - (e.clientX - d.x); wake();
   });
   const up = e => {
     if (!d) return; const o = d; d = null; if (!moved) { wake(); return; }
-    v = e.timeStamp - o.t > 90 ? 0 : Math.max(-2600, Math.min(2600, o.v)); const far = x - o.s; let i = closest(x + v * .16);
-    if (i === cur && Math.abs(far) > 36 && v * far >= 0) i = mod(cur + Math.sign(far), n);   // 輕輕撥一下也會換
-    go(i); wait = 3.5;
+    v = e.timeStamp - o.t > 90 ? 0 : Math.max(-1800, Math.min(1800, o.v)); wake();
   };
   el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
   el.addEventListener('pointerleave', e => { hover = false; if (!moved) up(e); });
   el.addEventListener('dragstart', e => e.preventDefault());
-  let wt = 0; el.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (e.timeStamp - wt < 380 || Math.abs(e.deltaX) < 8) return; wt = e.timeStamp; go(cur + Math.sign(e.deltaX)); wait = 3.5; }, {passive:false});
+  let wt = 0; el.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (e.timeStamp - wt < 380 || Math.abs(e.deltaX) < 8) return; wt = e.timeStamp; go(cur + Math.sign(e.deltaX)); }, {passive:false});
   // 玻璃邊的畫面折過，要換算回原本是哪一張
   el.addEventListener('click', e => {
     if (moved && e.detail) return; let i = -1;
     if (e.detail) { const r = el.getBoundingClientRect(), p = e.clientX - r.left - W / 2; let a = Math.abs(p) - (W / 2 - Z); a = a > 0 && glass ? W / 2 - Z + Z * (a / Z - .5 * (a / Z) ** 3) : Math.abs(p); i = closest(x + Math.sign(p) * a); }
     else { const b = e.target.closest('button'); if (b) i = +b.dataset.i; }
-    if (i >= 0) { wait = 3.5; open(base + i, B[i]); }
+    if (i >= 0) { open(base + i, B[i]); }
   });
   el.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; el.scrollLeft = 0; $('wall').scrollLeft = 0; hover = true; go(+e.target.dataset.i - base); });
   el.addEventListener('focusout', () => { hover = false; });
@@ -575,7 +575,7 @@ c*=1.-.1*exp(-pow((t-.9)/.06,2.));o=vec4(c,A);}`);
           if (far || B[i].style.opacity === '0') continue;
           if (X[i]) { if (F[i] < 1) { F[i] = Math.min(1, F[i] + .08); me.busy = true; } } gl.bindTexture(gl.TEXTURE_2D, X[i] || none);
           for (const o of [p, p - T, p + T]) { if (Math.abs(o) - S[i] / 2 > W / 2) continue;   // 螢幕很寬時同一張接著再畫一次，不留空白
-          gl.uniform4f(A.u('b'), Math.round((W / 2 + o - S[i] / 2) * k * (v || d ? 8 : 1)) / (v || d ? 8 : 1), Math.round(H * .16 * k), Math.round(S[i] * k), Math.round(H * k)); gl.uniform1i(A.u('f'), shape(i)); gl.uniform1f(A.u('k'), X[i] ? F[i] : 0); gl.uniform1f(A.u('s'), S[i] / (H * best2[i][2] / 560)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+          gl.uniform4f(A.u('b'), Math.round((W / 2 + o - S[i] / 2) * k * 16) / 16, Math.round(H * .16 * k), Math.round(S[i] * k), Math.round(H * k)); gl.uniform1i(A.u('f'), shape(i)); gl.uniform1f(A.u('k'), X[i] ? F[i] : 0); gl.uniform1f(A.u('s'), S[i] / (H * best2[i][2] / 560)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
         }
         gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clear(gl.COLOR_BUFFER_BIT); gl.useProgram(G.P); gl.bindTexture(gl.TEXTURE_2D, page); gl.uniform2f(G.u('R'), cw, ch); gl.uniform1f(G.u('z'), Z * k); gl.uniform1f(G.u('f'), f); gl.uniform1f(G.u('v'), (row ? 1.16 : .16) * H * k); gl.uniform3fv(G.u('g'), bg); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }};
@@ -588,8 +588,8 @@ c*=1.-.1*exp(-pow((t-.9)/.06,2.));o=vec4(c,A);}`);
   if (glass) { el.classList.add('gl'); el.append(glass.c); }
   new ResizeObserver(size).observe(el); size();
   new IntersectionObserver((e, o) => { if (!e[e.length - 1].isIntersecting) return; o.disconnect(); near = true; load(); }, {rootMargin:'900px'}).observe(el);
-  new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; if (on) { last = performance.now(); wait = Math.max(wait, 1.2 + row * 1.1); wake(); } }).observe(el);
-  return {draw, wake:() => { last = performance.now(); wake(); }, jump:i => { go(i - base); x = goal; v = 0; draw(); }, at:i => B[i - base]};
+  new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; if (on) { last = performance.now(); wake(); } }).observe(el);
+  return {draw, wake:() => { last = performance.now(); wake(); }, jump:i => { go(i - base); x = goal; goal = null; v = 0; load(); draw(); }, at:i => B[i - base]};
 }), ring = {draw:() => rings.forEach(r => r.draw()), wake:() => rings.forEach(r => r.wake()), jump:i => rings[i < half ? 0 : 1].jump(i), at:i => rings[i < half ? 0 : 1].at(i)};
 
 // 點照片看大圖：左右滑換張，點旁邊或叉叉關掉
