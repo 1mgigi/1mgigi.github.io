@@ -226,6 +226,16 @@ body.ended.moving .bar,body.ended.loading .bar{height:min(26vh,210px)}
 .pg ul b{display:block;font-weight:600}.pg ul span{display:block;font-size:14px;color:#3b5751}
 .pg .gb{position:relative;height:290px;margin:-10px -12px -6px}.pg .gb.tw{height:320px;margin-top:-18px}.pg.fly{background:linear-gradient(170deg,#b3dcd6,#d8f0ec)}
 .pg.off{background:#eef3f1}.pg.off h3{font-size:18px;color:var(--mute)}.pg.off ul li{color:var(--mute)}
+/* 進度做成一張票，跟官網查進度一樣（faq/index.html 的 .tk）：上半是地圖和進度，下面票根是商品和訂單代號；已寄出的票根會撕開 */
+.tk{--c:11px}.tk+.tk,.tk+.pg,.pg+.tk{margin-top:14px}
+.tk .pg{position:relative;overflow:hidden;border-radius:24px 24px 0 0;padding-bottom:20px;background:linear-gradient(165deg,#b9dfd9,#d3ece8)}.tk .tb{border-radius:24px 24px 0 0;box-shadow:0 10px 22px #0b3a341f}
+.tk .pg::before,.tk .pg::after{content:"";position:absolute;z-index:2;bottom:calc(var(--c)*-1);width:calc(var(--c)*2);height:calc(var(--c)*2);border-radius:50%;background:var(--van)}.tk .pg::before{left:calc(var(--c)*-1)}.tk .pg::after{right:calc(var(--c)*-1)}
+.sr{filter:drop-shadow(0 10px 12px #0b3a3424);transform-origin:0 0}
+.stub{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;padding:18px 20px 16px;border-radius:0 0 24px 24px;background:linear-gradient(170deg,#eef8f6,#dcf0ec);--m:#0000 var(--c),#000 calc(var(--c) + .6px);-webkit-mask:radial-gradient(circle at 0 0,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,var(--m)) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 0,var(--m)) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 0,var(--m)) 100% 0/51% 100% no-repeat}
+.stub::before{content:"";position:absolute;top:0;left:18px;right:18px;height:2px;background:linear-gradient(90deg,#4f938b 50%,#0000 0) 0 0/10px 2px repeat-x;transition:opacity .2s}
+.stub ul{list-style:none;margin:0;padding:0}.stub li{font-size:15px;line-height:1.4;color:var(--ink);white-space:normal}.stub li+li{margin-top:10px}.stub li b{display:block;font-weight:600;overflow-wrap:anywhere}.stub li span{display:block;font-size:14px;color:#3b5751}
+.endpage .stub .cd{margin:0;text-align:right;font-size:13px;line-height:1.3;color:#3b5751}.stub .cd b{display:block;font:600 23px/1.25 var(--tf);letter-spacing:.05em;color:var(--ink)}
+.tk.tear{padding-bottom:22px}.sr.cut{transform:translateY(14px) rotate(2deg);transition:transform .8s cubic-bezier(.3,1.25,.5,1)}.sr.cut .stub::before{opacity:0}
 .endpage .stamp{font-size:13px;margin:10px 4px 0;font-variant-numeric:tabular-nums}
 .endpage .redomsg{text-align:center;color:var(--ink);margin:0 auto 14px;max-width:22em}
 body.redoing .bank{display:none}
@@ -414,7 +424,10 @@ function drawProg(r){
     if (s >= 0 && s !== 3) { const ol = el('ol'); PG_STEP.forEach(([k, t]) => { const li = el('li', t, (k <= s ? 'ok' : '') + (k === s ? ' now' : '')); if (k === s) li.setAttribute('aria-current', 'step'); ol.append(li); }); g.append(ol); }
     const ul = el('ul');
     its.forEach(l => { const li = el('li'), p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean); li.append(el('b', p[0])); const sub = p.slice(1).join('・') + (l.n > 1 ? (p.length > 1 ? '　' : '') + l.n + ' 件' : ''); if (sub) li.append(el('span', sub)); ul.append(li); });
-    g.append(ul); box.append(g);
+    if (s < 0) { g.append(ul); box.append(g); return; }   // 已取消的不做成票
+    const tk = el('div', '', 'tk' + (s === 4 ? ' tear' : '')), tb = el('div', '', 'tb'), sr = el('div', '', 'sr'), stub = el('div', '', 'stub'), cd = el('p', '訂單代號', 'cd');
+    cd.append(el('b', order.id)); stub.append(ul, cd); tb.append(g); sr.append(stub); tk.append(tb, sr); box.append(tk);
+    if (s === 4) new IntersectionObserver((e, ob) => { if (e[e.length - 1].isIntersecting) { ob.disconnect(); setTimeout(() => sr.classList.add('cut'), 900); } }, { threshold: .35 }).observe(sr);   // 看得到票根才撕
   });
   const moving = ls.length > 0 && (!live.length || live.some(l => l.s >= 1));
   if (ls.length && r.at) box.append(el('p', '更新時間 ' + r.at, 'stamp'));
