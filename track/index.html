@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>1mgigi 訂單進度</title>
+<title>1mgigi 追蹤進度</title>
 <meta name="description" content="1mgigi 美國代購：輸入手機號碼或訂單代號，查詢訂單進度。">
-<meta property="og:title" content="1mgigi 訂單進度">
+<meta property="og:title" content="1mgigi 追蹤進度">
 <meta property="og:description" content="輸入手機號碼或訂單代號，隨時看到商品動態">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://1mgigi.com/track/">
@@ -13,6 +13,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="prefetch" href="/home.html">
 <link rel="icon" href="../icon-180.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +23,8 @@
 /* 查進度（2026-12-30 從 /faq/ 搬出來）。圖、字型、地球都用 ../faq/ 的，不要搬動那些檔案 */
 @font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(../faq/serif-500.woff2) format("woff2")}
 @font-face{font-family:"Gigi Serif";font-weight:600 900;font-display:swap;src:url(../faq/serif-600.woff2) format("woff2")}
+@font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(/faq/serif-add-500.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
+@font-face{font-family:"Gigi Serif";font-weight:600 900;font-display:swap;src:url(/faq/serif-add-600.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 :root{--tf:"Source Serif 4","Gigi Serif","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Serif TC","Songti TC",serif;--en:var(--tf)}
 [data-look=mint]{color-scheme:light;--bg:#c3e5e0;--bg2:#d9f0ec;--ink:#0f211e;--soft:#2f4f49;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -135,18 +138,25 @@ main{position:relative;min-height:100vh;min-height:100svh;overflow:clip}
 .stage,.pg .bg::before{background-blend-mode:overlay,normal;background-repeat:repeat,no-repeat;background-size:256px,cover;background-position:0 0,50% 30%}
 @media(max-width:899px){.stage{background-image:url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}.pg .bg::before{background-image:url(/faq/weave-phone.webp),url(/faq/satin-card-phone.webp)}}
 @media(min-width:900px){.stage{background-image:url(/faq/weave.webp),url(/faq/satin.webp)}.pg .bg::before{background-image:url(/faq/weave.webp),url(/faq/satin-card.webp)}}
+.track .also{margin-top:16px;font-size:15px;color:var(--soft);line-height:1.6}.track .also span{white-space:nowrap}
+main{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h))}
+@media(min-width:900px){.ask{top:calc(var(--nav-h) + 24px)}}
+@media(max-width:359px){.res .pg.off h3{font-size:17.5px}.res .pg.off p{font-size:14px}}
 </style>
+<link rel="stylesheet" href="/nav.css">
 </head>
 <body>
+<header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/">主頁</a><a href="/faq/">常見問題</a><a href="/track/" aria-current="page">追蹤進度</a></nav></div></header>
 
 <main>
 <div class="stage" aria-hidden="true"></div>
-<div class="wrap"><header class="top"><h1><span>1mgigi </span><span>美國代購</span></h1><a class="line sub2" href="../faq/">常見問題</a></header></div>
+<h1 class="sr">1mgigi 追蹤進度</h1>
 <section class="track"><div class="wrap">
  <div class="ask">
   <h2>我的訂單進度</h2>
   <p class="sub">下單過的訂單都可以查唷～<br>輸入<span>訂單留的手機號碼</span>，<span>或連結裡的「訂單代號」</span></p>
   <form id="tf" novalidate><input id="ti" aria-label="手機號碼或訂單編號，也可以貼上訂單連結" placeholder="手機號碼或訂單編號" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查詢</button></form>
+  <p class="also"><span>打開原本填寫的下單連結，</span><span>也可以看到商品動態📦</span></p>
  </div>
  <div class="out"><div class="res" id="res" aria-live="polite"></div><div class="idle" id="idle" aria-hidden="true"></div></div>
 </div></section>
@@ -273,5 +283,6 @@ if (!calm) { silk(); mob.addEventListener('change', silk); }
 
 }
 </script>
+<script src="/nav.js"></script>
 </body>
 </html>
