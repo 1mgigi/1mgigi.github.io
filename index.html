@@ -7,7 +7,7 @@
 // 什麼都沒帶才是主頁：停掉這頁，換成 /home.html，網址還是 1mgigi.com/
 (function(){
   if ((location.hash.length > 1 && location.hash !== '#_=_') || /[?&](o|code|state|error|access_token|liff[\w.]*)=/.test(location.search)) { var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); return; }
-  document.documentElement.style.background = '#c3e5e0'; document.write('<plaintext style="display:none">');   // 後面的內容當成看不見的文字，不會執行也不會畫（不能用 window.stop，之後會寫不進新內容）
+  document.documentElement.style.background = '#abd1c7'; document.write('<plaintext style="display:none">');   // 後面的內容當成看不見的文字，不會執行也不會畫（不能用 window.stop，之後會寫不進新內容）
   fetch('/home.html').then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){ document.open(); document.write(t); document.close(); }).catch(function(){ location.replace('/faq/'); });
 })();
 </script>

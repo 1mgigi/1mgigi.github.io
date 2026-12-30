@@ -27,7 +27,7 @@
 @font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(/faq/serif-add-500.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 @font-face{font-family:"Gigi Serif";font-weight:600 900;font-display:swap;src:url(/faq/serif-add-600.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 :root{--tf:"Source Serif 4","Gigi Serif","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Serif TC","Songti TC",serif;--en:var(--tf)}
-[data-look=mint]{color-scheme:light;--bg:#c3e5e0;--bg2:#d9f0ec;--ink:#0f211e;--soft:#2f4f49;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
+[data-look=mint]{color-scheme:light;--bg:#abd1c7;--bg2:#c8e2da;--ink:#0f211e;--soft:#26443e;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--en);-webkit-font-smoothing:antialiased;overflow-x:clip;}
@@ -63,7 +63,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* 實拍照片牆：兩排往不同方向慢慢流動，手指可以推，點了看大圖 */
 /* 區塊交界不要硬切：實拍慢慢變成回饋的底色，回饋再慢慢變成結尾的緞面 */
 .wall{--ph:clamp(204px,25vw,320px);padding-inline:0;overflow:hidden;background:linear-gradient(#0000 55%,var(--bg2))}
-.say::after,.end::before{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}.say::after{bottom:0;background:linear-gradient(#a9d6cf00,#a9d6cf)}.end::before{top:0;z-index:1;background:linear-gradient(#a9d6cf,#a9d6cf00)}.say>.wrap{position:relative;z-index:1}
+.say::after,.end::before{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}.say::after{bottom:0;background:linear-gradient(#95c3b800,#95c3b8)}.end::before{top:0;z-index:1;background:linear-gradient(#95c3b8,#95c3b800)}.say>.wrap{position:relative;z-index:1}
 .wall .sub{margin-top:10px;color:var(--soft)}
 .row{overflow:hidden;margin-top:26px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.row+.row{margin-top:10px}
 .row:active{cursor:grabbing}
@@ -127,34 +127,34 @@ section{padding-block:clamp(48px,7vw,96px)}
 @supports (corner-shape:squircle){.slip>div{corner-shape:squircle;border-radius:32px}.slip img{corner-shape:squircle;border-radius:22px}.row button{corner-shape:squircle;border-radius:26px}}
 @media(prefers-reduced-motion:reduce){.line,.list button,.row button,.zoom button{transition:none}.row button:hover,.row button:active,.line:hover,.list button:active{transform:none}}
 /* 背景是細緞：一張大圖加一塊無縫的絲線細紋。手機用比較淡的一組（-phone），電腦用明顯的一組。網址從根目錄寫，搬到別頁也能用 */
-.end{background-blend-mode:overlay,normal;background-repeat:repeat,no-repeat;background-size:256px,cover;background-position:0 0,50% 30%}
-.end{background-position:0 0,50% 85%}
-@media(max-width:899px){.end{background-image:url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}}
-@media(min-width:900px){.end{background-image:url(/faq/weave.webp),url(/faq/satin.webp)}}
+.end{background-blend-mode:multiply,overlay,normal;background-repeat:repeat,repeat,no-repeat;background-size:auto,256px,cover;background-position:0 0,0 0,50% 30%}
+.end{background-position:0 0,0 0,50% 85%}
+@media(max-width:899px){.end{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}}
+@media(min-width:900px){.end{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave.webp),url(/faq/satin.webp)}}
 /* ===== 主頁 ===== */
 .sec{padding-block:clamp(64px,8vw,120px)}
 /* 代購品牌：只用我們自己的字體排，底色乾淨不放緞面；每一排都撐滿同樣寬度，中間用珍珠隔開 */
-.brands{position:relative;background:linear-gradient(#d4b0b5,#e3d2cd 60px,#d9e2da 130px,var(--bg) 220px);padding-block:clamp(64px,6.4vw,96px) clamp(30px,3.2vw,48px)}.brands+.wall{padding-top:clamp(18px,2vw,30px)}
+.brands{position:relative;background:linear-gradient(#d8b6ba,#e3d2cd 60px,#d9e2da 130px,var(--bg) 220px);padding-block:clamp(64px,6.4vw,96px) clamp(30px,3.2vw,48px)}.brands+.wall{padding-top:clamp(18px,2vw,30px)}
 .names{list-style:none;padding:0;margin:clamp(12px,1.4vw,20px) auto 0;max-width:1000px;font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.015em;text-shadow:0 1px 0 #ffffff8c}
 .names li{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;line-height:1.2;font-size:calc(var(--f)*1cqw)}.names{container-type:inline-size}
 .names i{flex:none;width:.24em;height:.24em;min-width:7px;min-height:7px;margin:.14em .3em 0;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0,#f1f6f5 22%,#b4c6c1 58%,#5f7f78 100%);box-shadow:0 .04em .08em rgba(11,58,52,.45)}
 .brands .fine{margin-top:clamp(14px,1.6vw,24px);line-height:1.7}.brands .fine span{white-space:nowrap}
 /* 我是 Gigi */
 .heart{width:1.08em;height:1em;margin-left:.14em;vertical-align:-.14em;fill:#93d3f5;stroke:#5fb2df;stroke-width:1.2}.us{font-weight:inherit}.us svg{width:1.3em;height:.9em;margin-left:.15em;vertical-align:-.08em;border-radius:2px;box-shadow:0 0 0 .5px #0b3a3440}
-.me{background:var(--bg2);position:relative}.me::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(#a9d6cf00,#a9d6cf);pointer-events:none}
+.me{background:var(--bg2);position:relative}.me::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(#95c3b800,#95c3b8);pointer-events:none}
 .me .wrap{position:relative;z-index:1;display:grid;gap:36px;justify-items:start}
 .me h2{font-size:clamp(44px,8vw,92px)!important;line-height:1.05}
 .me p{font-size:clamp(18px,1.6vw,22px);line-height:1.75;margin-top:18px}.me p span,.me .club span{white-space:nowrap}
 .me .club p{margin:0 0 16px;font-size:17px;line-height:1.7}.me .club{margin:0}
 .card3{--k:.85;--l:120px;position:relative;width:min(62vw,250px);aspect-ratio:56/78;margin:20px auto 0;transform:rotate(-2.5deg);transform-origin:50% -90px;transition:transform .9s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 1px 1px rgba(11,58,52,.14)) drop-shadow(0 16px 18px rgba(11,58,52,.22))}
-.card3>div{position:absolute;inset:0;border-radius:22px;background:#c5e8e3 url(/faq/tag.jpg) 50% 42%/cover;box-shadow:inset 0 1px 0 #ffffffd9;-webkit-mask:radial-gradient(circle at 50% 26px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 26px,#0000 7px,#000 7.6px)}
+.card3>div{position:absolute;inset:0;border-radius:22px;background:linear-gradient(#e6efe7,#e6efe7),#c5e8e3 url(/faq/tag.jpg) 50% 42%/cover;background-blend-mode:multiply,normal;box-shadow:inset 0 1px 0 #ffffffd9;-webkit-mask:radial-gradient(circle at 50% 26px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 26px,#0000 7px,#000 7.6px)}
 .card3::before,.card3::after{content:"";position:absolute;left:50%;top:calc(26px - var(--l));width:calc(80px*var(--k));height:calc(var(--l) + 30px*var(--k));margin-left:calc(-40px*var(--k));background:url(/faq/chain-back.png) 50% 100%/calc(80px*var(--k)) auto no-repeat;pointer-events:none;-webkit-mask:linear-gradient(#0000,#000 70px);mask:linear-gradient(#0000,#000 70px)}
 .card3::before{z-index:-1}.card3::after{background-image:url(/faq/chain-front.png)}
 @media(hover:hover){.card3:hover{transform:rotate(2deg)}}
 /* 自介底下兩顆按鈕並排；最底下是細緞和 Logo */
 .btns{display:flex;gap:10px;white-space:nowrap}.btns .line.sub2{margin:0}.me{padding-bottom:clamp(40px,4.5vw,64px)}
 .end{padding-block:clamp(48px,5vw,76px) calc(clamp(48px,5vw,76px) + env(safe-area-inset-bottom,0px))}.end .sign{position:static;transform:none;margin:0 auto;width:min(100%,440px)}.end::before{height:90px}
-.say::after{background:linear-gradient(#d9f0ec00,#d9f0ec)!important}
+.say::after{background:linear-gradient(#c8e2da00,#c8e2da)!important}
 @media(min-width:900px){
  .me .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(max-content,.9fr);gap:min(5vw,60px);align-items:center}.card3{width:min(100%,270px);margin:20px 0 0}.me .club{align-self:end}
  .brands h2,.brands .fine{text-align:center}
@@ -163,7 +163,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* 旅程接在選單底下 */
 #trip{margin-top:calc(-1*var(--nav-h))}
 /* 旅程最後一幕是灰玫瑰色地板：只在那一幕，最底邊收成同一個顏色，再往下經過象牙白變成薄荷綠 */
-.brands::before{content:"";position:absolute;z-index:3;left:0;right:0;bottom:100%;height:64px;background:linear-gradient(#d4b0b500,#d4b0b5);opacity:0;transition:opacity .8s;pointer-events:none}
+.brands::before{content:"";position:absolute;z-index:3;left:0;right:0;bottom:100%;height:64px;background:linear-gradient(#d8b6ba00,#d8b6ba);opacity:0;transition:opacity .8s;pointer-events:none}
 body:has(#beads button:last-child.on) .brands::before{opacity:1}
 </style>
 <link rel="stylesheet" href="/nav.css">
@@ -340,7 +340,7 @@ float x=p.x+g*(.06*sin(p.y*3.4+t*.42)+.035*sin(p.y*6.1-t*.33+1.3)),y=p.y+g*.045*
 vec2 f=smoothstep(0.,.14,p)*smoothstep(0.,.14,1.-p);x=mix(p.x,x,f.x*f.y);y=mix(p.y,y,f.x*f.y);
 vec2 q=1.-abs(1.-abs(vec2(x,y)));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5;
 vec3 b=texture2D(m,q).rgb;float s=texture2D(w,(vec2(x,y)-o)*z).g;b=mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(.5,b));
-gl_FragColor=vec4(b+n/200.,1.);}`);
+gl_FragColor=vec4(b*vec3(.878,.914,.890)+n/200.,1.);}`);
     gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return; gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);

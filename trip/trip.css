@@ -2,7 +2,7 @@
 @font-face{font-family:Go;font-weight:600;font-display:swap;src:url(go-600.woff2) format("woff2")}
 @font-face{font-family:Go;font-weight:800;font-display:swap;src:url(go-800.woff2) format("woff2")}
 @font-face{font-family:Go;font-weight:900;font-display:swap;src:url(go-900.woff2) format("woff2")}
-.trip{position:relative;height:100vh;height:100svh;min-height:480px;padding:0;background:#86b8ab;color:#250c19;font-family:Go,"PingFang TC","Noto Sans TC",sans-serif;--b:calc(var(--dock,52px) + 10px + env(safe-area-inset-bottom,0px))}
+.trip{position:relative;height:100vh;height:100svh;min-height:480px;padding:0;background:#98c5b9;color:#250c19;font-family:Go,"PingFang TC","Noto Sans TC",sans-serif;--b:calc(var(--dock,52px) + 10px + env(safe-area-inset-bottom,0px))}
 .trip .pin{position:relative;height:100%;overflow:hidden}
 .trip canvas,.trip .still{position:absolute;inset:0;width:100%;height:100%;display:block}.trip .still{object-fit:cover}.trip canvas{opacity:0;transition:opacity .5s;pointer-events:none}.trip canvas.on{opacity:1}
 .trip .roll{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.trip .roll:active{cursor:grabbing}
