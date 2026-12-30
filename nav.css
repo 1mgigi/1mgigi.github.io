@@ -2,12 +2,12 @@
 :root{--nav-h:52px}
 @media(min-width:900px){:root{--nav-h:60px}}
 body{padding-top:var(--nav-h)}
-.nav{position:fixed;inset:0 0 auto;z-index:6;background:#d9f0ec;opacity:.997;box-shadow:inset 0 -1px 0 #ffffffb3,0 1px 2px rgba(11,58,52,.06),0 6px 16px -4px rgba(11,58,52,.1),0 16px 28px -14px rgba(11,58,52,.12);padding-top:env(safe-area-inset-top,0px);transition:transform .32s cubic-bezier(.22,1,.36,1);view-transition-name:nav}
+.nav{position:fixed;inset:0 0 auto;z-index:6;background:#c8e2da;opacity:.997;box-shadow:inset 0 -1px 0 #ffffffb3,0 1px 2px rgba(11,58,52,.06),0 6px 16px -4px rgba(11,58,52,.1),0 16px 28px -14px rgba(11,58,52,.12);padding-top:env(safe-area-inset-top,0px);transition:transform .32s cubic-bezier(.22,1,.36,1);view-transition-name:nav}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
 .nav a{text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .nav .brand{font:600 23px/1 var(--tf);letter-spacing:.01em;padding:12px 8px 12px 0}
 .nav nav{display:flex;gap:clamp(2px,1.6vw,20px);margin-right:-8px}
-.nav nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 9px;font-size:16px;font-weight:600;color:#48665f;transition:color .2s}
+.nav nav a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 9px;font-size:16px;font-weight:600;color:#3d5a53;transition:color .2s}
 .nav nav a[aria-current]{color:#0f211e}
 /* 目前這一頁：字變深，選單下緣一條細線，換頁時滑到新的那一格 */
 .nav nav a[aria-current]::after{content:"";position:absolute;left:9px;right:9px;bottom:calc((44px - var(--nav-h))/2);height:2px;border-radius:2px 2px 0 0;background:#0f211e;view-transition-name:here}
