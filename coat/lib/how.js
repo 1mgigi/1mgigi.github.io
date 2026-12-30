@@ -14,7 +14,7 @@ export async function makeHow(stage, url, thumbUrl, shotUrl) {
   L.insertAdjacentHTML('beforeend', DEFS);
   const zc = document.createElement('canvas'); L.append(zc); const us = div(USA, 'pt ' + (globalThis.MAPV || 'a')), tw = div(TWN, 'pt ' + (globalThis.MAPV || 'a')), phone = div(`<div class="ph"><div><img src="${shotUrl}" alt=""></div></div>`), whI = div(WH_IN), slotW = document.createElement('div'); L.append(slotW);
   const whF = div(WH), stI = div(ST_IN), stF = div(ST), dW = [...whF.querySelectorAll('.dr')], dS = [...stF.querySelectorAll('.dr')];
-  const box = grp(['gx_0', 'gx_1', 'gx_2', 'gx_3', 'gx_4', 'gx_5', 'gx_6', 'gx_7', 'gx_8', 'gx_9', 'gx_10', 'gxn_0']), th = el('th', 'th'), lip = el('gx_10', 'lip'); th.src = thumbUrl; box.append(th, lip);
+  const box = grp(['gx_0', 'gx_1', 'gx_2', 'gx_3', 'gx_4', 'gx_5', 'gx_6', 'gx_7', 'gx_8', 'gx_9', 'gx_10', 'gxn_0']), th = el('th', 'th'), lip = el('gx_10', 'lip'); th.src = thumbUrl; box.append(th, lip); box.className = 'bx';
   // 訂單卡：珍珠鍊前後兩層，卡片夾在中間，洞是真的挖空的
   const card = div(`<i class="cb"></i><div class="tk"><div><b>商品資訊</b><img src="${thumbUrl}" alt=""><p><b>金額</b><span>NT$<i></i><i></i><i></i><i></i></span></p></div></div><i class="cf"></i><svg class="fr"><path/></svg>`, 'od'), fr = card.querySelector('.fr'), frp = fr.firstChild, tk = card.querySelector('.tk'), pic = card.querySelector('img'), amt = card.querySelector('p');
   const plane = div(PLANE + TOW + `<img src="${url('gxt_0')}" alt="">`, 'pl'), tow = [plane.children[1], plane.children[2]], flash = document.createElement('i'); flash.className = 'fl'; L.append(flash);
@@ -78,7 +78,7 @@ export async function makeHow(stage, url, thumbUrl, shotUrl) {
     // 4 ------------------------------------------------ 航線：倉庫門口到門市門口
     const inn = eo((s0 - 2.80) / .42), out = ss(4.50, 4.78, s0) ** 1.5, free = ss(4.44, 4.52, s0), pY = mix(-3.2 * s.kp, s.ys, inn) + out * (H + 3.4 * s.kp - s.ys) + Math.sin(t * 1.2) * 3, oP = s0 > 2.78 && s0 < 4.79; vis(plane, oP); if (oP) put(plane, s.cx + Math.sin(t * .7) * 3 + px0 * 6, pY, 1 + .06 * out, Math.sin(t * .6) * 1.1 * (1 - free)); if (oP) { tow.forEach(e => vis(e, 1 - ss(.4, 1, free))); }
     const z0 = w3y - .02 * s.k3, z1 = w5y - 2.0 * s.k5, oz = z0 < H && z1 > 0; vis(zc, oz); if (oz) { zc.t0 = `translate3d(${(s.cx - 2 * s.kz).toFixed(1)}px,0,0)`; zc.style.transform = zc.t0; zipper(oP || s0 > 4 ? pY + .30 * s.kp : -s.kz, z0, z1); }
-    { const uy = w3y + .95 * s.kn + (wide ? 130 : 46), x = s.cx - (.72 * s.kz + (wide ? 1.7 : 1.24) * s.kn), o = seen(uy, s.kn); put(us, x, uy, 1, 0, o ? 1 : 0); const k = s.kn * 1.25, ty = w5y - 2.75 * s.k5 - (wide ? 2.1 : 1.0) * k, x2 = s.cx + (.72 * s.kz + (wide ? 1.0 : .72) * k), o2 = seen(ty, k); put(tw, x2, ty, 1, 0, o2 ? 1 : 0); }
+    { const uy = w3y + .95 * s.kn + (wide ? 130 : 46), x = s.cx - (.72 * s.kz + (wide ? 1.7 : 1.24) * s.kn), o = seen(uy, s.kn); put(us, x, uy, 1, 0, o ? cl((H - 52 - uy - .72 * s.kn) / 26) : 0); const k = s.kn * 1.25, ty = w5y - 2.75 * s.k5 - (wide ? 2.1 : 1.0) * k, x2 = s.cx + (.72 * s.kz + (wide ? 1.0 : .72) * k), o2 = seen(ty, k); put(tw, x2, ty, 1, 0, o2 ? cl((H - 52 - ty - .85 * k) / 26) : 0); }
     // 包裹：一路同一個 ------------------------------------
     const B = (x, gy, k, r = 0, o = 1) => put(box, x, gy - up(1.15) * k, k / s.k1, r, o); let air = 0, face = lid, front = 1;
     if (s0 < 1.8) { const m = go1; B(mix(s.b1[0], s.b2[0], m), mix(s.b1[1], s.b2[1], m) + (s0 < .8 ? ey : 0) - Math.sin(m * Math.PI) * 46, mix(s.k1, s.bs2, m), Math.sin(m * Math.PI) * -5); air = Math.sin(m * Math.PI); }

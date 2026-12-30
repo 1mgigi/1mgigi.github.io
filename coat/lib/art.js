@@ -41,4 +41,4 @@ const emb = (P, w, h, k, t, x, y, s, b) => { const d = dp(P, w, h, k), q = (dx, 
 // b 小地圖，字另外小小寫在下面
 const mini = (P, w, h, k, t, x, y, s) => { const d = dp(P, w, h, k); return svg(w, h, `<path d="${d}" fill="${IV}" stroke="#efe6d4" stroke-width="8" stroke-linejoin="round"/><path d="${d}" stroke="#cdbf9f" stroke-width="7" stroke-dasharray="1 1.500" stroke-linejoin="round" opacity=".75"/><path d="${d}" fill="${IV}" stroke="#d8ccb2" stroke-width=".8"/>` + T(x, y, s, t, INK, s * .12)); };
 const V = globalThis.MAPV || 'a';
-export const USA = V === 'a' ? emb(SHP.US, 290, 200, 250, 'USA', 138, 112, 60, 1) : mini(SHP.US, 290, 200, 190, 'USA', 145, 192, 30), TWN = V === 'a' ? emb(SHP.TW, 140, 210, 178, 'TW', 72, 98, 29, .75) : mini(SHP.TW, 140, 210, 142, 'TW', 74, 216, 25);
+export const USA = V === 'a' ? emb(SHP.US, 290, 200, 250, 'USA', 136.5, 112.5, 60, 1) : mini(SHP.US, 290, 200, 190, 'USA', 145, 192, 30), TWN = V === 'a' ? emb(SHP.TW, 140, 210, 178, 'TW', 65.4, 106.5, 29, .75) : mini(SHP.TW, 140, 210, 142, 'TW', 74, 216, 25);
