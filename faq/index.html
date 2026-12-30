@@ -228,6 +228,45 @@ section{padding-block:clamp(48px,7vw,96px)}
  .list button{font-size:18px;min-height:40px}.list{column-gap:10px}
 }
 @media(prefers-reduced-motion:reduce){.dock,.list button,.line,.track form button{transition:none}.line:active,.track form button:active{transform:none}.pg.wt::after{display:none}}
+/* ===== 2026-12-30 質感細節：影子分手機和電腦兩組，電腦淡 ===== */
+:root{--sh:0 1px 1px -.5px rgba(11,58,52,.12),0 2px 4px -1px rgba(11,58,52,.1),0 5px 10px -3px rgba(11,58,52,.11),0 12px 22px -8px rgba(11,58,52,.14),0 24px 40px -16px rgba(11,58,52,.16);--shb:inset 0 1px 0 #ffffff33,0 1px 2px rgba(15,33,30,.22),0 4px 8px -2px rgba(15,33,30,.2),0 12px 20px -8px rgba(15,33,30,.3);
+ --pearl:url(chain-front.png) -63.8px -403px/144.6px auto no-repeat}
+@media(min-width:900px){:root{--sh:0 1px 1px -.5px rgba(11,58,52,.07),0 2px 4px -1px rgba(11,58,52,.06),0 5px 10px -3px rgba(11,58,52,.06),0 12px 20px -10px rgba(11,58,52,.08);--shb:inset 0 1px 0 #ffffff2b,0 1px 2px rgba(15,33,30,.14),0 3px 6px -2px rgba(15,33,30,.12),0 8px 14px -8px rgba(15,33,30,.18)}}
+/* 黑色按鈕：上緣一道細光、下面有影子，按下去影子收起來 */
+.line,.track form button,.top #pause{box-shadow:var(--shb)}.line,.track form button{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.line:active,.track form button:active{box-shadow:inset 0 1px 0 #ffffff1f,0 1px 2px rgba(15,33,30,.25)}
+.line.sub2{background:linear-gradient(180deg,#ffffffeb,#e3f4f1d9);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px #7fb5ad4d,var(--sh)}
+.line.sub2:active{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(11,58,52,.2)}
+/* 選問題：底線從左邊畫過去 */
+.list button{background:linear-gradient(currentColor,currentColor) 4px calc(50% + .98em)/0 1.5px no-repeat;transition:filter .3s,opacity .3s,background-size .42s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
+.list button[aria-pressed=true]{text-decoration:none;background-size:calc(100% - 8px) 1.5px}.list button:active{transform:scale(.95);transition-duration:.3s,.3s,.42s,.1s}
+/* 進度卡 */
+.res>.pg{box-shadow:inset 0 1px 0 #ffffffb3,var(--sh);transition:box-shadow .35s;border-radius:20px}.res.op>.pg{box-shadow:inset 0 1px 0 #ffffffb3}.res>.pg.off{background:#d9f0ec}
+.pg.sky .gl{border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff80,inset 0 1px 0 #fff,0 6px 14px -6px rgba(11,58,52,.22)}
+/* 流程：圓圈換成珍珠，線換成一串小珍珠，跟吊牌、回饋同一條鍊子 */
+.steps li::before{background:var(--pearl);border:0;border-radius:50%;width:17px;height:17px;filter:drop-shadow(0 1.5px 2px rgba(11,58,52,.4))}
+/* 實拍：照片像一張張放在桌上 */
+.row{padding-block:6px 48px;margin-top:20px}.row+.row{margin-top:-44px}
+.row button{position:relative;border-radius:16px;box-shadow:var(--sh);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.row button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff8c,inset 0 0 0 .5px #ffffff59;pointer-events:none}
+.row button:active{transform:scale(.97)}.wall{padding-bottom:calc(clamp(48px,7vw,96px) - 42px)}
+/* 看大圖的按鈕 */
+.zoom img{border-radius:16px}.zoom button{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 .5px #ffffff26;transition:transform .3s cubic-bezier(.22,1,.36,1),background .2s}.zoom button:active{transform:scale(.9);background:#ffffff2b}
+/* 回饋卡：外框浮起來，截圖嵌在裡面 */
+.slip{filter:drop-shadow(0 1px 1px rgba(11,58,52,.14)) drop-shadow(0 12px 14px rgba(11,58,52,.2))}.slip>div{border-radius:20px;box-shadow:inset 0 1px 0 #ffffffd9,inset 0 -1px 1px #5f9f9640}.slip img{border-radius:12px;box-shadow:0 0 0 .5px rgba(11,58,52,.1),inset 0 1px 2px rgba(11,58,52,.1),0 1px 0 #ffffff99}
+/* 下面那列：不用線，用往上的影子浮起來 */
+.dock{border-top:0;box-shadow:inset 0 1px 0 #ffffffd9,0 -1px 2px rgba(11,58,52,.06),0 -6px 16px -4px rgba(11,58,52,.12),0 -18px 32px -14px rgba(11,58,52,.14)}.dock.off{box-shadow:none}
+@media(max-width:899px){
+ .steps{border-left:0;position:relative}.steps::before{content:"";position:absolute;left:-3px;top:14px;bottom:14px;width:6px;background:radial-gradient(circle at 36% 28%,#fff 0,#f1f6f5 22%,#b4c6c1 58%,#5f7f78 100%) 0 0/6px 6px;-webkit-mask:radial-gradient(circle,#000 2.75px,#0000 3.1px) 0 0/6px 6px;mask:radial-gradient(circle,#000 2.75px,#0000 3.1px) 0 0/6px 6px}
+ .steps li::before{left:-8.5px;top:7px}
+}
+@media(min-width:900px){
+ .slip{filter:drop-shadow(0 1px 1px rgba(11,58,52,.1)) drop-shadow(0 8px 10px rgba(11,58,52,.12))}
+ .steps li{position:relative;padding-left:34px}.steps li::before{content:"";position:absolute;left:2px;top:26px}
+}
+@media(hover:hover){.row button:hover{transform:translateY(-4px)}.row button:active{transform:scale(.98)}.line:hover,.track form button:hover{transform:translateY(-1px)}.line:active,.track form button:active{transform:scale(.97)}.zoom button:hover{background:#ffffff26}}
+@supports (corner-shape:squircle){.res>.pg,.slip>div{corner-shape:squircle;border-radius:32px}.pg.sky .gl,.slip img{corner-shape:squircle;border-radius:22px}.row button{corner-shape:squircle;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){.line,.track form button,.list button,.row button,.zoom button,.res>.pg{transition:none}.row button:hover,.row button:active,.line:hover,.track form button:hover,.list button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -439,9 +478,9 @@ const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? ' wt' :
 const EASE = 'cubic-bezier(.22,1,.36,1)'; let opening = null;
 function unfold(draw, ms = 500) {
   const el = $('res'), from = el.offsetHeight; if (opening) opening.cancel(); draw(); if (calm || !el.animate) return;
-  const to = el.offsetHeight; el.style.overflow = 'hidden';
+  const to = el.offsetHeight; el.style.overflow = 'hidden'; el.classList.add('op');
   const w = opening = el.animate([{height:from + 'px'}, {height:to + 'px'}], {duration:ms, easing:EASE});
-  w.onfinish = w.oncancel = () => { if (opening === w) { opening = null; el.style.overflow = ''; } };
+  w.onfinish = w.oncancel = () => { if (opening === w) { opening = null; el.style.overflow = ''; el.classList.remove('op'); } };
   [...el.children].forEach((c, i) => c.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:300, delay:(ms > 400 ? 120 : 0) + i * 80, easing:EASE, fill:'backwards'}));
 }
 const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
@@ -548,7 +587,7 @@ function turnTo(n) {
 let zb = null, shutting = false;
 const spot = () => [zb, ...document.querySelectorAll('.row button')].find(b => { if (!b || +b.dataset.i !== zi) return false; const r = b.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; });
 const grow = (from, back) => {
-  const a = from.getBoundingClientRect(), b = $('zi').getBoundingClientRect(), k = a.width / b.width, small = {transform:`translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})`, borderRadius:12 / k + 'px'}, big = {transform:'none', borderRadius:'12px'};
+  const a = from.getBoundingClientRect(), b = $('zi').getBoundingClientRect(), k = a.width / b.width, small = {transform:`translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})`, borderRadius:16 / k + 'px'}, big = {transform:'none', borderRadius:'16px'};
   from.style.opacity = 0; const w = $('zi').animate(back ? [big, small] : [small, big], {duration:back ? 240 : 320, easing:'cubic-bezier(.2,.8,.2,1)', fill:back ? 'forwards' : 'none'}); w.finished.catch(() => 0).then(() => { from.style.opacity = ''; }); return w;
 };
 const dim = back => { const o = {duration:back ? 240 : 260, fill:back ? 'forwards' : 'none'}, f = [{backgroundColor:'#0b181600'}, {backgroundColor:'#0b1816'}], g = [{opacity:0}, {opacity:1}]; if (back) { f.reverse(); g.reverse(); } $('zoom').animate(f, o); $('zoom').querySelectorAll('button').forEach(b => b.animate(g, o)); };
