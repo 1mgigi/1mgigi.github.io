@@ -8,15 +8,16 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>1mgigi 常見問題</title>
-<meta name="description" content="1mgigi 美國代購：預購時間、尺寸、付款、運費、退換，還有訂單進度查詢。">
+<meta name="description" content="1mgigi 美國代購：預購時間、尺寸、下單、付款、運費和退換貨規定。">
 <meta property="og:title" content="1mgigi 常見問題">
-<meta property="og:description" content="預購時間、尺寸、付款、運費、退換，也可以查訂單進度">
+<meta property="og:description" content="預購時間、尺寸、付款、運費、退換貨">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://1mgigi.com/faq/">
 <meta property="og:image" content="https://1mgigi.com/faq/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="prefetch" href="/home.html">
 <link rel="icon" href="../icon-180.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +27,8 @@
 /* 全站中文都用明體（Gina 12/29 指定）。Gigi Serif 是思源宋體只留這頁用得到的字，改字要重跑 mk_serif.py；沒收進去的字（商品名稱）再跟 Google 拿 */
 @font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(serif-500.woff2) format("woff2")}
 @font-face{font-family:"Gigi Serif";font-weight:600 900;font-display:swap;src:url(serif-600.woff2) format("woff2")}
+@font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(/faq/serif-add-500.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
+@font-face{font-family:"Gigi Serif";font-weight:600 900;font-display:swap;src:url(/faq/serif-add-600.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 :root{--tf:"Source Serif 4","Gigi Serif","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Serif TC","Songti TC",serif;--en:var(--tf)}
 [data-look=mint]{color-scheme:light;--bg:#c3e5e0;--bg2:#d9f0ec;--ink:#0f211e;--soft:#2f4f49;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -48,7 +51,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 
 .stage{position:relative;overflow:hidden;background:var(--bg)}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:clamp(120px,15vw,230px);background:linear-gradient(#a9d6cf00,#a9d6cf1f 22%,#a9d6cf80 50%,#a9d6cfe0 78%,#a9d6cf);pointer-events:none}
-.silk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.end>.wrap{position:relative;z-index:2}
+.silk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.end>.wrap{position:relative;z-index:2}.end::before{content:"";position:absolute;top:0;left:0;right:0;height:150px;z-index:1;pointer-events:none;background:linear-gradient(#a9d6cf,#a9d6cf00)}
 .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:15px}
 .top h1{font-size:16px;font-weight:500}.top{line-height:1.35;padding-top:8px;align-items:flex-start}.top span{display:block}
 .grid{display:grid;position:relative;z-index:1;padding-bottom:40px}
@@ -95,40 +98,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 .line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;border-radius:99px;white-space:nowrap}
 
 section{padding-block:clamp(48px,7vw,96px)}
-/* 開頭的緞面先變成單一薄荷綠，再慢慢淡到底色，跟結尾同一種接法 */
-.flow{position:relative;isolation:isolate}.flow::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;margin-left:-50vw;height:clamp(150px,16vw,250px);background:linear-gradient(#a9d6cf,#a9d6cfe0 22%,#a9d6cf80 50%,#a9d6cf1f 78%,#a9d6cf00);pointer-events:none}
-.steps{list-style:none;padding:0;margin-top:28px;border-bottom:1px solid var(--line)}
-.steps li{display:grid;grid-template-columns:1fr;gap:4px;padding:20px 0;border-top:1px solid var(--line)}
-.steps b{font-size:21px;font-weight:600;line-height:1.35}
-.steps span{color:var(--soft)}
-.steps p{max-width:34em}
-.say{background:var(--bg2);position:relative;overflow:hidden}
-/* 實拍照片牆：兩排往不同方向慢慢流動，手指可以推，點了看大圖 */
-/* 區塊交界不要硬切：實拍慢慢變成回饋的底色，回饋再慢慢變成結尾的緞面 */
-.wall{--ph:clamp(204px,25vw,320px);padding-inline:0;overflow:hidden;background:linear-gradient(#0000 55%,var(--bg2))}
-.say::after,.end::before{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}.say::after{bottom:0;background:linear-gradient(#a9d6cf00,#a9d6cf)}.end::before{top:0;z-index:1;background:linear-gradient(#a9d6cf,#a9d6cf00)}.say>.wrap{position:relative;z-index:1}
-.wall .sub{margin-top:10px;color:var(--soft)}
-.row{overflow:hidden;margin-top:26px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.row+.row{margin-top:10px}
-.row:active{cursor:grabbing}
-.row>div{display:flex;gap:10px;width:max-content;will-change:transform}
-.row button{flex:none;height:var(--ph);width:calc(var(--ph)*var(--r));border-radius:12px;overflow:hidden;background:#a9d9d2;cursor:inherit;-webkit-touch-callout:none}
-.row button:focus-visible{outline-offset:-4px;outline-color:#fff}
-.row img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .4s}.row img.ok{opacity:1}
-.zoom{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;padding:0;background:#0b1816;color:#f1f7f5;touch-action:none;user-select:none;-webkit-user-select:none}
-.zoom:not([open]){display:none}.zoom::backdrop{background:none}
-.zoom img{position:absolute;inset:64px 0 84px;margin:auto;max-width:min(100vw - 24px,1100px);max-height:calc(100% - 148px);border-radius:12px;-webkit-user-drag:none}
-.zoom button{position:absolute;width:52px;height:52px;display:grid;place-items:center;border-radius:50%}.zoom button:focus-visible{outline-color:#fff}
-.zoom svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#zx{top:calc(6px + env(safe-area-inset-top,0px));right:10px}#zp,#zn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}#zp{left:calc(50% - 84px)}#zn{right:calc(50% - 84px)}
-/* 回饋卡用珍珠鍊掛著：--l 從橫的珍珠鍊到卡片孔的長度，--k 鍊子放大倍率（圖跟吊牌同一張） */
-.slips{--k:.85;--l:88px;display:grid;gap:52px;padding-top:112px}
-#cord{position:absolute;left:0;top:0;width:100%;pointer-events:none}
-.slip{position:relative;transform-origin:50% calc(22px - var(--l));transform:rotate(var(--r,0deg));filter:drop-shadow(0 10px 14px #0b3a3426)}
-.slip:nth-child(1){z-index:3}.slip:nth-child(2){z-index:2}.slip:nth-child(3){z-index:1}
-.slip::before,.slip::after{content:"";position:absolute;left:50%;top:calc(22px - var(--l));width:calc(80px*var(--k));height:calc(var(--l) + 30px*var(--k));margin-left:calc(-40px*var(--k));background:url(chain-back.png) 50% 100%/calc(80px*var(--k)) auto no-repeat;pointer-events:none}
-.slip::after{background-image:url(chain-front.png)}
-.slip>div{position:relative;background:linear-gradient(160deg,#d8f1ed,#a9d9d2);border-radius:14px;padding:44px 10px 10px;display:flex;-webkit-mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px)}
-.slip img{width:100%;height:auto;align-self:stretch;object-fit:contain;background:#fff;border-radius:8px;padding:8px 0}
+.end::before{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}.say::after{bottom:0;background:linear-gradient(#a9d6cf00,#a9d6cf)}.end::before{top:0;z-index:1;background:linear-gradient(#a9d6cf,#a9d6cf00)}.say>.wrap{position:relative;z-index:1}
 .end{position:relative;background:var(--bg)}
 .end{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* 結尾的大 logo：手機在按鈕下面，電腦在右邊；捲到結尾時下面那列收起來，畫面上只留一顆「加 LINE」 */
@@ -136,7 +106,6 @@ section{padding-block:clamp(48px,7vw,96px)}
 .dock{transition:transform .32s cubic-bezier(.22,1,.36,1),visibility .32s}
 .line{transition:transform .3s cubic-bezier(.22,1,.36,1)}.line:active{transform:scale(.97);transition-duration:.12s}.dock.off{transform:translateY(100%);visibility:hidden}
 .end h2{margin-bottom:22px}
-.club{margin-top:30px}.club p{line-height:1.65}.line.sub2{margin-top:14px;background:#ffffff80;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(min-width:700px){
  .steps li{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,2fr);gap:24px}
 }
@@ -194,17 +163,6 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* 選問題：底線從左邊畫過去 */
 .list button{background:linear-gradient(currentColor,currentColor) 4px calc(50% + .98em)/0 1.5px no-repeat;transition:filter .3s,opacity .3s,background-size .42s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
 .list button[aria-pressed=true]{text-decoration:none;background-size:calc(100% - 8px) 1.5px}.list button:active{transform:scale(.95);transition-duration:.3s,.3s,.42s,.1s}
-/* 流程：圓圈換成珍珠，線換成一串小珍珠，跟吊牌、回饋同一條鍊子 */
-.steps li::before{background:var(--pearl);border:0;border-radius:50%;width:17px;height:17px;filter:drop-shadow(0 1.5px 2px rgba(11,58,52,.4))}
-/* 實拍：照片像一張張放在桌上 */
-.row{padding-block:6px 48px;margin-top:20px}.row+.row{margin-top:-44px}
-.row button{position:relative;border-radius:16px;box-shadow:var(--sh);transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
-.row button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff8c,inset 0 0 0 .5px #ffffff59;pointer-events:none}
-.row button:active{transform:scale(.97)}.wall{padding-bottom:calc(clamp(48px,7vw,96px) - 42px)}
-/* 看大圖的按鈕 */
-.zoom img{border-radius:16px}.zoom button{background:#ffffff14;box-shadow:inset 0 1px 0 #ffffff33,inset 0 0 0 .5px #ffffff26;transition:transform .3s cubic-bezier(.22,1,.36,1),background .2s}.zoom button:active{transform:scale(.9);background:#ffffff2b}
-/* 回饋卡：外框浮起來，截圖嵌在裡面 */
-.slip{filter:drop-shadow(0 1px 1px rgba(11,58,52,.14)) drop-shadow(0 12px 14px rgba(11,58,52,.2))}.slip>div{border-radius:20px;box-shadow:inset 0 1px 0 #ffffffd9,inset 0 -1px 1px #5f9f9640}.slip img{border-radius:12px;box-shadow:0 0 0 .5px rgba(11,58,52,.1),inset 0 1px 2px rgba(11,58,52,.1),0 1px 0 #ffffff99}
 /* 下面那列：不用線，用往上的影子浮起來 */
 .dock{border-top:0;box-shadow:inset 0 1px 0 #ffffffd9,0 -1px 2px rgba(11,58,52,.06),0 -6px 16px -4px rgba(11,58,52,.12),0 -18px 32px -14px rgba(11,58,52,.14)}.dock.off{box-shadow:none}
 @media(max-width:899px){
@@ -223,13 +181,20 @@ section{padding-block:clamp(48px,7vw,96px)}
 .end{background-position:0 0,50% 85%}
 @media(max-width:899px){.stage,.end{background-image:url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}}
 @media(min-width:900px){.stage,.end{background-image:url(/faq/weave.webp),url(/faq/satin.webp)}}
+/* 主頁分出去之後（吊牌掛在選單底下） */
+.hang{margin-top:0!important}
+@media(max-width:899px){.hang{--top:32px;height:calc(var(--H) + 46px)}}
+@media(max-width:899px) and (max-height:695px){.hang{--top:26px;height:calc(var(--H) + 38px)}}
+@media(max-width:359px){.end h2{font-size:26px!important}}
 </style>
+<link rel="stylesheet" href="/nav.css">
 </head>
 <body>
+<header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/">主頁</a><a href="/faq/" aria-current="page">常見問題</a><a href="/track/">追蹤進度</a></nav></div></header>
 
 <main>
 <div class="stage"><div class="wrap">
- <header class="top"><h1><span>1mgigi </span><span>美國代購</span></h1></header>
+ <h1 class="sr">1mgigi 常見問題</h1>
  <div class="grid">
   <div class="hang" id="hang">
    <div class="chain"></div>
@@ -254,35 +219,10 @@ section{padding-block:clamp(48px,7vw,96px)}
  </div>
 </div></div>
 
-<section class="wrap flow">
- <h2>從傳圖到取貨</h2>
- <ol class="steps">
-  <li><b>傳送商品資訊（連結/圖片）</b><span>截圖或連結都可以！</span><p>傳送需要的商品後<br>附上顏色和尺寸<br>我們收到訊息後會報價給您</p></li>
-  <li><b>確認購買/付款</b><span>確認購買此商品</span><p>我們會傳送專屬的訂單連結<br>請核對商品資訊和金額<br>（包含尺寸/顏色）<br>匯款後上傳匯款截圖或明細<br>最後再填上收件資料就可以囉</p></li>
-  <li><b>等待預購商品</b><span>預購時間約30天</span><p>我們向官網下單後<br>商品會直接送至我們美國的倉庫<br>打包完成後就會運回台</p></li>
-  <li><b>商品到貨</b><span>出貨後2天配達指定門市</span><p>商品抵台我們會盡快出貨<br>寄出後約2天可配達門市</p></li>
- </ol>
-</section>
-
-<section class="wall" id="wall">
- <div class="wrap"><h2>我們的商品實拍📷</h2></div>
- <div class="row"><div></div></div>
- <div class="row"><div></div></div>
-</section>
-
-<section class="say" id="say"><canvas id="cord" aria-hidden="true"></canvas><div class="wrap">
- <h2>客人回饋🩵</h2>
- <div class="slips">
-  <div class="slip"><div><img src="p/s1.webp" width="1052" height="254" loading="lazy" alt="客人的 LINE 截圖：本來有好幾間代購在選，最後發現妳真的很用心，所以果斷選擇妳！之後有需要的話我也還會再跟妳買！謝謝妳～"></div></div>
-  <div class="slip"><div><img src="p/s2.webp" width="1052" height="250" loading="lazy" alt="客人的 LINE 截圖：您好～我收到商品了！好喜歡 謝謝您，好開心用這麼便宜的價格買到 辛苦了！"></div></div>
-  <div class="slip"><div><img src="p/s3.webp" width="1052" height="424" loading="lazy" alt="客人的 LINE 截圖：我收到了 謝謝妳。真的太美了。而且你的價格真的好棒"></div></div>
- </div>
-</div></section>
-
 <section class="end"><div class="wrap">
  <h2>沒找到答案？<br>直接問我們就可以囉！</h2>
  <a class="line" href="https://line.me/R/ti/p/@144oemxd">加 LINE：@144oemxd</a>
- <div class="club"><p>喜歡歐美品牌的姐妹們<br>一定要逛逛我的Line社群<br>每天都會更新各種資訊❤️‍🔥</p><a class="line sub2" href="https://line.me/ti/g2/uQgJ7qLsZ0eRgwdKx79Gw8XtR6Tj3YewKnwPEQ?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">加入社群</a></div>
+ 
  <svg class="sign" viewBox="8 10 732 356" role="img" aria-label="1mgigi" stroke-linecap="round" stroke-linejoin="round"><defs><mask id="sw" maskUnits="userSpaceOnUse" x="-20" y="-20" width="800" height="420"></mask><path id="sg" d="M80,84C84.7 83.5 98 84 108 81C118 78 130.5 71.7 140 66C149.5 60.3 156.7 53.3 165 47C173.3 40.7 185.8 31.2 190 28M190,28C179.3 44.5 147.5 93.8 126 127C104.5 160.2 71.8 210.3 61 227M24,232C29.7 231.2 47 228.2 58 227C69 225.8 84.7 225.3 90 225M151,161C153.8 157 162.5 143.3 168 137C173.5 130.7 179.3 125.5 184 123C188.7 120.5 194 120.3 196 122C198 123.7 198.5 127.2 196 133C193.5 138.8 190.2 143 181 157C171.8 171 147.7 207 141 217M168,177C172.7 172 187 155.5 196 147C205 138.5 214.3 130.5 222 126C229.7 121.5 237.2 119.8 242 120C246.8 120.2 250.8 122.7 251 127C251.2 131.3 252.5 131 243 146C233.5 161 202.2 205.2 194 217M221,177C225.5 172 239 155.5 248 147C257 138.5 267.2 130.5 275 126C282.8 121.5 290.2 119.7 295 120C299.8 120.3 303.8 123.5 304 128C304.2 132.5 302.8 136.3 296 147C289.2 157.7 269.7 181.7 263 192C256.3 202.3 255.5 204.7 256 209C256.5 213.3 260.8 217.5 266 218C271.2 218.5 278.8 216.7 287 212C295.2 207.3 305.7 198.3 315 190C324.3 181.7 338.3 166.7 343 162M434,128C430.3 126.2 420.3 117.7 412 117C403.7 116.3 393.7 118.2 384 124C374.3 129.8 362.5 141.7 354 152C345.5 162.3 336.8 176.7 333 186C329.2 195.3 329.2 202.8 331 208C332.8 213.2 337.8 217.2 344 217C350.2 216.8 358.7 213.7 368 207C377.3 200.3 389.7 187.8 400 177C410.3 166.2 421.8 151.7 430 142C438.2 132.3 445.8 122.8 449 119M449,119C442.8 128.5 424.3 157.2 412 176C399.7 194.8 388.7 212.5 375 232C361.3 251.5 344.5 276 330 293C315.5 310 300.7 324.8 288 334C275.3 343.2 263 347 254 348C245 349 237.5 345.2 234 340C230.5 334.8 229.7 326 233 317C236.3 308 243.5 296 254 286C264.5 276 280.8 265 296 257C311.2 249 329.3 244.5 345 238C360.7 231.5 375.8 226 390 218C404.2 210 417.3 200.5 430 190C442.7 179.5 454.3 166.3 466 155C477.7 143.7 494.3 127.5 500 122M500,122C495.3 128.7 480.2 149.8 472 162C463.8 174.2 454.8 186.7 451 195C447.2 203.3 447.3 208.2 449 212C450.7 215.8 455.2 218.5 461 218C466.8 217.5 475.5 214.2 484 209C492.5 203.8 503 195.2 512 187C521 178.8 533.7 164.5 538 160M628,128C624.3 126.2 614.3 117.7 606 117C597.7 116.3 587.7 118.2 578 124C568.3 129.8 556.5 141.7 548 152C539.5 162.3 530.8 176.7 527 186C523.2 195.3 523.2 202.8 525 208C526.8 213.2 531.8 217.2 538 217C544.2 216.8 552.7 213.7 562 207C571.3 200.3 583.7 187.8 594 177C604.3 166.2 615.8 151.7 624 142C632.2 132.3 639.8 122.8 643 119M643,119C636.8 128.5 618.3 157.2 606 176C593.7 194.8 582.7 212.5 569 232C555.3 251.5 538.5 276 524 293C509.5 310 494.7 324.8 482 334C469.3 343.2 457 347 448 348C439 349 431.5 345.2 428 340C424.5 334.8 423.7 326 427 317C430.3 308 437.5 296 448 286C458.5 276 474.8 265 490 257C505.2 249 523.3 244.5 539 238C554.7 231.5 569.8 226 584 218C598.2 210 611.3 200.5 624 190C636.7 179.5 648.3 166.3 660 155C671.7 143.7 688.3 127.5 694 122M694,122C689.3 128.7 674.2 149.8 666 162C657.8 174.2 648.8 186.7 645 195C641.2 203.3 641.3 208.2 643 212C644.7 215.8 649.2 218.5 655 218C660.8 217.5 670.5 213.3 678 209C685.5 204.7 693.3 198.5 700 192C706.7 185.5 715 173.7 718 170"/><linearGradient id="sl" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="150" y2="380" ><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity=".95"/></linearGradient><filter id="sb" x="-10%" y="-10%" width="125%" height="130%"><feGaussianBlur stdDeviation="5"/></filter><mask id="sm" maskUnits="userSpaceOnUse" x="-20" y="-20" width="800" height="420"><g fill="#fff" stroke="none"><circle cx="519" cy="96" r="18.05"/><circle cx="711" cy="94" r="18.05"/></g><use href="#sg" fill="none" stroke="#fff" stroke-width="19"/><g transform="translate(1.6 2)"><g fill="#000" stroke="none"><circle cx="519" cy="96" r="14.25"/><circle cx="711" cy="94" r="14.25"/></g><use href="#sg" fill="none" stroke="#000" stroke-width="15"/></g></mask><mask id="sd" maskUnits="userSpaceOnUse" x="-20" y="-20" width="800" height="420"><g fill="#fff" stroke="none"><circle cx="519" cy="96" r="18.05"/><circle cx="711" cy="94" r="18.05"/></g><use href="#sg" fill="none" stroke="#fff" stroke-width="19"/><g transform="translate(-2.2 -2.8)"><g fill="#000" stroke="none"><circle cx="519" cy="96" r="17.099999999999998"/><circle cx="711" cy="94" r="17.099999999999998"/></g><use href="#sg" fill="none" stroke="#000" stroke-width="18"/></g></mask><mask id="so" maskUnits="userSpaceOnUse" x="-20" y="-20" width="800" height="420"><path fill="#fff" d="M-20-20H780V400H-20z"/><g fill="#000" stroke="none"><circle cx="519" cy="96" r="17.575"/><circle cx="711" cy="94" r="17.575"/></g><use href="#sg" fill="none" stroke="#000" stroke-width="18.5"/></mask></defs><g id="sgo"><g mask="url(#so)"><g opacity=".4" filter="url(#sb)" transform="translate(7 11)"><g fill="#12453e" stroke="none"><circle cx="519" cy="96" r="16.15"/><circle cx="711" cy="94" r="16.15"/></g><use href="#sg" fill="none" stroke="#12453e" stroke-width="17"/></g></g><g opacity=".24"><g fill="#fff" stroke="none"><circle cx="519" cy="96" r="18.05"/><circle cx="711" cy="94" r="18.05"/></g><use href="#sg" fill="none" stroke="#fff" stroke-width="19"/></g><path mask="url(#sd)" fill="#1c5a52" fill-opacity=".3" d="M-20-20H780V400H-20z"/><path mask="url(#sm)" fill="url(#sl)" d="M-20-20H780V400H-20z"/></g></svg>
 </div></section>
 </main>
@@ -293,36 +233,30 @@ section{padding-block:clamp(48px,7vw,96px)}
  <a class="line" href="https://line.me/R/ti/p/@144oemxd">官方LINE</a>
 </div></div>
 
-<dialog class="zoom" id="zoom" aria-label="商品實拍大圖">
- <img id="zi" alt="">
- <button id="zx" aria-label="關閉"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
- <button id="zp" aria-label="上一張"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
- <button id="zn" aria-label="下一張"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
-</dialog>
-
 <script>
 {
 // 答案是 Gina 自己寫的（12/28），改字照她的原文。q 問題（手機吊牌的標題）、a 吊牌背面短句（電腦版）、h 第一句、p 說明（一句一行；* 開頭是小標；long＝字多，用小一號）
 const QA = [
- {q:'預購時間', a:'大約\n30天🩵', h:'預購都要30天🩵', p:[['依品牌出貨時間為主'],['偶爾有折扣季/品牌優惠活動','等待時間會延至五週'],['如果想確認商品進度','都可以直接在官方Line聯絡我們！']]},
- {q:'尺寸', a:'讓我們\n幫妳評估！', h:'常常煩惱應該拿什麼尺寸🤔', p:[['歐美尺寸/台灣尺寸怎麼分？','對商品尺寸有任何問題','不知道怎麼拿'],['只要提供以下資料⬇️','身高、體重','穿衣習慣（寬鬆/合身）','就可以讓我們幫妳評估！']]},
- {q:'如何下單', a:'下單\n步驟✨', h:'下單步驟✨', p:[['①提供商品連結/截圖🔗','②告訴我顏色/尺寸','③使用我們下單系統匯款下單','④填寫收件資料📃']]},
- {q:'如何付款', a:'尾數款項\n貨到付款', h:'所有商品都是使用<br>7-11賣貨便配送', p:[['匯款時會保留商品尾數','剩餘的尾數款項使用貨到付款'],['例：商品總金額$520','先匯款$500','貨到付款$20+$38（運費）']]},
- {q:'運費金額', a:'賣貨便\n運費$38', long:1, p:[['*▫️7-11賣貨便（貨到付款）','運費：$38','配送時間：兩天配達門市','➡️全年無休'],['*▫️7-11店到店（0元取貨）','運費：$60','配送時間：兩天配達門市','➡️全年無休'],['*▫️黑貓宅急便','運費：$130','配送時間：一天抵達取貨地址','➡️週日不配送']]},
- {q:'退換貨規定', a:'退貨/退款\n注意事項', long:1, p:[['*我們可接受的退換貨理由：','商品瑕疵、污損、尺寸/規格有誤'],['*我們拒絕退換貨的理由：','不想要了、尺寸不合、訂錯商品'],['*遇到瑕疵商品如何處理：','①聯絡我們，並提供「開箱影片」','②請選擇需要直接退款/重新補件','③請依我們的退貨方式','　將錯誤的包裹寄回'],['*退換貨商品的狀態：','①不拆吊牌，不下水','②不在原商品包裝上黏貼寄貨單寄回','　應另外使用其他包裝寄出','③連同商品的配件一併寄回','　（外盒/包裝袋）']]},
- {q:'商品缺貨處理', a:'我們都會\n全額退款', h:'有些熱門商品的尺寸跑非常快', p:[['常常會遇到客人','還沒付款就售完了🥲'],['如果有未購買到的情況','我們都會全額退款'],['也可以告訴我','希望更換成其他商品','讓我們重新幫妳訂購！']]},
- {q:'關於1mgigi', a:'我是Gigi', h:'我是Gigi', p:[['住在臺灣的美國代購🇺🇸','從選品、下單到出貨','都由我一人負責！','妳們的問題 我最清楚！'],['喜歡歐美品牌的姐妹們','一定要逛逛我的<a href="https://line.me/ti/g2/uQgJ7qLsZ0eRgwdKx79Gw8XtR6Tj3YewKnwPEQ?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">Line社群</a>','每天都會更新各種資訊❤️‍🔥']]},
- {q:'訂單進度', a:'隨時看到\n商品動態📦', h:'每筆訂單都會有一個訂單編號', p:[['只要點「查進度」填寫編號查詢','或打開原本填寫的下單連結','就可以隨時看到商品動態囉📦']], go:1}
+ {q:'預購時間', id:'time', a:'大約\n30天🩵', h:'預購都要30天🩵', p:[['依品牌出貨時間為主'],['偶爾有折扣季/品牌優惠活動','等待時間會延至五週'],['如果想確認商品進度','都可以直接在官方Line聯絡我們！']]},
+ {q:'尺寸', id:'size', a:'讓我們\n幫妳評估！', h:'常常煩惱應該拿什麼尺寸🤔', p:[['歐美尺寸/台灣尺寸怎麼分？','對商品尺寸有任何問題','不知道怎麼拿'],['只要提供以下資料⬇️','身高、體重','穿衣習慣（寬鬆/合身）','就可以讓我們幫妳評估！']]},
+ {q:'如何下單', id:'order', a:'下單\n步驟✨', long:1, p:[['*①提供商品連結/截圖🔗','*②告訴我顏色/尺寸','我們收到訊息後會報價給您'],['*③使用我們下單系統匯款下單','我們會傳送專屬的訂單連結','請核對商品資訊和金額','匯款後上傳匯款截圖或明細'],['*④填寫收件資料📃']]},
+ {q:'如何付款', id:'pay', a:'尾數款項\n貨到付款', h:'所有商品都是使用<br>7-11賣貨便配送', p:[['匯款時會保留商品尾數','剩餘的尾數款項使用貨到付款'],['例：商品總金額$520','先匯款$500','貨到付款$20+$38（運費）']]},
+ {q:'運費金額', id:'ship', a:'賣貨便\n運費$38', long:1, p:[['*▫️7-11賣貨便（貨到付款）','運費：$38','配送時間：兩天配達門市','➡️全年無休'],['*▫️7-11店到店（0元取貨）','運費：$60','配送時間：兩天配達門市','➡️全年無休'],['*▫️黑貓宅急便','運費：$130','配送時間：一天抵達取貨地址','➡️週日不配送']]},
+ {q:'退換貨規定', id:'return', a:'退貨/退款\n注意事項', long:1, p:[['*我們可接受的退換貨理由：','商品瑕疵、污損、尺寸/規格有誤'],['*我們拒絕退換貨的理由：','不想要了、尺寸不合、訂錯商品'],['*遇到瑕疵商品如何處理：','①聯絡我們，並提供「開箱影片」','②請選擇需要直接退款/重新補件','③請依我們的退貨方式','　將錯誤的包裹寄回'],['*退換貨商品的狀態：','①不拆吊牌，不下水','②不在原商品包裝上黏貼寄貨單寄回','　應另外使用其他包裝寄出','③連同商品的配件一併寄回','　（外盒/包裝袋）']]},
+ {q:'商品缺貨處理', id:'stock', a:'我們都會\n全額退款', h:'有些熱門商品的尺寸跑非常快', p:[['常常會遇到客人','還沒付款就售完了🥲'],['如果有未購買到的情況','我們都會全額退款'],['也可以告訴我','希望更換成其他商品','讓我們重新幫妳訂購！']]}
 ];
 const $ = id => document.getElementById(id), N = QA.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = matchMedia('(max-width:899px)');
 const mod = (n, m) => ((n % m) + m) % m;
 let cur = -1, blurT = 0;
+// 主頁可以直接連到某一題：/faq/#size
+const asked = () => Math.max(0, QA.findIndex(x => '#' + x.id === location.hash));
+addEventListener('hashchange', () => choose(asked()));
 
 $('list').innerHTML = QA.map((x, i) => `<button data-i="${i}" aria-pressed="false">${x.q}</button>`).join('');
 const btns = [...$('list').children];
 const focusOn = i => { $('list').classList.toggle('focus', i >= 0); btns.forEach((b, k) => b.classList.toggle('on', k === i)); };
 
-const answer = x => { $('ans').classList.toggle('long', !!x.long); $('ans').innerHTML = (x.h ? `<h2>${x.h}</h2>` : '') + x.p.map(g => `<p>${g.map(t => t[0] === '*' ? `<strong>${t.slice(1)}</strong>` : t).join('<br>')}</p>`).join('') + (x.go ? '<a class="line" href="../track/">查進度</a>' : ''); fit(); };
+const answer = x => { $('ans').classList.toggle('long', !!x.long); $('ans').innerHTML = (x.h ? `<h2>${x.h}</h2>` : '') + x.p.map(g => `<p>${g.map(t => t[0] === '*' ? `<strong>${t.slice(1)}</strong>` : t).join('<br>')}</p>`).join(''); fit(); };
 // 手機的吊牌：字多的那幾題，吊牌跟著變高
 function fit() { const h = $('hang'); h.style.removeProperty('--H'); if (!mob.matches || !$('ans').offsetHeight) return; const k = $('back'), c = getComputedStyle(k), n = parseFloat(c.paddingTop) + $('ans').offsetHeight + parseFloat(c.paddingBottom); if (n > k.offsetHeight) h.style.setProperty('--H', Math.ceil(n) + 'px'); }
 addEventListener('resize', fit);
@@ -405,83 +339,9 @@ function place() {
 }
 mob.addEventListener('change', () => { place(); setBack(QA[Math.max(cur, 0)]); answer(QA[Math.max(cur, 0)]); to = 180; a = 180; run(); });
 place();
-if (mob.matches && !calm) { a = -70; to = 0; setTimeout(() => { if (cur < 0) pick(0); }, 1300); }   // 先看到 logo，再翻到第一題
-else { setBack(QA[0]); pick(0, mob.matches); }
+if (mob.matches && !calm) { a = -70; to = 0; setTimeout(() => { if (cur < 0) pick(asked()); }, asked() ? 500 : 1300); }   // 先看到 logo，再翻到第一題
+else { setBack(QA[asked()]); pick(asked(), mob.matches); }
 paint(); run();
-
-// 實拍照：[編號, 品牌, 小圖寬度（高度都當 560）, 照片說明]。每次打開順序都不一樣，同品牌盡量不排在一起
-const PH = [['01','rhode',370,'rhode 唇彩四色和包裝'],['02','rhode',584,'手拿 rhode 唇彩四色'],['03','vs',315,'維密粉色水鑽肩帶內衣'],['04','vs',533,'維密粉色緞面短袖睡衣'],['05','owala',506,'owala 粉紫色吸管杯'],['06','hco',405,'Hollister 麻花針織衫三色'],['07','rhode',477,'rhode 灰色泡泡包'],['08','rhode',420,'rhode 橘色禮盒開箱'],['10','subdued',477,'Subdued 翅膀牛仔褲'],['11','hco',478,'Hollister 蕾絲背心兩色'],['12','hco',420,'Hollister 背心、上衣和格紋褲'],['13','subdued',420,'Subdued 紫色亮片翅膀背心'],['14','vs',420,'維密粉色水鑽內衣'],['15','rhode',560,'rhode 整批到貨'],['16','rhode',880,'rhode 提亮乳兩色'],['17','vs',457,'維密水鑽肩帶近拍'],['18','vs',447,'維密黑色水鑽肩帶內衣'],['19','subdued',560,'Subdued 亮片翅膀上衣和牛仔褲'],['20','rhode',477,'rhode 灰色禮盒開箱'],['21','rhode',576,'推車上滿滿的 rhode']];
-const clash = o => { const h = Math.ceil(o.length / 2), rows = [o.slice(0, h), o.slice(h)]; return rows.reduce((n, r) => n + r.filter((x, i) => x[1] === r[(i + 1) % r.length][1]).length, 0); };
-let best = PH, bad = clash(PH);
-for (let k = 0; k < 400 && bad; k++) { const o = PH.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), c = clash(o); if (c < bad || !k) { best = o; bad = c; } }
-const half = Math.ceil(best.length / 2);
-const rows = [...document.querySelectorAll('.row')].map((el, r) => {
-  const set = best.slice(r * half, (r + 1) * half), box = el.firstElementChild;
-  box.innerHTML = [0, 1].map(c => set.map((x, i) => `<button data-i="${r * half + i}" style="--r:${x[2] / 560}"${c ? ' aria-hidden="true" tabindex="-1"' : ''}><img data-src="p/t${x[0]}.webp" alt="${x[3]}"></button>`).join('')).join('');
-  return {el, box, n:set.length, x:0, w:1, v:0, dir:r ? 1 : -1, d:null, hover:false, moved:false};
-});
-let wallOn = false, wr = 0, wl = 0;
-const measure = () => rows.forEach(R => { const k = R.box.children, w = k[R.n].offsetLeft - k[0].offsetLeft; R.x = R.x / R.w * w; R.w = w; });
-const put = R => { R.box.style.transform = `translate3d(${-mod(R.x, R.w)}px,0,0)`; };
-function flow(t) {
-  wr = 0; const d = Math.min(50, t - wl || 16) / 1000; wl = t;
-  for (const R of rows) { if (R.d) continue; R.v *= Math.exp(-3 * d); R.x += (R.v - (calm || R.hover ? 0 : R.dir * 20)) * d; put(R); }
-  if (wallOn && !$('zoom').open) wake();
-}
-const wake = () => { if (!wr) wr = requestAnimationFrame(flow); };
-new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); document.querySelectorAll('.row img').forEach(m => { m.onload = () => m.classList.add('ok'); m.src = m.dataset.src; }); }, {rootMargin:'900px'}).observe($('wall'));
-new IntersectionObserver(e => { wallOn = e[0].isIntersecting; if (wallOn) { wl = performance.now(); wake(); } }).observe($('wall'));
-new ResizeObserver(() => { measure(); rows.forEach(put); }).observe($('wall'));
-measure();
-rows.forEach(R => {
-  const el = R.el;
-  el.addEventListener('pointerdown', e => { if (e.button) return; R.d = {x:e.clientX, s:R.x, t:e.timeStamp, px:e.clientX}; R.moved = false; R.v = 0; });
-  el.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !R.d) { R.hover = true; return; } const d = R.d; if (!d) return; const dx = e.clientX - d.x;
-    if (!R.moved && Math.abs(dx) > 6) { R.moved = true; el.setPointerCapture(e.pointerId); }
-    if (R.moved) { const dt = e.timeStamp - d.t; if (dt > 0) R.v = R.v * .5 - (e.clientX - d.px) / dt * 500; d.px = e.clientX; d.t = e.timeStamp; R.x = d.s - dx; put(R); } });
-  const up = e => { if (!R.d) return; if (e.timeStamp - R.d.t > 90) R.v = 0; R.v = Math.max(-1600, Math.min(1600, R.v)); R.d = null; wake(); };
-  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
-  el.addEventListener('pointerleave', e => { R.hover = false; if (!R.moved) up(e); });
-  el.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !(R.moved && e.detail)) open(+b.dataset.i, b); });
-  el.addEventListener('focusin', e => { if (!e.target.matches(':focus-visible')) return; el.scrollLeft = 0; R.hover = true; R.x = e.target.offsetLeft - R.box.offsetLeft - 20; put(R); });
-  el.addEventListener('focusout', () => { R.hover = false; });
-});
-
-// 點照片看大圖：左右滑換張，點旁邊或叉叉關掉
-let zi = 0, zd = null;
-function see(i) { zi = mod(i, best.length); const x = best[zi], m = $('zi'), k = zi, b = new Image(), big = `p/b${x[0]}.webp`; m.alt = x[3]; m.style.aspectRatio = x[2] + '/560'; m.style.width = `min(100vw - 24px, 1100px, (100dvh - 148px)*${x[2] / 560})`; m.src = `p/t${x[0]}.webp`; b.onload = () => { if (k === zi) m.src = big; }; b.src = big; }
-// 換張：舊的往旁邊退，新的從那個方向進來
-let old = null;
-const calmDown = () => { if (old) old.remove(); old = null; $('zi').getAnimations && $('zi').getAnimations().forEach(x => x.cancel()); };
-function turnTo(n) {
-  if (shutting) return; const m = $('zi'), d = n; if (calm || !m.animate) return see(zi + n);
-  calmDown(); const r = m.getBoundingClientRect(), g = old = m.cloneNode(); g.removeAttribute('id'); g.alt = ''; g.setAttribute('aria-hidden', 'true');
-  Object.assign(g.style, {position:'fixed', left:r.left + 'px', top:r.top + 'px', width:r.width + 'px', height:r.height + 'px', margin:0, pointerEvents:'none'}); m.after(g);
-  g.animate([{transform:'none', opacity:1}, {transform:`translateX(${-14 * d}%)`, opacity:0}], {duration:200, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards'}).onfinish = () => { g.remove(); if (old === g) old = null; };
-  see(zi + n); m.animate([{transform:`translateX(${22 * d}%)`, opacity:0}, {transform:'none', opacity:1}], {duration:340, easing:'cubic-bezier(.22,1,.36,1)'});
-}
-// 照片從牆上那個位置長大，關掉時縮回去；換過張就找牆上看得到的那一張，找不到就淡出
-let zb = null, shutting = false;
-const spot = () => [zb, ...document.querySelectorAll('.row button')].find(b => { if (!b || +b.dataset.i !== zi) return false; const r = b.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; });
-const grow = (from, back) => {
-  const a = from.getBoundingClientRect(), b = $('zi').getBoundingClientRect(), k = a.width / b.width, small = {transform:`translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${k})`, borderRadius:16 / k + 'px'}, big = {transform:'none', borderRadius:'16px'};
-  from.style.opacity = 0; const w = $('zi').animate(back ? [big, small] : [small, big], {duration:back ? 240 : 320, easing:'cubic-bezier(.2,.8,.2,1)', fill:back ? 'forwards' : 'none'}); w.finished.catch(() => 0).then(() => { from.style.opacity = ''; }); return w;
-};
-const dim = back => { const o = {duration:back ? 240 : 260, fill:back ? 'forwards' : 'none'}, f = [{backgroundColor:'#0b181600'}, {backgroundColor:'#0b1816'}], g = [{opacity:0}, {opacity:1}]; if (back) { f.reverse(); g.reverse(); } $('zoom').animate(f, o); $('zoom').querySelectorAll('button').forEach(b => b.animate(g, o)); };
-function open(i, b) { zb = b; see(i); $('zoom').showModal(); document.documentElement.style.overflow = 'hidden'; if (!calm) { dim(); if (b) grow(b); } }
-function shut() {
-  if (shutting || !$('zoom').open) return; if (calm) return $('zoom').close();
-  shutting = true; calmDown(); const b = spot(); dim(1); const w = b ? grow(b, 1) : $('zi').animate([{opacity:1}, {opacity:0}], {duration:200, fill:'forwards'});
-  const end = () => { if (!shutting) return; shutting = false; $('zoom').close(); [$('zoom'), ...$('zoom').querySelectorAll('*')].forEach(x => x.getAnimations().forEach(y => y.cancel())); };
-  w.onfinish = end; setTimeout(end, 400);
-}
-$('zoom').addEventListener('cancel', e => { e.preventDefault(); shut(); });
-$('zoom').addEventListener('close', () => { document.documentElement.style.overflow = ''; wl = performance.now(); wake(); });
-$('zx').onclick = shut;
-$('zp').onclick = () => turnTo(-1); $('zn').onclick = () => turnTo(1);
-$('zoom').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turnTo(-1); if (e.key === 'ArrowRight') turnTo(1); });
-$('zoom').addEventListener('pointerdown', e => { zd = e.target.closest('button') ? null : {x:e.clientX, y:e.clientY, t:e.target}; });
-$('zoom').addEventListener('pointerup', e => { if (!zd) return; const dx = e.clientX - zd.x, dy = e.clientY - zd.y, t = zd.t; zd = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) turnTo(dx < 0 ? 1 : -1); else if (dy > 80 || (t.id === 'zoom' && Math.abs(dx) < 8 && Math.abs(dy) < 8)) setTimeout(shut, 0); });
 
 // 看得到結尾那顆「加 LINE」（或已經捲過它）時，把下面那列收起來
 new IntersectionObserver(e => { const x = e[e.length - 1]; document.querySelector('.dock').classList.toggle('off', x.isIntersecting || x.boundingClientRect.top < 0); }, {rootMargin:'0px 0px -52px', threshold:[0, 1]}).observe(document.querySelector('.end .line'));
@@ -540,35 +400,8 @@ if (!calm) {
   }, {threshold:.45}).observe(document.querySelector('.sign'));
 }
 
-// 客人回饋：畫橫的珍珠鍊，卡片掛在上面，看到時和碰到時輕輕晃，晃完就停
-{
-const say = $('say'), cv = $('cord'), slips = [...say.querySelectorAll('.slip')], pearl = new Image();
-const S = slips.map(el => ({el, a:0, v:0}));
-let rafS = 0, ts = 0;
-function cord() {
-  if (!pearl.naturalWidth) return;
-  const box = say.getBoundingClientRect(), W = say.clientWidth, w3 = !mob.matches, k = .85, dpr = Math.min(3, devicePixelRatio || 1), g = say.querySelector('.slips').getBoundingClientRect().top - box.top;
-  const base = g + 6, sag = w3 ? 46 : 26, y = x => base + sag * (1 - (2 * x / W - 1) ** 2), H = Math.ceil(base + sag + 10);
-  cv.width = W * dpr; cv.height = H * dpr; cv.style.height = H + 'px';
-  const c = cv.getContext('2d'); c.scale(dpr, dpr);
-  const d = 9.4 * k, st = 8.5 * k; let x = -4;
-  while (x < W + 6) { c.drawImage(pearl, 141.2, 891.6, 37.6, 37.6, x - d / 2, y(x) - d / 2, d, d); const m = sag * 4 / W * (1 - 2 * x / W); x += st / Math.hypot(1, m); }
-  // 卡片掛的位置跟著珍珠鍊的弧度
-  slips.forEach((el, i) => { if (!w3 && i) { el.style.marginTop = ''; el.style.removeProperty('--l'); return; } const l = parseFloat(getComputedStyle(el).getPropertyValue('--l')) || 80; el.style.marginTop = Math.round(y(el.offsetLeft + el.offsetWidth / 2) - g - parseFloat(getComputedStyle(el.parentNode).paddingTop) - 22 + l) + 'px'; });
-}
-function swing(t) {
-  const dt = Math.min(.033, (t - ts) / 1000 || .016); ts = t; let go = false;
-  S.forEach(o => { o.v += (-30 * o.a - 1.5 * o.v) * dt; o.a += o.v * dt; if (Math.abs(o.a) < .02 && Math.abs(o.v) < .1) o.a = o.v = 0; else go = true; o.el.style.setProperty('--r', o.a.toFixed(3) + 'deg'); });
-  rafS = go ? requestAnimationFrame(swing) : 0;
-}
-const push = (o, v) => { if (calm) return; o.v = Math.max(-14, Math.min(14, o.v + v)); if (!rafS) { ts = performance.now(); rafS = requestAnimationFrame(swing); } };
-S.forEach((o, i) => {
-  o.el.addEventListener('pointerenter', e => push(o, e.offsetX < o.el.offsetWidth / 2 ? 9 : -9));
-  new IntersectionObserver((e, ob) => { if (e[0].isIntersecting) { ob.disconnect(); setTimeout(() => push(o, i % 2 ? -11 : 11), i * 90); } }, {threshold:.4}).observe(o.el);
-});
-pearl.onload = cord; pearl.src = 'chain-front.png'; new ResizeObserver(cord).observe(say);
-}
 }
 </script>
+<script src="/nav.js"></script>
 </body>
 </html>

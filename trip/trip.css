@@ -1,0 +1,37 @@
+/* 1mgigi 包裹旅程。全部包在 .trip 底下。上方讓出 --nav-h，下方讓出 --dock（預設 52px）＋安全區 */
+@font-face{font-family:Go;font-weight:600;font-display:swap;src:url(go-600.woff2) format("woff2")}
+@font-face{font-family:Go;font-weight:800;font-display:swap;src:url(go-800.woff2) format("woff2")}
+@font-face{font-family:Go;font-weight:900;font-display:swap;src:url(go-900.woff2) format("woff2")}
+.trip{position:relative;height:100vh;height:100svh;min-height:480px;padding:0;background:#86b8ab;color:#250c19;font-family:Go,"PingFang TC","Noto Sans TC",sans-serif;--b:calc(var(--dock,52px) + 10px + env(safe-area-inset-bottom,0px))}
+.trip .pin{position:relative;height:100%;overflow:hidden}
+.trip canvas,.trip .still{position:absolute;inset:0;width:100%;height:100%;display:block}.trip .still{object-fit:cover}.trip canvas{opacity:0;transition:opacity .5s;pointer-events:none}.trip canvas.on{opacity:1}
+.trip .roll{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}.trip .roll:active{cursor:grabbing}
+.trip .wrap{position:absolute;inset:0;z-index:3;pointer-events:none;max-width:1280px;margin:0 auto}.trip .wrap :is(a,button){pointer-events:auto}
+
+.trip .cap{position:absolute;left:24px;right:20px;top:calc(var(--nav-h,46px) + 26px + env(safe-area-inset-top,0px));opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .18s,transform .22s cubic-bezier(.7,0,.84,0),visibility 0s .22s}.trip .cap.gone{transform:translateY(-18px)}
+.trip .cap.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s .1s,transform .7s cubic-bezier(.22,1,.36,1) .1s,visibility 0s}
+.trip .cap :is(h1,h2){font-family:Go,"PingFang TC","Noto Sans TC",sans-serif;font-weight:900;font-size:clamp(29px,10vw,50px);line-height:1.24;letter-spacing:.045em;color:#fff8ee;isolation:isolate}
+.trip .cap span{display:inline-block;white-space:nowrap}
+.trip .cap :is(h1,h2) span{position:relative}.trip .cap :is(h1,h2) b{font-weight:inherit;color:#fff8f2;background:linear-gradient(#fffaf2 30%,#f6e3cb 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.trip .cap :is(h1,h2) span::before,.trip .cap :is(h1,h2) span::after{content:attr(data-t);position:absolute;inset:0;z-index:-1;-webkit-text-stroke:.105em #2a0d1b;color:#2a0d1b;stroke-linejoin:round;paint-order:stroke}.trip .cap :is(h1,h2) span::after{-webkit-text-stroke-color:#d8ab6b;color:#d8ab6b;translate:.03em .045em;z-index:-2;filter:drop-shadow(.018em .026em 0 #7a2f4c) drop-shadow(.018em .026em 0 #2a0d1b)}
+.trip .cap p{color:#1c0711;margin-top:12px;font-size:17px;font-weight:600;line-height:1.65;letter-spacing:.02em}
+
+
+.trip .beads{position:absolute;left:0;right:0;bottom:var(--b);display:flex;justify-content:center;transition:opacity .4s}.trip .first .beads{opacity:0;pointer-events:none}.trip .first .beads button{pointer-events:none}
+.trip .beads button{width:34px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.trip .beads button::before{content:"";width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0 22%,#fff3ec 40%,#efccd8 100%);box-shadow:0 0 0 1.6px #3b1328;transform:scale(.62);transition:transform .45s cubic-bezier(.34,1.56,.64,1),background .3s}
+.trip .beads button.on::before{transform:scale(1.12);background:radial-gradient(circle at 36% 30%,#f3c6cf 0 18%,#a8466a 36%)}
+.trip :is(a,button):focus-visible{outline:2px solid #3b1328;outline-offset:3px;border-radius:14px}
+.trip .hint{position:absolute;left:0;right:0;bottom:calc(var(--b) + 6px);text-align:center;opacity:0;transform:translateY(10px);transition:opacity .3s,transform .5s cubic-bezier(.22,1,.36,1)}.trip .first.ready .hint{opacity:1;transform:none;transition-duration:.7s}
+.trip .hint p{padding:5px 15px 5px 13px;border-radius:99px;background:#f8eadaeb;color:#250c19;box-shadow:0 0 0 1px #d8ab6b;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;line-height:1.5}.trip .hint span{white-space:nowrap}.trip .hint b{font-weight:600}.trip .hint .m{display:none}
+.trip .hint i{width:14px;height:14px;flex:none;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 0 22%,#fff3ec 40%,#efccd8 100%);box-shadow:0 0 0 1.6px #3b1328;animation:trip-up 1.7s cubic-bezier(.65,0,.35,1) infinite}@keyframes trip-up{0%,12%{transform:translateY(7px)}55%{transform:translateY(-8px)}100%{transform:translateY(7px)}}
+.trip .hint.again p{animation:trip-nod .9s cubic-bezier(.65,0,.35,1)}@keyframes trip-nod{40%{transform:translateY(-8px)}}
+@media(hover:hover) and (pointer:fine){.trip .hint .m{display:inline}.trip .hint .t{display:none}.trip .beads button:hover::before{transform:scale(1)}}
+@media(max-height:720px) and (max-width:899px){.trip .cap{top:calc(var(--nav-h,40px) + 14px + env(safe-area-inset-top,0px))}.trip .cap :is(h1,h2){font-size:clamp(27px,8.8vw,40px)}.trip .cap p{font-size:15px;margin-top:7px;line-height:1.55}.trip{--b:calc(var(--dock,52px) + 4px + env(safe-area-inset-bottom,0px))}}
+@media(min-aspect-ratio:19/20){
+.trip .cap{top:50%;left:24px;right:auto;max-width:46%;translate:0 calc(-58% + var(--nav-h,0px)/2)}.trip .cap :is(h1,h2){font-size:clamp(27px,4.1vw,68px)}.trip .cap p{font-size:clamp(15px,1.35vw,20px);margin-top:16px}
+.trip .hint{left:24px;right:auto;bottom:var(--b)}.trip{--b:calc(var(--dock,52px) + 26px + env(safe-area-inset-bottom,0px))}
+.trip .beads{left:auto;right:calc((min(100vw,1280px) - 100vw)/2 + 10px);top:50%;bottom:auto;translate:0 -50%;flex-direction:column}.trip .beads button{width:44px;height:30px}}
+@media(min-aspect-ratio:19/20) and (max-height:480px){.trip{min-height:320px;--b:calc(var(--dock,52px) + 6px)}.trip .cap{translate:0 -68%}.trip .cap p{margin-top:8px}.trip .beads button{height:26px}}
+@media(prefers-reduced-motion:reduce){.trip *{transition:none!important;animation:none!important}}
+.trip .pin .wrap{max-width:1280px;margin:0 auto;padding:0}.trip .cap :is(h1,h2,p),.trip .hint p{margin-bottom:0;max-width:none;text-indent:0}.trip .cap :is(h1,h2){margin:0;text-align:left;text-wrap:initial}.trip .hint p{margin:0}.trip button{appearance:none;-webkit-appearance:none}

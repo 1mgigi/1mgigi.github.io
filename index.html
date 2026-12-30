@@ -2,10 +2,20 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script>
+// 1mgigi.com/ 有兩種用途：網址帶訂單代號、#後面有東西、或 LINE 登入回來，就是下面這頁（填訂單資料），照舊。
+// 什麼都沒帶才是主頁：停掉這頁，換成 /home.html，網址還是 1mgigi.com/
+(function(){
+  if ((location.hash.length > 1 && location.hash !== '#_=_') || /[?&](o|code|state|error|access_token|liff[\w.]*)=/.test(location.search)) { var m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m); return; }
+  document.documentElement.style.background = '#c3e5e0'; document.write('<plaintext style="display:none">');   // 後面的內容當成看不見的文字，不會執行也不會畫（不能用 window.stop，之後會寫不進新內容）
+  fetch('/home.html').then(function(r){ if (!r.ok) throw 0; return r.text(); }).then(function(t){ document.open(); document.write(t); document.close(); }).catch(function(){ location.replace('/faq/'); });
+})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c9ebe7">
 <title>1mgigi 訂單確認</title>
-<meta name="robots" content="noindex">
+<meta property="og:title" content="1mgigi 美國代購">
+<meta property="og:image" content="https://1mgigi.com/share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero.jpg">
