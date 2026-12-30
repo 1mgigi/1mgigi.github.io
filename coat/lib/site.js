@@ -33,7 +33,7 @@ export async function start(makeCoat, url, thumb, shot) {
     } catch (e) { console.error(e); return still(); } if (bad) return still();
     st.x += (ph.x - st.x) * .05; tickers.forEach(f => f(y, t, dt));
     for (const [e, a, b, c, d] of caps) show(e, y < B.a - H || y > B.b + H ? 0 : band(s, a, b, c, d)); for (const [e, a, b, c, d] of ops) show(e, po > 8 ? 0 : band(po, a, b, c, d)); for (const [e, a, b, c, d] of cls) show(e, pc < -8 ? 0 : band(pc, a, b, c, d));
-    root.classList.toggle('flowing', y > A.b + h1 * .6 && y < C.a - 60); root.classList.toggle('late', po > .9); if (++n === 2) root.classList.add('live');
+    root.classList.toggle('flowing', y > A.b + h1 * .6 && y < C.a - 60); root.classList.toggle('late', po > .9); root.classList.toggle('shut', pc > .7); if (++n === 2) root.classList.add('live');
     if (n > 60) { acc += Math.min(real, 200); if (n % 40 === 0) { const m = acc / 40; acc = 0; M.ms = m; if (m > 40 && dpr > lo) { dpr = Math.max(lo, dpr * .85); redo = true; } else if (m > 90) { if (++slow > 3 && !Q.has('keep')) return still(); } else slow = 0; } }
     if (!document.hidden) raf = requestAnimationFrame(loop); }
   const M = window.__m = { get dpr() { return dpr; }, get y() { return y; }, get G() { return G; }, get how() { return !!how; }, ms: 0, jump(v) { scrollTo(0, v); y = ty = v; } }; M.how2 = () => how; M.tk = f => tickers.push(f); kick();
@@ -44,5 +44,5 @@ export async function start(makeCoat, url, thumb, shot) {
 async function lite(url, thumb, shot) {
   const $ = q => document.querySelector(q), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, S = $('#how'), st = $('#how>div'), caps = [...document.querySelectorAll('[data-s]')].map(e => [e, ...e.dataset.s.split(',').map(Number)]); let how = null, W = 0, H = 0, want = 1;
   const cl = x => Math.min(1, Math.max(0, x)), draw = t => { want = 0; const w = st.clientWidth, h = st.clientHeight; if (how && (w !== W || h !== H)) how.size(W = w, H = h); let s = cl((scrollY - S.offsetTop) / (S.offsetHeight - h)) * 5.8; if (calm) s = [.05, 1.6, 2.5, 3.8, 5.7][s < .9 ? 0 : s < 1.9 ? 1 : s < 2.9 ? 2 : s < 4.6 ? 3 : 4]; how?.frame(s, 0); for (const [e, a, b, c, d] of caps) { const o = Math.min(cl((s - a) / (b - a)), c > 90 ? 1 : cl(1 - (s - c) / (d - c))); e.style.setProperty('--o', o); e.style.opacity = o; e.style.visibility = o < .02 ? 'hidden' : 'visible'; } window.TICK?.(scrollY, 0); };
-  const ask = () => { if (!want) { want = 1; requestAnimationFrame(draw); } }; draw(0); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); try { how = await makeHow(st, url, thumb); } catch (e) { console.error(e); } want = 0; ask();
+  const ask = () => { if (!want) { want = 1; requestAnimationFrame(draw); } }; draw(0); addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); try { how = await makeHow(st, url, thumb, shot); } catch (e) { console.error(e); } want = 0; ask();
 }
