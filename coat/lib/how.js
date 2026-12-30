@@ -4,7 +4,7 @@ const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => 
 const C12 = Math.cos(12 * Math.PI / 180), S12 = Math.sin(12 * Math.PI / 180), S58 = Math.sin(58 * Math.PI / 180);
 // 每張圖的寬高（單位）和鏡頭看的點
 const I = { box: [3, 3.4], phone: [2.4, 3.3], card: [2, 4], wh: [4.6, 4], st: [4.5, 3.6], plane: [4.3, 5.6], us: [2.9, 2], tw: [1.4, 2.1], zip: [1.9, 8.2] };
-export const FILES = ['bx_0', 'bx_1', 'bx_2', 'bx_3', 'bx_4', 'bx_5', 'bx_6', 'bxn_0', 'bxt_0', 'zip_0', 'zip_1', 'zip_2', 'zip_3', 'zip_4', 'zip_5'];
+export const FILES = ['gx_0', 'gx_1', 'gx_2', 'gx_3', 'gx_4', 'gx_5', 'gx_6', 'gx_7', 'gx_8', 'gx_9', 'gx_10', 'gxn_0', 'gxt_0', 'zip_0', 'zip_1', 'zip_2', 'zip_3', 'zip_4', 'zip_5'];
 export async function makeHow(stage, url, thumbUrl, shotUrl) {
   const L = document.createElement('div'); L.className = 'how'; L.setAttribute('aria-hidden', 'true'); stage.prepend(L);
   const el = (n, cls = '') => { const i = new Image(); i.src = url(n); i.className = cls; i.alt = ''; i.draggable = false; L.append(i); return i; };
@@ -12,16 +12,16 @@ export async function makeHow(stage, url, thumbUrl, shotUrl) {
   // 由後往前
   const div = (h, cls = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = h; L.append(d); return d; };
   L.insertAdjacentHTML('beforeend', DEFS);
-  const zc = document.createElement('canvas'); L.append(zc); const us = div(USA, 'pt'), tw = div(TWN, 'pt'), phone = div(`<div class="ph"><div><img src="${shotUrl}" alt=""></div></div>`), whI = div(WH_IN), slotW = document.createElement('div'); L.append(slotW);
+  const zc = document.createElement('canvas'); L.append(zc); const us = div(USA, 'pt ' + (globalThis.MAPV || 'a')), tw = div(TWN, 'pt ' + (globalThis.MAPV || 'a')), phone = div(`<div class="ph"><div><img src="${shotUrl}" alt=""></div></div>`), whI = div(WH_IN), slotW = document.createElement('div'); L.append(slotW);
   const whF = div(WH), stI = div(ST_IN), stF = div(ST), dW = [...whF.querySelectorAll('.dr')], dS = [...stF.querySelectorAll('.dr')];
-  const box = grp(['bx_0', 'bx_1', 'bx_2', 'bx_3', 'bx_4', 'bx_5', 'bx_6', 'bxn_0']), th = el('th', 'th'), lip = el('bx_6', 'lip'); th.src = thumbUrl; box.append(th, lip);
+  const box = grp(['gx_0', 'gx_1', 'gx_2', 'gx_3', 'gx_4', 'gx_5', 'gx_6', 'gx_7', 'gx_8', 'gx_9', 'gx_10', 'gxn_0']), th = el('th', 'th'), lip = el('gx_10', 'lip'); th.src = thumbUrl; box.append(th, lip);
   // 訂單卡：珍珠鍊前後兩層，卡片夾在中間，洞是真的挖空的
   const card = div(`<i class="cb"></i><div class="tk"><div><b>商品資訊</b><img src="${thumbUrl}" alt=""><p><b>金額</b><span>NT$<i></i><i></i><i></i><i></i></span></p></div></div><i class="cf"></i><svg class="fr"><path/></svg>`, 'od'), fr = card.querySelector('.fr'), frp = fr.firstChild, tk = card.querySelector('.tk'), pic = card.querySelector('img'), amt = card.querySelector('p');
-  const plane = div(PLANE + TOW + `<img src="${url('bxt_0')}" alt="">`, 'pl'), tow = [plane.children[1], plane.children[2]], flash = document.createElement('i'); flash.className = 'fl'; L.append(flash);
+  const plane = div(PLANE + TOW + `<img src="${url('gxt_0')}" alt="">`, 'pl'), tow = [plane.children[1], plane.children[2]], flash = document.createElement('i'); flash.className = 'fl'; L.append(flash);
   const all = [...new Set([...L.querySelectorAll('img')])], zips = [0, 1, 2, 3, 4, 5].map(i => { const m = new Image(); m.src = url('zip_' + i); return m; });
   await Promise.all([...all, ...zips].map(m => m.decode().catch(() => { })));
   // 盒子前緣的形狀：截圖掉到這條線後面就看不到
-  { const A = -12 * Math.PI / 180, P = (x, y, z) => { const X = x * Math.cos(A) - y * Math.sin(A), Y = x * Math.sin(A) + y * Math.cos(A); return [(X / 3 + .5) * 100, (.5 - ((z - 1.15) * C12 + Y * S12) / 3.4) * 100]; }, a = P(-1.01, -.735, 1.08), b = P(1.01, -.735, 1.08), c = P(1.01, .735, 1.08); lip.style.clipPath = `polygon(${[[0, a[1]], a, b, c, [100, c[1]], [100, 100], [0, 100]].map(p => p.map(v => v.toFixed(2) + '%').join(' ')).join(',')})`; }
+  { const A = -12 * Math.PI / 180, P = (x, y, z) => { const X = x * Math.cos(A) - y * Math.sin(A), Y = x * Math.sin(A) + y * Math.cos(A); return [(X / 3 + .5) * 100, (.5 - ((z - 1.15) * C12 + Y * S12) / 3.4) * 100]; }, a = P(-.93, -.73, 1.08), b = P(.93, -.73, 1.08), c = P(1.0, .60, 1.08); lip.style.clipPath = `polygon(${[[0, a[1]], a, b, c, [100, c[1]], [100, 100], [0, 100]].map(p => p.map(v => v.toFixed(2) + '%').join(' ')).join(',')})`; }
   let fq = 0, W = 0, H = 0, wide = false, S = {}, dpr = 1, last = {};
   const px = (e, w, h, k) => { e.style.width = w * k + 'px'; e.style.height = h * k + 'px'; };
   function size(w, h) {
@@ -30,7 +30,7 @@ export async function makeHow(stage, url, thumbUrl, shotUrl) {
     const s = S = { cx, top, bot };
     // 1 手機和盒子
     if (wide) { s.k1 = Math.min(AW / 4.5, AH / 3.3); s.ph = [cx - 1.2 * s.k1, bot - .25 * s.k1]; s.b1 = [cx + .95 * s.k1, bot - .05 * s.k1]; }
-    else { s.k1 = Math.min(AW / 2.98, AH / 3.95); s.ph = [cx - .32 * s.k1, bot - 1.22 * s.k1]; s.b1 = [cx + .16 * s.k1, bot - .22 * s.k1]; }
+    else { s.k1 = Math.min(AW / 2.98, AH / 3.95); s.ph = [cx - .40 * s.k1, bot - 1.22 * s.k1]; s.b1 = [cx + .05 * s.k1, bot - .22 * s.k1]; }
     // 2 訂單卡
     s.k2 = Math.min(AW / (W < 365 ? 2.5 : 2.25), AH / (wide ? 3.0 : 3.05)); s.c2 = [cx + (wide ? 0 : W < 365 ? .42 : .2) * s.k2, top + (wide ? 1.18 : .98) * s.k2]; s.b2 = [cx - (wide ? .75 : .30) * s.k2, bot - .10 * s.k2]; s.bs2 = s.k2 * (wide ? .62 : .66);
     // 3 倉庫、5 門市
@@ -65,10 +65,10 @@ export async function makeHow(stage, url, thumbUrl, shotUrl) {
     if (d !== fq) { fq = d; frp.setAttribute('d', d); } vis(fr, o); vis(pic, .42 + .58 * ss(1.18, 1.28, s0)); vis(amt, .34 + .66 * ss(1.44, 1.54, s0));
   }
   function frame(s0, t, ey = 0, px0 = 0) {
-    const s = S; if (!W) return; const go1 = io((s0 - .80) / .36), go2 = io((s0 - 1.80) / .38), fly = cl((s0 - 2.86) / 1.80), go4 = mix(ss(0, 1, fly), fly, .45); const G = s.P2 * go1 + (s.P3 - s.P2) * go2 + s.F * go4, Y = p => p - G + ey; y0g = -G + ey;
+    const s = S; if (!W) return; const go1 = io((s0 - .84) / .34), go2 = io((s0 - 1.80) / .38), fly = cl((s0 - 2.86) / 1.80), go4 = mix(ss(0, 1, fly), fly, .45); const G = s.P2 * go1 + (s.P3 - s.P2) * go2 + s.F * go4, Y = p => p - G + ey; y0g = -G + ey;
     // 1 ------------------------------------------------ 手機
     const sway = Math.sin(t * .8) * .5; let y = Y(0); { const o = seen(y + H / 2, H / 2); vis(phone, o); if (o) put(phone, s.ph[0], y + s.ph[1] - 1.33 * s.k1, 1, 0); }
-    const pop = ss(.10, .17, s0), dr = io((s0 - .24) / .22), dn = cl((s0 - .43) / .10), lid = s0 < .06 ? 6 : Math.round(6 * (1 - ss(.55, .72, s0)));
+    const pop = ss(.10, .17, s0), dr = io((s0 - .24) / .22), dn = cl((s0 - .43) / .10), lid = Math.round(10 * (1 - cl((s0 - .54) / .26)));
     // 2 ------------------------------------------------ 訂單卡
     y = ey - H * 1.25 * (1 - eo((s0 - .84) / .42)) - H * 1.3 * go2; { const o = s0 > .84 && s0 < 2.3; vis(card, o); if (o) { const r = (Math.sin(t * 1.1) * .5 + (1 - eo((s0 - .84) / .5)) * 8 + go2 * -4); card.style.transform = `translate3d(${s.c2[0].toFixed(1)}px,${(y + s.c2[1]).toFixed(1)}px,0) rotate(${r.toFixed(2)}deg)`; look(s0); } }
     // 3 ------------------------------------------------ 倉庫
@@ -86,7 +86,7 @@ export async function makeHow(stage, url, thumbUrl, shotUrl) {
     else if (s0 < 4.44) B(0, 0, 1, 0, 0);
     else { const m = io((s0 - 4.50) / .46), kf = s.k5 * .66, k0 = s.kp * .60, gy = w5y + (wide ? .42 : .62) * s.k5, by = s.ys - 1.95 * s.kp + .49 * k0; B(s.cx, mix(by, gy, m) + Math.sin(t * 1.2) * 3 * (1 - m), mix(k0, kf, m), Math.sin(m * Math.PI) * 5, ss(.1, .7, free)); air = 1 - ss(.9, 1, m); }
     if (box.fr !== front) { box.fr = front; front ? L.insertBefore(box, card) : slotW.append(box); }
-    if (air > .02 && face === 0) face = 7; pick(box, face); const inBox = s0 > .10 && s0 < .56; vis(th, inBox ? 1 : 0); vis(lip, inBox && lid === 6 ? 1 : 0);
+    if (air > .02 && face === 0) face = 11; pick(box, face); const inBox = s0 > .10 && s0 < .56; vis(th, inBox ? 1 : 0); vis(lip, inBox && lid === 10 ? 1 : 0);
     if (inBox) { // 截圖：先縮成左下角那張小圖，再飛進盒子
       const q = 340 / 100, k = s.k1, bx = s.b1[0], by = s.b1[1] - up(1.15) * k, p0 = [s.ph[0] - .22 * k - bx, s.ph[1] - .78 * k - by], p1 = [-.06 * k, -(1.50 * C12 - up(1.15)) * k - .34 * k], p2 = [-.06 * k, .16 * k], ar = Math.sin(dr * Math.PI) * .55 * k; const X = mix(p0[0], p1[0], dr), Yy = mix(mix(p0[1], p1[1], dr) - ar, p2[1], dn * dn), sc = mix(1.55, 1, pop) * mix(1, .92, dr); th.style.width = .62 * k + 'px'; th.style.transform = `translate(-50%,-50%) translate3d(${X.toFixed(1)}px,${Yy.toFixed(1)}px,0) rotate(${(dr * 10 - dn * 6 + sway).toFixed(2)}deg) scale(${sc.toFixed(3)})`; th.style.opacity = ss(.10, .13, s0); }
     { const f = ss(.085, .11, s0) * (1 - ss(.12, .19, s0)); flash.style.opacity = f; flash.style.visibility = f > .01 ? 'visible' : 'hidden'; if (f > .01) { flash.style.width = 1.2 * s.k1 + 'px'; flash.style.height = 2.52 * s.k1 + 'px'; flash.style.transform = `translate(-50%,-50%) translate3d(${s.ph[0]}px,${Y(0) + s.ph[1] - 1.33 * s.k1}px,0)`; } }
