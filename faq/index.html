@@ -2,6 +2,10 @@
 <html lang="zh-Hant" data-look="mint">
 <head>
 <meta charset="utf-8">
+<script>
+// 查進度 2026-12-30 搬到 /track/。舊連結 /faq/#track 自動轉過去，後面帶的參數和訂單代號也一起帶
+(function(){function go(){var m=location.hash.match(/^#track(?:[\/?&=]?(.*))$/);if(!m)return;var s=location.search,r=m[1];if(/^\w+=/.test(r)){s+=(s?'&':'?')+r;r=''}location.replace('../track/'+s+(r?'#'+r:''))}go();addEventListener('hashchange',go)})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>1mgigi 常見問題</title>
 <meta name="description" content="1mgigi 美國代購：預購時間、尺寸、付款、運費、退換，還有訂單進度查詢。">
@@ -91,6 +95,8 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 .line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:var(--btn);color:var(--btnink);text-decoration:none;font-weight:600;border-radius:99px;white-space:nowrap}
 
 section{padding-block:clamp(48px,7vw,96px)}
+/* 開頭的緞面先變成單一薄荷綠，再慢慢淡到底色，跟結尾同一種接法 */
+.flow{position:relative;isolation:isolate}.flow::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;margin-left:-50vw;height:clamp(150px,16vw,250px);background:linear-gradient(#a9d6cf,#a9d6cfe0 22%,#a9d6cf80 50%,#a9d6cf1f 78%,#a9d6cf00);pointer-events:none}
 .steps{list-style:none;padding:0;margin-top:28px;border-bottom:1px solid var(--line)}
 .steps li{display:grid;grid-template-columns:1fr;gap:4px;padding:20px 0;border-top:1px solid var(--line)}
 .steps b{font-size:21px;font-weight:600;line-height:1.35}
@@ -123,61 +129,12 @@ section{padding-block:clamp(48px,7vw,96px)}
 .slip::after{background-image:url(chain-front.png)}
 .slip>div{position:relative;background:linear-gradient(160deg,#d8f1ed,#a9d9d2);border-radius:14px;padding:44px 10px 10px;display:flex;-webkit-mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px);mask:radial-gradient(circle at 50% 22px,#0000 7px,#000 7.6px)}
 .slip img{width:100%;height:auto;align-self:stretch;object-fit:contain;background:#fff;border-radius:8px;padding:8px 0}
-/* 查訂單進度 */
-/* 開頭的緞面先變成單一薄荷綠，再慢慢淡到底色，跟結尾同一種接法 */
-.track{padding-bottom:0;position:relative}.track>.wrap{position:relative;z-index:1}.track::before{content:"";position:absolute;inset:0 0 auto;height:clamp(150px,16vw,250px);background:linear-gradient(#a9d6cf,#a9d6cfe0 22%,#a9d6cf80 50%,#a9d6cf1f 78%,#a9d6cf00);pointer-events:none}
-.track .sub{margin-top:10px;color:var(--soft)}
-.track form{position:relative;margin-top:22px;max-width:430px}
-/* 查詢欄位：凹進去的一整顆，按鈕嵌在右邊，不要黑框 */
-.track input{display:block;width:100%;height:58px;border:0;border-radius:99px;-webkit-appearance:none;appearance:none;background:linear-gradient(180deg,#e4f4f1,#f7fdfb);box-shadow:inset 0 2px 5px #0b3a3433,inset 0 0 0 .5px #0b3a3426,0 1px 0 #ffffffcc;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em;padding:0 100px 0 24px}.track input:focus-visible{outline-offset:2px;border-radius:99px}
-.track input::placeholder{color:#4b6b65;letter-spacing:.04em}
-.track form button{position:absolute;right:6px;top:6px;height:46px;padding:0 22px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:500}
-.res{display:grid;gap:12px;margin-top:20px;max-width:520px;align-content:start}.res:empty{display:none}
-.pg{background:linear-gradient(160deg,#eaf8f5,#c9ebe5);border-radius:16px;padding:20px}
-.pg h3{font-family:var(--tf);font-weight:600;font-size:23px;line-height:1.35;text-wrap:balance}.pg .st .line{margin-top:10px;min-height:44px}
-.pg .st{color:var(--soft);margin-top:4px}
-.pg ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px}
-.pg ol li{position:relative;text-align:center;font-size:12.5px;line-height:1.4;letter-spacing:0;color:var(--soft);padding-top:24px;white-space:nowrap}
-.pg ol li::before{content:"";position:absolute;z-index:1;top:3px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#e4f5f2;border:1.5px solid var(--edge)}
-.pg ol li+li::after{content:"";position:absolute;top:8px;right:50%;width:100%;height:2px;background:#8fc3bb}
-.pg ol li.ok::before{background:var(--ink);border-color:var(--ink)}.pg ol li.ok+li.ok::after{background:var(--ink)}
-.pg ol li.now{color:var(--ink);font-weight:700}.pg ol li.now::before{box-shadow:0 0 0 5px #0f211e26}
-.pg ul{list-style:none;padding:0;margin:18px 0 -10px;border-top:1px solid var(--line)}
-.pg ul li{padding:10px 0;line-height:1.45}.pg ul li+li{border-top:1px solid var(--line)}
-.pg ul b{display:block;font-weight:600;letter-spacing:0}.pg ul span{display:block;font-size:14px;color:var(--soft)}
-/* 回台灣路上（沒有的話就是已下單）那張卡放飛行地球，玻璃蓋在地球下半 */
-.pg .gb{position:relative;height:246px;margin:-14px -10px 0}.pg .gb+.gl{position:relative;margin-top:-52px;background:#f6fcfba6}
-/* 查到時：線從第一站跑到現在那一站，停下來亮一圈。pre 是還沒跑、run 是在跑 */
-.pg ol.pre .ok::before,.pg ol.pre .ok+.ok::after,.pg ol.run .ok::before,.pg ol.run .ok+.ok::after{animation:.01s both paused pgd}.pg ol.pre .ok+.ok::after,.pg ol.run .ok+.ok::after{animation-name:pgl;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 100% no-repeat #8fc3bb}
-.pg ol.run .ok::before{animation:pgd .25s calc(var(--i)*.55s) both}.pg ol.run .ok+.ok::after{animation:pgl .5s calc(var(--i)*.55s - .45s) both ease-in-out}
-.pg ol.pre .now::before{box-shadow:none}.pg ol.run .now::before{animation:pgd .25s calc(var(--i)*.55s) both,pgr .7s calc(var(--i)*.55s + .1s) both ease-out}
-/* 查詢中：緞面光慢慢掃過去 */
-.pg.wt{position:relative;overflow:hidden}.pg.wt::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 28%,#ffffffb3 50%,#fff0 72%);transform:translateX(-100%);animation:wt 1.8s ease-in-out infinite}@keyframes wt{to{transform:translateX(100%)}}
-@keyframes pgd{from{background:#e4f5f2;border-color:var(--edge)}}@keyframes pgl{from{background-size:0 100%}}@keyframes pgr{from{box-shadow:0 0 0 0 #0f211e80}45%{box-shadow:0 0 0 11px #0f211e1f}to{box-shadow:0 0 0 5px #0f211e26}}
-.pg .gb.tw{height:360px;margin:-22px -10px 0}
-.pg.off{background:#ffffff59}
-/* 有查到的：上半是景色，下半是玻璃。景色跟著狀態走：已下單是安靜的緞面、路上有雲飄過、已寄出雲散開變亮 */
-.pg.sky{position:relative;overflow:hidden;isolation:isolate;padding:22px 10px 10px;background:#a9d7d0;color:var(--ink)}
-.pg.sky h3,.pg.sky .st{margin-inline:12px}.pg.sky h3{font-size:26px}.pg.sky .st{color:var(--ink)}
-.pg .bg{position:absolute;inset:0;z-index:-1;pointer-events:none}.pg .bg::before{content:"";position:absolute;inset:-12%;background:var(--img) 50% 22%/cover;animation:sk 16s ease-in-out infinite alternate}
-.pg .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 88% 0,#fffef4 0,#f4fbf2cc 26%,#e3f5ef66 55%,#e3f5ef00 80%);opacity:0}
-.pg.s4 .bg::after{opacity:1;animation:sl 1.6s .5s both ease-out}
-.pg .bg i{position:absolute;width:260px;height:96px;background:radial-gradient(closest-side,#fff 30%,#fff0) 0 34px/130px 62px,radial-gradient(closest-side,#fff 34%,#fff0) 56px 0/120px 92px,radial-gradient(closest-side,#fff 30%,#fff0) 118px 24px/142px 70px;background-repeat:no-repeat;opacity:.72}
-.pg .bg i:nth-child(1){top:2px;left:44%;animation:cl 26s linear infinite}.pg .bg i:nth-child(2){top:58px;left:-8%;opacity:.5;animation:cl 38s linear infinite}.pg .bg i:nth-child(3){top:34%;left:62%;opacity:.45;animation:cl 32s linear infinite}
-.pg.s4 .bg i:nth-child(1){left:auto;right:-150px;opacity:.6;animation:cr 1.8s .2s both ease-out}.pg.s4 .bg i:nth-child(2){left:-170px;opacity:.6;animation:cb 1.8s .2s both ease-out}
-.pg .gl{margin-top:20px;border-radius:12px;padding:2px 14px 4px;background:#f6fcfb8c;box-shadow:inset 0 0 0 1px #ffffff80,inset 0 1px 0 #fff;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
-.pg .gl ol{margin-top:16px}.pg .gl ul{margin-bottom:0}.pg .gl li,.pg .gl ul span{color:var(--ink)}.pg .gl ul:first-child{margin-top:0;border-top:0}
-.pg.still .bg *,.pg.still .bg::before,.pg.still .bg::after{animation-play-state:paused!important}
-@keyframes sk{to{transform:translate(3%,-4%) rotate(3deg) scale(1.06)}}@keyframes cl{0%{transform:translateX(0)}50%{transform:translateX(-70px)}to{transform:translateX(0)}}
-@keyframes cr{from{transform:translateX(-190px);opacity:.85}}@keyframes cb{from{transform:translateX(190px);opacity:.85}}@keyframes sl{from{opacity:0}}
-@media(prefers-reduced-motion:reduce){.pg .bg *,.pg .bg::before,.pg .bg::after{animation:none!important}}
-.res .at{font-size:13px;color:var(--soft)}
 .end{position:relative;background:var(--bg) var(--img) 50% 85%/cover}
 .end{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* 結尾的大 logo：手機在按鈕下面，電腦在右邊；捲到結尾時下面那列收起來，畫面上只留一顆「加 LINE」 */
 .sign{display:block;width:min(100%,400px);height:auto;margin:52px auto 0;overflow:visible}
 .dock{transition:transform .32s cubic-bezier(.22,1,.36,1),visibility .32s}
-.line,.track form button{transition:transform .3s cubic-bezier(.22,1,.36,1)}.line:active,.track form button:active{transform:scale(.97);transition-duration:.12s}.dock.off{transform:translateY(100%);visibility:hidden}
+.line{transition:transform .3s cubic-bezier(.22,1,.36,1)}.line:active{transform:scale(.97);transition-duration:.12s}.dock.off{transform:translateY(100%);visibility:hidden}
 .end h2{margin-bottom:22px}
 .club{margin-top:30px}.club p{line-height:1.65}.line.sub2{margin-top:14px;background:#ffffff80;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(min-width:700px){
@@ -188,7 +145,6 @@ section{padding-block:clamp(48px,7vw,96px)}
  .flow{padding-bottom:0}.flow+.wall{padding-top:64px}
  .end .wrap{position:relative}.sign{position:absolute;right:20px;top:50%;width:min(40vw,520px);margin:0;transform:translateY(-50%)}
  .slips{--l:74px;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;padding-top:104px}
- .track .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:start}.track .res{margin-top:0;max-width:none}
  .top{align-items:center;padding-top:0}.top span{display:inline}
  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:5vw;align-items:center;min-height:min(820px,calc(100svh - 172px));padding-bottom:56px}
  .hang{--k:1.3;--hy:34px;--hr:9px;--R:23px;height:min(67svh,600px);align-self:start}
@@ -225,22 +181,19 @@ section{padding-block:clamp(48px,7vw,96px)}
  .back{padding:88px 15px 15px}.ans h2{font-size:21px;margin-bottom:5px}.ans p{font-size:15px;line-height:1.5}.ans p+p{margin-top:4px}
  .list button{font-size:18px;min-height:40px}.list{column-gap:10px}
 }
-@media(prefers-reduced-motion:reduce){.dock,.list button,.line,.track form button{transition:none}.line:active,.track form button:active{transform:none}.pg.wt::after{display:none}}
+@media(prefers-reduced-motion:reduce){.dock,.list button,.line{transition:none}.line:active{transform:none}}
 /* ===== 2026-12-30 質感細節：影子分手機和電腦兩組，電腦淡 ===== */
 :root{--sh:0 1px 1px -.5px rgba(11,58,52,.12),0 2px 4px -1px rgba(11,58,52,.1),0 5px 10px -3px rgba(11,58,52,.11),0 12px 22px -8px rgba(11,58,52,.14),0 24px 40px -16px rgba(11,58,52,.16);--shb:inset 0 1px 0 #ffffff33,0 1px 2px rgba(15,33,30,.22),0 4px 8px -2px rgba(15,33,30,.2),0 12px 20px -8px rgba(15,33,30,.3);
  --pearl:url(chain-front.png) -63.8px -403px/144.6px auto no-repeat}
 @media(min-width:900px){:root{--sh:0 1px 1px -.5px rgba(11,58,52,.07),0 2px 4px -1px rgba(11,58,52,.06),0 5px 10px -3px rgba(11,58,52,.06),0 12px 20px -10px rgba(11,58,52,.08);--shb:inset 0 1px 0 #ffffff2b,0 1px 2px rgba(15,33,30,.14),0 3px 6px -2px rgba(15,33,30,.12),0 8px 14px -8px rgba(15,33,30,.18)}}
 /* 黑色按鈕：上緣一道細光、下面有影子，按下去影子收起來 */
-.line,.track form button{box-shadow:var(--shb)}.line,.track form button{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
-.line:active,.track form button:active{box-shadow:inset 0 1px 0 #ffffff1f,0 1px 2px rgba(15,33,30,.25)}
+.line{box-shadow:var(--shb)}.line{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.line:active{box-shadow:inset 0 1px 0 #ffffff1f,0 1px 2px rgba(15,33,30,.25)}
 .line.sub2{background:linear-gradient(180deg,#ffffffeb,#e3f4f1d9);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px #7fb5ad4d,var(--sh)}
 .line.sub2:active{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(11,58,52,.2)}
 /* 選問題：底線從左邊畫過去 */
 .list button{background:linear-gradient(currentColor,currentColor) 4px calc(50% + .98em)/0 1.5px no-repeat;transition:filter .3s,opacity .3s,background-size .42s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
 .list button[aria-pressed=true]{text-decoration:none;background-size:calc(100% - 8px) 1.5px}.list button:active{transform:scale(.95);transition-duration:.3s,.3s,.42s,.1s}
-/* 進度卡 */
-.res>.pg{box-shadow:inset 0 1px 0 #ffffffb3,var(--sh);transition:box-shadow .35s;border-radius:20px}.res.op>.pg{box-shadow:inset 0 1px 0 #ffffffb3}.res>.pg.off{background:#d9f0ec}
-.pg.sky .gl{border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff80,inset 0 1px 0 #fff,0 6px 14px -6px rgba(11,58,52,.22)}
 /* 流程：圓圈換成珍珠，線換成一串小珍珠，跟吊牌、回饋同一條鍊子 */
 .steps li::before{background:var(--pearl);border:0;border-radius:50%;width:17px;height:17px;filter:drop-shadow(0 1.5px 2px rgba(11,58,52,.4))}
 /* 實拍：照片像一張張放在桌上 */
@@ -262,13 +215,13 @@ section{padding-block:clamp(48px,7vw,96px)}
  .slip{filter:drop-shadow(0 1px 1px rgba(11,58,52,.1)) drop-shadow(0 8px 10px rgba(11,58,52,.12))}
  .steps li{position:relative;padding-left:34px}.steps li::before{content:"";position:absolute;left:2px;top:26px}
 }
-@media(hover:hover){.row button:hover{transform:translateY(-4px)}.row button:active{transform:scale(.98)}.line:hover,.track form button:hover{transform:translateY(-1px)}.line:active,.track form button:active{transform:scale(.97)}.zoom button:hover{background:#ffffff26}}
-@supports (corner-shape:squircle){.res>.pg,.slip>div{corner-shape:squircle;border-radius:32px}.pg.sky .gl,.slip img{corner-shape:squircle;border-radius:22px}.row button{corner-shape:squircle;border-radius:26px}}
-@media(prefers-reduced-motion:reduce){.line,.track form button,.list button,.row button,.zoom button,.res>.pg{transition:none}.row button:hover,.row button:active,.line:hover,.track form button:hover,.list button:active{transform:none}}
+@media(hover:hover){.row button:hover{transform:translateY(-4px)}.row button:active{transform:scale(.98)}.line:hover{transform:translateY(-1px)}.line:active{transform:scale(.97)}.zoom button:hover{background:#ffffff26}}
+@supports (corner-shape:squircle){.slip>div{corner-shape:squircle;border-radius:32px}.slip img{corner-shape:squircle;border-radius:22px}.row button{corner-shape:squircle;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){.line,.list button,.row button,.zoom button{transition:none}.row button:hover,.row button:active,.line:hover,.list button:active{transform:none}}
 /* 電腦版的背景是細緞：一張大圖加一塊無縫的絲線細紋，手機維持原本的 mint.jpg。網址從根目錄寫，這段搬到別頁也能用 */
 @media(min-width:900px){
- .stage,.end,.pg .bg::before{background-image:url(/faq/weave.webp),url(/faq/satin.webp);background-blend-mode:overlay,normal;background-repeat:repeat,no-repeat;background-size:256px,cover;background-position:0 0,50% 30%}
- .end{background-position:0 0,50% 85%}.pg .bg::before{background-image:url(/faq/weave.webp),url(/faq/satin-card.webp)}
+ .stage,.end{background-image:url(/faq/weave.webp),url(/faq/satin.webp);background-blend-mode:overlay,normal;background-repeat:repeat,no-repeat;background-size:256px,cover;background-position:0 0,50% 30%}
+ .end{background-position:0 0,50% 85%}
 }
 </style>
 </head>
@@ -301,14 +254,6 @@ section{padding-block:clamp(48px,7vw,96px)}
  </div>
 </div></div>
 
-<section class="track" id="track"><div class="wrap">
- <div>
-  <h2>我的訂單進度</h2>
-  <p class="sub">下單過的訂單都可以查唷～<br>輸入訂單留的手機號碼，或連結裡的「訂單代號」</p>
-  <form id="tf" novalidate><input id="ti" aria-label="手機號碼或訂單編號，也可以貼上訂單連結" placeholder="手機號碼或訂單編號" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查詢</button></form>
- </div>
- <div class="res" id="res" aria-live="polite"></div>
-</div></section>
 <section class="wrap flow">
  <h2>從傳圖到取貨</h2>
  <ol class="steps">
@@ -367,7 +312,7 @@ const QA = [
  {q:'退換貨規定', a:'退貨/退款\n注意事項', long:1, p:[['*我們可接受的退換貨理由：','商品瑕疵、污損、尺寸/規格有誤'],['*我們拒絕退換貨的理由：','不想要了、尺寸不合、訂錯商品'],['*遇到瑕疵商品如何處理：','①聯絡我們，並提供「開箱影片」','②請選擇需要直接退款/重新補件','③請依我們的退貨方式','　將錯誤的包裹寄回'],['*退換貨商品的狀態：','①不拆吊牌，不下水','②不在原商品包裝上黏貼寄貨單寄回','　應另外使用其他包裝寄出','③連同商品的配件一併寄回','　（外盒/包裝袋）']]},
  {q:'商品缺貨處理', a:'我們都會\n全額退款', h:'有些熱門商品的尺寸跑非常快', p:[['常常會遇到客人','還沒付款就售完了🥲'],['如果有未購買到的情況','我們都會全額退款'],['也可以告訴我','希望更換成其他商品','讓我們重新幫妳訂購！']]},
  {q:'關於1mgigi', a:'我是Gigi', h:'我是Gigi', p:[['住在臺灣的美國代購🇺🇸','從選品、下單到出貨','都由我一人負責！','妳們的問題 我最清楚！'],['喜歡歐美品牌的姐妹們','一定要逛逛我的<a href="https://line.me/ti/g2/uQgJ7qLsZ0eRgwdKx79Gw8XtR6Tj3YewKnwPEQ?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">Line社群</a>','每天都會更新各種資訊❤️‍🔥']]},
- {q:'訂單進度', a:'隨時看到\n商品動態📦', h:'每筆訂單都會有一個訂單編號', p:[['只要往下滑填寫編號查詢','或打開原本填寫的下單連結','就可以隨時看到商品動態囉📦']], go:1}
+ {q:'訂單進度', a:'隨時看到\n商品動態📦', h:'每筆訂單都會有一個訂單編號', p:[['只要點「查進度」填寫編號查詢','或打開原本填寫的下單連結','就可以隨時看到商品動態囉📦']], go:1}
 ];
 const $ = id => document.getElementById(id), N = QA.length, calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = matchMedia('(max-width:899px)');
 const mod = (n, m) => ((n % m) + m) % m;
@@ -377,7 +322,7 @@ $('list').innerHTML = QA.map((x, i) => `<button data-i="${i}" aria-pressed="fals
 const btns = [...$('list').children];
 const focusOn = i => { $('list').classList.toggle('focus', i >= 0); btns.forEach((b, k) => b.classList.toggle('on', k === i)); };
 
-const answer = x => { $('ans').classList.toggle('long', !!x.long); $('ans').innerHTML = (x.h ? `<h2>${x.h}</h2>` : '') + x.p.map(g => `<p>${g.map(t => t[0] === '*' ? `<strong>${t.slice(1)}</strong>` : t).join('<br>')}</p>`).join('') + (x.go ? '<a class="line" href="#track">查進度</a>' : ''); fit(); };
+const answer = x => { $('ans').classList.toggle('long', !!x.long); $('ans').innerHTML = (x.h ? `<h2>${x.h}</h2>` : '') + x.p.map(g => `<p>${g.map(t => t[0] === '*' ? `<strong>${t.slice(1)}</strong>` : t).join('<br>')}</p>`).join('') + (x.go ? '<a class="line" href="../track/">查進度</a>' : ''); fit(); };
 // 手機的吊牌：字多的那幾題，吊牌跟著變高
 function fit() { const h = $('hang'); h.style.removeProperty('--H'); if (!mob.matches || !$('ans').offsetHeight) return; const k = $('back'), c = getComputedStyle(k), n = parseFloat(c.paddingTop) + $('ans').offsetHeight + parseFloat(c.paddingBottom); if (n > k.offsetHeight) h.style.setProperty('--H', Math.ceil(n) + 'px'); }
 addEventListener('resize', fit);
@@ -424,7 +369,6 @@ const hang = $('hang');
 // 手機的連結印在會轉的吊牌上，瀏覽器有時判斷不到點了誰，所以自己看手指是不是落在字上
 const linkAt = e => { const l = mob.matches && Math.cos(a * Math.PI / 180) < -.5 && $('ans').querySelector('a'); if (!l) return null; const r = l.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom ? l : null; };
 hang.addEventListener('click', e => { const l = linkAt(e); if (l && !e.target.closest('a')) l.click(); });
-$('ans').addEventListener('click', e => { if (!e.target.closest('a[href="#track"]')) return; e.preventDefault(); $('track').scrollIntoView({behavior:calm ? 'auto' : 'smooth'}); if (!mob.matches) $('ti').focus({preventScroll:true}); });
 hang.addEventListener('pointerdown', e => { if (linkAt(e)) return; drag = {x:e.clientX, l:e.clientX, a, m:0, v:0}; hang.setPointerCapture(e.pointerId); run(); });
 // 拉著只會側一點、晃一晃，放開就回到原本那一面；輕輕碰到不會動
 const DEAD = 8, turn = dx => Math.abs(dx) < DEAD ? 0 : 50 * Math.tanh((dx - Math.sign(dx) * DEAD) * .4 / 50);
@@ -464,75 +408,6 @@ place();
 if (mob.matches && !calm) { a = -70; to = 0; setTimeout(() => { if (cur < 0) pick(0); }, 1300); }   // 先看到 logo，再翻到第一題
 else { setBack(QA[0]); pick(0, mob.matches); }
 paint(); run();
-
-// 查訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 到台灣整理中（不給客人看，當成 2）、4 已寄出、-1 已取消
-const API = 'https://script.google.com/macros/s/AKfycbyV_GyCYxmmR57c5NapXS_Mocq8nM0dxsH-lBfzNmYQ4oDolAj1IWk8SGzDNHXE9nFX/exec';
-const TX = {   // Gina 12/29 自己改的字，照原文
- step: [[1,'已下單'],[2,'包裹正在<br>回台的路上'],[4,'已寄出']],
- 0: ['商品準備中','已收到您的訂單，正在處理中'], 1: ['已收到您的訂單，<br>待官網出貨','官方出貨時間約6-8天'], 2: ['商品回台作業中','依航班和清關時間為準<br>遇到旺季可能會稍微延後'],
- 3: ['在台現貨','現貨商品1-3天內寄出'], 4: ['您的包裹已經寄出囉','約兩天配達指定門市'], '-1': ['很抱歉，此訂單已被取消','目前無法購買此商品'],
- fmt: ['查無進度，<br>請確認編號是否正確','手機號碼是10個數字<br>訂單編號是6個英文或數字'], none: ['目前還沒搜尋到相關的訂單','可能是系統尚未更新，請稍後再試'], notel: ['目前還沒搜尋到相關的訂單','請確認是訂單上留的手機號碼<br>還是查不到，請用 LINE 問我們'], busy: ['現在查詢的人比較多','請過10分鐘再試一次'], hold: ['正在處理您的訂單','訂單動態尚未更新'],
- net: ['沒有網路連線','<button class="line" id="again">重試</button>'], wait: ['正在為您查詢🔍',''], at: '更新時間', sent: '寄出', pc: '件'
-};
-const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? ' wt' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
-// 結果出來時：高度先慢慢打開，內容再淡進來，下面不會突然被推走
-const EASE = 'cubic-bezier(.22,1,.36,1)'; let opening = null;
-function unfold(draw, ms = 500) {
-  const el = $('res'), from = el.offsetHeight; if (opening) opening.cancel(); draw(); if (calm || !el.animate) return;
-  const to = el.offsetHeight; el.style.overflow = 'hidden'; el.classList.add('op');
-  const w = opening = el.animate([{height:from + 'px'}, {height:to + 'px'}], {duration:ms, easing:EASE});
-  w.onfinish = w.oncancel = () => { if (opening === w) { opening = null; el.style.overflow = ''; el.classList.remove('op'); } };
-  [...el.children].forEach((c, i) => c.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:300, delay:(ms > 400 ? 120 : 0) + i * 80, easing:EASE, fill:'backwards'}));
-}
-const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
-// 手機號碼整理成 09 開頭 10 碼，跟後台 progTel_ 一樣；不是手機號碼就是空的
-const telOf = v => { const d = String(v).normalize('NFKC').replace(/[\s\-().+]/g, '').replace(/^(00)?8860?(?=9\d{8}$)/, '0').replace(/^9(?=\d{8}$)/, '09'); return /^09\d{8}$/.test(d) ? d : ''; };
-// 到台灣還在整理的，照樣算回台灣路上；現貨（k）本來就在台灣，寫準備寄出、不畫進度條；同一樣商品就合成一行
-const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 && !l.k ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push({...l, s}); return a; }, []);
-function drawProg(r, tel) {
-  // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
-  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd, d:o.d})));
-  const many = new Set(ls.map(l => l.d)).size > 1;   // 用手機查到好幾筆訂單：每件寫是哪一天訂的
-  if (!ls.length) return note(r.hold ? 'hold' : tel ? 'notel' : 'none');
-  const g = [...new Set(ls.map(l => l.s))].filter(k => TX[k]).sort((p, q) => (p < 0) - (q < 0) || q - p);
-  const gk = g.includes(2) ? 2 : g.includes(1) ? 1 : 0, sent = g.includes(4);   // 已寄出放台灣地圖，還在路上的放地球
-  const cs = [...new Set((on.length ? on : os).filter(o => (o.ls || []).some(l => l.s === 4)).map(o => o.ct || ''))], city = cs.length === 1 ? cs[0] : '';   // 後台只給縣市，認不出來就是空的
-  $('res').innerHTML = g.map(k => {
-    const its = ls.filter(l => l.s === k), sds = k === 4 ? [...new Set(its.map(l => l.sd || ''))] : [], sd = sds.length === 1 && sds[0];
-    return `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
-      + (k === 4 ? `<div class="gb tw" role="img" aria-label="${city ? '包裹從高雄寄到' + esc(city) : '包裹已從高雄寄出'}"></div>` : '') + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
-      + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : '') + (many && l.d ? `　${l.d} 訂購` : '') + (sds.length > 1 && l.sd ? `　${l.sd} ${TX.sent}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>' + (k < 0 ? '' : '</div>');
-  }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
-  if (sent) taiwan($('res').querySelector('.gb.tw'), city, gk);
-  if (gk) globe($('res').querySelector('.gb:not(.tw)'), gk === 1 ? [0] : ls.filter(l => l.s === 2).map(l => typeof l.f === 'number' ? l.f : .5));
-  $('res').querySelectorAll('.sky').forEach(c => { c.classList.add('still'); new IntersectionObserver(e => c.classList.toggle('still', !e[e.length - 1].isIntersecting), {threshold:.2}).observe(c); });   // 看不到就停
-  $('res').querySelectorAll('ol.pre').forEach(o => new IntersectionObserver((e, ob) => { if (e[e.length - 1].isIntersecting) { ob.disconnect(); o.className = 'run'; } }, {threshold:.6}).observe(o));   // 看得到才開始跑
-}
-// 同一段路上的包裹疊在一起看不清楚，太近的只畫一個
-function globe(el, fs) {
-  const ps = fs.sort((a, b) => b - a).filter((f, i, a) => !i || a[i - 1] - f > .07).map(f => ({f}));
-  const go = () => makeGlobe(el, {parcels:ps, fly:1, earth:'earth.webp', size:13, at:(w, h) => { const R = Math.min(w * .42, 150); return [w / 2, 58 + R, R]; }});
-  need('makeGlobe', 'globe.js', go);
-}
-const need = (n, src, go) => { if (window[n]) return go(); const s = document.createElement('script'); s.src = src; s.onload = go; s.onerror = () => document.querySelectorAll('.gb').forEach(e => e.remove()); document.head.append(s); };
-// 已寄出：地球飛到台灣，拉近，再從高雄畫線到客人的縣市。同一頁已經有一顆地球時就不重飛，直接拉近
-function taiwan(el, city, skip) {
-  need('makeGlobe', 'globe.js', () => need('twLand', 'taiwan.js', () => makeGlobe(el, {parcels:[{f:1}], fly:skip ? 0 : 1, fast:1, land:twLand(city), earth:'earth.webp', size:13, pad:70, at:(w, h) => { const R = Math.min(w * .42, 150); return [w / 2, 66 + R, R]; }})));
-}
-let asking = 0;
-async function ask(v, quiet) {
-  const t = telOf(v), c = t || codeOf(v), me = ++asking; if (!c) return quiet || unfold(() => note('fmt'), 300);
-  $('ti').value = c; if (!quiet) unfold(() => note('wait'), 300);
-  try {
-    const r = JSON.parse(await (await fetch(API + (t ? '?tel=' : '?prog=') + c)).text());
-    if (me !== asking) return; if (r.err === 'busy') return quiet || unfold(() => note('busy')); if (!r.ok) throw 0;
-    if (quiet) drawProg(r, t); else unfold(() => drawProg(r, t)); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
-  } catch (e) { if (me === asking && !quiet) unfold(() => note('net')); }
-}
-$('res').addEventListener('click', e => { if (e.target.id === 'again') ask($('ti').value); });
-$('tf').addEventListener('submit', e => { e.preventDefault(); $('ti').blur(); ask($('ti').value); });
-try { const c = localStorage.getItem('pg-last'); if (c) ask(c, true); } catch (e) {}   // 這台手機查過的，下次打開直接顯示
 
 // 實拍照：[編號, 品牌, 小圖寬度（高度都當 560）, 照片說明]。每次打開順序都不一樣，同品牌盡量不排在一起
 const PH = [['01','rhode',370,'rhode 唇彩四色和包裝'],['02','rhode',584,'手拿 rhode 唇彩四色'],['03','vs',315,'維密粉色水鑽肩帶內衣'],['04','vs',533,'維密粉色緞面短袖睡衣'],['05','owala',506,'owala 粉紫色吸管杯'],['06','hco',405,'Hollister 麻花針織衫三色'],['07','rhode',477,'rhode 灰色泡泡包'],['08','rhode',420,'rhode 橘色禮盒開箱'],['10','subdued',477,'Subdued 翅膀牛仔褲'],['11','hco',478,'Hollister 蕾絲背心兩色'],['12','hco',420,'Hollister 背心、上衣和格紋褲'],['13','subdued',420,'Subdued 紫色亮片翅膀背心'],['14','vs',420,'維密粉色水鑽內衣'],['15','rhode',560,'rhode 整批到貨'],['16','rhode',880,'rhode 提亮乳兩色'],['17','vs',457,'維密水鑽肩帶近拍'],['18','vs',447,'維密黑色水鑽肩帶內衣'],['19','subdued',560,'Subdued 亮片翅膀上衣和牛仔褲'],['20','rhode',477,'rhode 灰色禮盒開箱'],['21','rhode',576,'推車上滿滿的 rhode']];
