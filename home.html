@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,18,500;1,18,500&text=HLRSVWabcdefhilnoprstuwy%C3%BC%E2%80%99&display=swap" rel="stylesheet">
 <style>
 /* 全站中文都用明體（Gina 12/29 指定）。Gigi Serif 是思源宋體只留這頁用得到的字，改字要重跑 mk_serif.py；沒收進去的字（商品名稱）再跟 Google 拿 */
 @font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(/faq/serif-500.woff2) format("woff2")}
@@ -27,7 +28,7 @@
 @font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(/faq/serif-add-500.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 @font-face{font-family:"Gigi Serif";font-weight:600 900;font-display:swap;src:url(/faq/serif-add-600.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 :root{--tf:"Source Serif 4","Gigi Serif","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Serif TC","Songti TC",serif;--en:var(--tf)}
-[data-look=mint]{color-scheme:light;--bg:#abd1c7;--bg2:#c8e2da;--ink:#0f211e;--soft:#26443e;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
+[data-look=mint]{color-scheme:light;--bg:#addacf;--bg2:#cbe7df;--ink:#0f211e;--soft:#26443e;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--en);-webkit-font-smoothing:antialiased;overflow-x:clip;}
@@ -63,7 +64,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* 實拍照片牆：兩排往不同方向慢慢流動，手指可以推，點了看大圖 */
 /* 區塊交界不要硬切：實拍慢慢變成回饋的底色，回饋再慢慢變成結尾的緞面 */
 .wall{--ph:clamp(204px,25vw,320px);padding-inline:0;overflow:hidden;background:linear-gradient(#0000 55%,var(--bg2))}
-.say::after,.end::before{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}.say::after{bottom:0;background:linear-gradient(#95c3b800,#95c3b8)}.end::before{top:0;z-index:1;background:linear-gradient(#95c3b8,#95c3b800)}.say>.wrap{position:relative;z-index:1}
+.say::after,.end::before{content:"";position:absolute;left:0;right:0;height:150px;pointer-events:none}.say::after{bottom:0;background:linear-gradient(#a6d6ca00,#a6d6ca)}.end::before{top:0;z-index:1;background:linear-gradient(#a6d6ca,#a6d6ca00)}.say>.wrap{position:relative;z-index:1}
 .wall .sub{margin-top:10px;color:var(--soft)}
 .row{overflow:hidden;margin-top:26px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.row+.row{margin-top:10px}
 .row:active{cursor:grabbing}
@@ -129,19 +130,13 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* 背景是細緞：一張大圖加一塊無縫的絲線細紋。手機用比較淡的一組（-phone），電腦用明顯的一組。網址從根目錄寫，搬到別頁也能用 */
 .end{background-blend-mode:multiply,overlay,normal;background-repeat:repeat,repeat,no-repeat;background-size:auto,256px,cover;background-position:0 0,0 0,50% 30%}
 .end{background-position:0 0,0 0,50% 85%}
-@media(max-width:899px){.end{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}}
-@media(min-width:900px){.end{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave.webp),url(/faq/satin.webp)}}
+@media(max-width:899px){.end{background-image:linear-gradient(#f9fff9,#f9fff9),url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}}
+@media(min-width:900px){.end{background-image:linear-gradient(#f9fff9,#f9fff9),url(/faq/weave.webp),url(/faq/satin.webp)}}
 /* ===== 主頁 ===== */
 .sec{padding-block:clamp(64px,8vw,120px)}
-/* 代購品牌：只用我們自己的字體排，底色乾淨不放緞面；每一排都撐滿同樣寬度，中間用珍珠隔開 */
-.brands{position:relative;background:linear-gradient(#d8b6ba,#e3d2cd 60px,#d9e2da 130px,var(--bg) 220px);padding-block:clamp(64px,6.4vw,96px) clamp(30px,3.2vw,48px)}.brands+.wall{padding-top:clamp(18px,2vw,30px)}
-.names{list-style:none;padding:0;margin:clamp(12px,1.4vw,20px) auto 0;max-width:1000px;font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.015em;text-shadow:0 1px 0 #ffffff8c}
-.names li{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;line-height:1.2;font-size:calc(var(--f)*1cqw)}.names{container-type:inline-size}
-.names i{flex:none;width:.24em;height:.24em;min-width:7px;min-height:7px;margin:.14em .3em 0;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0,#f1f6f5 22%,#b4c6c1 58%,#5f7f78 100%);box-shadow:0 .04em .08em rgba(11,58,52,.45)}
-.brands .fine{margin-top:clamp(14px,1.6vw,24px);line-height:1.7}.brands .fine span{white-space:nowrap}
 /* 我是 Gigi */
 .heart{width:1.08em;height:1em;margin-left:.14em;vertical-align:-.14em;fill:#93d3f5;stroke:#5fb2df;stroke-width:1.2}.us{font-weight:inherit}.us svg{width:1.3em;height:.9em;margin-left:.15em;vertical-align:-.08em;border-radius:2px;box-shadow:0 0 0 .5px #0b3a3440}
-.me{background:var(--bg2);position:relative}.me::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(#95c3b800,#95c3b8);pointer-events:none}
+.me{background:var(--bg2);position:relative}.me::after{content:"";position:absolute;inset:auto 0 0;height:150px;background:linear-gradient(#a6d6ca00,#a6d6ca);pointer-events:none}
 .me .wrap{position:relative;z-index:1;display:grid;gap:36px;justify-items:start}
 .me h2{font-size:clamp(44px,8vw,92px)!important;line-height:1.05}
 .me p{font-size:clamp(18px,1.6vw,22px);line-height:1.75;margin-top:18px}.me p span,.me .club span{white-space:nowrap}
@@ -154,53 +149,89 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* 自介底下兩顆按鈕並排；最底下是細緞和 Logo */
 .btns{display:flex;gap:10px;white-space:nowrap}.btns .line.sub2{margin:0}.me{padding-bottom:clamp(40px,4.5vw,64px)}
 .end{padding-block:clamp(48px,5vw,76px) calc(clamp(48px,5vw,76px) + env(safe-area-inset-bottom,0px))}.end .sign{position:static;transform:none;margin:0 auto;width:min(100%,440px)}.end::before{height:90px}
-.say::after{background:linear-gradient(#c8e2da00,#c8e2da)!important}
+.say::after{background:linear-gradient(#cbe7df00,#cbe7df)!important}
 @media(min-width:900px){
  .me .wrap{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(max-content,.9fr);gap:min(5vw,60px);align-items:center}.card3{width:min(100%,270px);margin:20px 0 0}.me .club{align-self:end}
  .brands h2,.brands .fine{text-align:center}
 }
 @media(prefers-reduced-motion:reduce){.card3{transition:none}.card3:hover{transform:rotate(-2.5deg)}}
-/* 旅程接在選單底下 */
-#trip{margin-top:calc(-1*var(--nav-h))}
-/* 旅程最後一幕是灰玫瑰色地板：只在那一幕，最底邊收成同一個顏色，再往下經過象牙白變成薄荷綠 */
-.brands::before{content:"";position:absolute;z-index:3;left:0;right:0;bottom:100%;height:64px;background:linear-gradient(#d8b6ba00,#d8b6ba);opacity:0;transition:opacity .8s;pointer-events:none}
-body:has(#beads button:last-child.on) .brands::before{opacity:1}
+/* ===== 新主頁：外套、水鑽字、品牌、怎麼買 ===== */
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:block;z-index:-2;opacity:0;transition:opacity .5s}.live #gl{opacity:1}
+body{background:none}html{scrollbar-gutter:auto}
+body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(#b4dbd0,#addacf);opacity:0;transition:opacity .6s;pointer-events:none}.flowing body::before{opacity:.5}
+.w{display:inline-block;white-space:nowrap}
+.still #open{--m:url(/coat/p/p1-m.webp);--w:url(/coat/p/p1-w.webp)}#open>div{--m:url(/coat/p/p0-m.webp);--w:url(/coat/p/p0-w.webp)}.how{--cb:url(/faq/chain-back.png);--cf:url(/faq/chain-front.png)}
+.pinned{padding:0}#open>div,#how>div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#open{height:360vh;height:360svh;margin-top:calc(-1*var(--nav-h))}#how{height:900vh;height:900svh}
+html:not(.live) #open>div{background:var(--m) center/cover no-repeat}@media(min-aspect-ratio:1/1){html:not(.live) #open>div{background-image:var(--w)}}
+/* 美國代購：水鑽貼在緞面上，緊接在標籤後面 */
+.one{position:relative;z-index:1;margin-top:-22vh;margin-top:-22svh;padding:0 0 clamp(8px,2vh,28px);display:grid;place-items:center}
+.gems{display:grid;grid-template-columns:repeat(2,1fr);width:min(82vw,50svh,540px);gap:1.4vw}.gems>i{position:relative;aspect-ratio:1}.gems img{position:absolute;inset:0;width:100%;height:100%;display:block}.gems img+img{opacity:0}
+.gems b{position:absolute;width:15%;aspect-ratio:1;translate:-50% -50%;background:radial-gradient(closest-side,#fff 0 9%,#fff6 18%,#fff0 46%),radial-gradient(50% 3.4% at 50% 50%,#fff,#fff0),radial-gradient(3.4% 50% at 50% 50%,#fff,#fff0);opacity:0}
+/* 代購品牌：每一行都撐滿整個版面，字裡夾著同牌子的實拍 */
+.brands{position:relative;padding-block:clamp(24px,5vh,56px) clamp(40px,6vw,88px)}
+.names{list-style:none;padding:0;margin:clamp(16px,2vw,26px) 0 0;font-family:"Bodoni Moda","Source Serif 4",serif;font-weight:500;letter-spacing:-.035em;color:var(--ink);container-type:inline-size}
+.names li{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;line-height:1.02;font-size:calc(var(--f,12)*1cqw)}
+.names .b{display:inline-flex;align-items:center;flex:none}.names .b em{font-style:italic;letter-spacing:-.02em}
+.names .p{position:relative;flex:none;display:block;width:calc(var(--r,1.5)*.66em);height:.66em;margin:.08em .1em 0;border-radius:99px;overflow:hidden;background:#dcebe5;box-shadow:0 1px 2px #0b3a3033,0 .05em .1em -.03em #0b3a3059}
+.names .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.names .p img.on{opacity:1}
+.brands .fine{margin-top:clamp(22px,2.4vw,34px);line-height:1.7}
+@media(max-width:699px){.names li{display:contents}.names .b{display:flex;justify-content:space-between;line-height:1.04;font-size:calc(var(--f,12)*1cqw)}}
+/* 商品實拍 */
+.wall{padding-top:clamp(20px,3vw,40px);overflow:hidden}.row{position:relative}
+.row::after{content:"";position:absolute;inset:6px 0 48px;pointer-events:none;background:linear-gradient(104deg,#fff0 30%,#ffffff4d 36.500%,#ffffff17 41%,#fff0 42%,#fff0 47%,#ffffff33 48.500%,#fff0 51%) var(--gx,0) 0/max(900px,120vw) 100% repeat-x}
+/* 怎麼買 */
+.how{position:absolute;inset:0;pointer-events:none}.how>*{position:absolute;left:0;top:0;max-width:none}.how>div>img:not(.x){position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;display:block}.how>div>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}.how>div:not([style]){inset:0}.how .dr{will-change:transform}
+.how .pt{filter:drop-shadow(0 1px 0 #cdbf9f) drop-shadow(0 6px 8px #0b3a3040)}.how .pl>svg:first-child{filter:drop-shadow(0 14px 12px #0b3a3038)}
+.how .pl>img{width:41.86%!important;height:auto!important;left:50%!important;top:15.18%!important;transform:translate(-50%,-50%)}
+.how .th{left:50%!important;top:50%!important;height:auto!important;border:max(3px,.034em) solid #fff;border-radius:9px;box-shadow:0 8px 18px -4px #0b3a3080}
+.ph{position:absolute;left:50%;top:50%;width:calc(var(--u)*1.26);height:calc(var(--u)*2.62);transform:translate(-50%,-50%);border-radius:calc(var(--u)*.2);background:linear-gradient(135deg,#f3f6f4,#b9c6c1 30%,#f7f9f8 52%,#a9b8b2 78%,#e4ebe8);box-shadow:0 1px 2px #0b3a3040,0 calc(var(--u)*.1) calc(var(--u)*.2) calc(var(--u)*-.06) #0b3a3066}
+.ph>div{position:absolute;inset:calc(var(--u)*.022);border-radius:calc(var(--u)*.18);background:#101c1a;padding:calc(var(--u)*.035)}.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(var(--u)*.147)}
+.ph>div::after{content:"";position:absolute;left:50%;top:calc(var(--u)*.085);width:calc(var(--u)*.34);height:calc(var(--u)*.09);transform:translateX(-50%);border-radius:99px;background:#101c1a}
+.how .fl{background:#fff;border-radius:16%/8%;filter:blur(1px)}
+/* 訂單卡：0,0 是洞的中心，珍珠鍊一層在後、一層在前 */
+.how .od{width:0;height:0;transform-origin:0 calc(var(--u)*-1.6)}.od .cb,.od .cf{--w:calc(var(--u)*.5);position:absolute;left:calc(var(--w)*-.5);top:calc(var(--w)*-3.375);width:var(--w);height:calc(var(--w)*3.75);background:var(--cb) 0 0/100% 100%}.od .cf{background-image:var(--cf)}
+.od .cb::before,.od .cf::before{content:"";position:absolute;left:0;width:100%;height:70%;bottom:99.7%;background:var(--c) 0 0/100% 142.86%}/* 上面再接兩段，才會一路掛到畫面外 */
+.od .cb::after,.od .cf::after{content:"";position:absolute;left:0;width:100%;height:70%;bottom:169.5%;background:var(--c) 0 0/100% 142.86%}.od .cb{--c:var(--cb)}.od .cf{--c:var(--cf)}
+.tk{position:absolute;left:calc(var(--u)*-.83);top:calc(var(--u)*-.17);width:calc(var(--u)*1.66);filter:drop-shadow(0 1px 1px #0b3a3426) drop-shadow(0 calc(var(--u)*.07) calc(var(--u)*.08) #0b3a3447)}
+.tk>div{position:relative;background:linear-gradient(160deg,#fffefa,#f6f1e6);border-radius:calc(var(--u)*.11);padding:calc(var(--u)*.34) calc(var(--u)*.16) calc(var(--u)*.15);-webkit-mask:radial-gradient(circle at 50% calc(var(--u)*.17),#0000 calc(var(--u)*.051),#000 calc(var(--u)*.054));mask:radial-gradient(circle at 50% calc(var(--u)*.17),#0000 calc(var(--u)*.051),#000 calc(var(--u)*.054));font-size:calc(var(--u)*.112);line-height:1.3}
+.tk b{display:block;font-weight:600}.tk img{display:block;width:100%;aspect-ratio:1.34;object-fit:cover;object-position:50% 40%;border-radius:calc(var(--u)*.05);margin:calc(var(--u)*.06) 0 calc(var(--u)*.13)}.tk p{display:flex;justify-content:space-between;align-items:center;margin:0;border-top:1px solid #0f211e22;padding-top:calc(var(--u)*.09)}.tk p span{display:flex;align-items:center;gap:calc(var(--u)*.035);font-size:calc(var(--u)*.14);font-weight:600}
+.tk p i{width:calc(var(--u)*.085);height:calc(var(--u)*.085);border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0,#f4ece4 26%,#cdb9a8 64%,#8c7768 100%)}.tk p i:first-of-type{margin-left:calc(var(--u)*.02)}
+.how .od .fr{position:absolute;inset:auto;left:calc(var(--u)*0);top:0;overflow:visible}.fr path{fill:none;stroke:#0f211e;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cap{position:absolute;z-index:2;left:max(20px,env(safe-area-inset-left,0px));top:calc(72px + env(safe-area-inset-top,0px));opacity:0;visibility:hidden;transform:translateY(calc((1 - var(--o,0))*14px))}.cap p{margin-top:8px;font-size:18px;line-height:1.6}
+@media(min-aspect-ratio:1/1){.gems{grid-template-columns:repeat(4,1fr);width:min(72vw,1080px);gap:2vw}.cap{left:max(20px,calc((100vw - 1240px)/2 + 20px));top:50%;transform:translateY(calc(-50% + (1 - var(--o,0))*14px))}.cap p{font-size:clamp(18px,1.5vw,22px);margin-top:12px}.cap h2{font-size:clamp(36px,3.9vw,56px)!important}}
+/* 客人回饋接到自介：緞面慢慢收成同一個底色 */
+.say{overflow:hidden}
+.still body{background:linear-gradient(97deg,#a5d3c7,#bfe2d8 12%,#aad5ca 24%,#a2cdc2 38%,#c6e4db 52%,#add6cb 63%,#a3cfc3 80%,#badfd5) fixed}.still #open{height:auto}.still #open>div{position:relative;height:100vh;background:var(--m) center/cover}.still .one{margin-top:0;padding-top:40px}@media(min-aspect-ratio:1/1){.still #open>div{background-image:var(--w)}}
+/* 第一幕只有外套：下面那列等拉鍊拉開才滑出來 */
+html:not(.still):not(.late) .dock{transform:translateY(100%);visibility:hidden}
+/* 實拍和怎麼買直接鋪在緞面上，不要有一條接縫；客人回饋才慢慢變成淡薄荷 */
+.wall{background:none}.wall::before,.wall::after{content:none}.say{background:linear-gradient(#cbe7df00,#cbe7df 190px)}
+@media(min-width:700px){.names .b em+span,.names .b .p{margin-left:.14em}.names .b .p{margin-right:.14em}.names .b .p:first-child{margin-left:0}.names .b .p:last-child{margin-right:0}}
 </style>
 <link rel="stylesheet" href="/nav.css">
-<link rel="stylesheet" href="/trip/trip.css">
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/" aria-current="page">主頁</a><a href="/faq/">常見問題</a><a href="/track/">追蹤進度</a></nav></div></header>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="nav at0"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/" aria-current="page">主頁</a><a href="/faq/">常見問題</a><a href="/track/">追蹤進度</a></nav></div></header>
 <main>
-<section class="trip" id="trip" aria-label="包裹從美國回台灣的旅程"><div class="pin first" id="pin">
- <picture><source id="stl" media="(min-aspect-ratio:19/20)" srcset="/trip/still/l0.webp"><img class="still" id="still" src="/trip/still/p0.webp" alt="綁珍珠鍊、掛白色吊牌的薄荷綠 1mgigi 包裹打開，飛出美國商品"></picture>
- <div class="roll" id="roll"></div>
- <div class="wrap">
-  <div class="cap on"><h1><span data-t="從傳圖"><b>從傳圖</b></span><span data-t="到取貨"><b>到取貨</b></span></h1><p><span>美國官網代購</span></p></div>
-  <div class="cap"><h2><span data-t="傳送"><b>傳送</b></span><span data-t="商品資訊"><b>商品資訊</b></span></h2><p><span>截圖或連結都可以！</span></p></div>
-  <div class="cap"><h2><span data-t="確認購買"><b>確認購買</b></span></h2><p><span>請核對商品資訊和金額</span></p></div>
-  <div class="cap"><h2><span data-t="等待"><b>等待</b></span><span data-t="預購商品"><b>預購商品</b></span></h2><p><span>我們向官網下單後</span><br><span>商品會直接送至</span><span>我們美國的倉庫</span></p></div>
-  <div class="cap"><h2><span data-t="預購時間"><b>預購時間</b></span><span data-t="約30天"><b>約30天</b></span></h2><p><span>打包完成後就會運回台</span></p></div>
-  <div class="cap"><h2><span data-t="商品到貨"><b>商品到貨</b></span></h2><p><span>寄出後約2天</span><span>可配達門市</span></p></div>
-  <div class="hint" id="hint" aria-hidden="true"><p><i></i><span><b class="t">往上滑</b><b class="m">往下滾</b>，看包裹怎麼回台灣</span></p></div>
-  <div class="beads" id="beads" role="group" aria-label="旅程的每一幕"></div>
- </div>
-</div></section>
+<section class="pinned" id="open" data-p=".94"><div><h1 class="sr">1mgigi 美國代購</h1></div></section>
+<section class="one"><div class="gems" role="img" aria-label="美國代購"><i><img data-n=gem_0_0  alt=""><img data-n=gem_0_1  alt=""><img data-n=gem_0_2  alt=""></i><i><img data-n=gem_1_0  alt=""><img data-n=gem_1_1  alt=""><img data-n=gem_1_2  alt=""></i><i><img data-n=gem_2_0  alt=""><img data-n=gem_2_1  alt=""><img data-n=gem_2_2  alt=""></i><i><img data-n=gem_3_0  alt=""><img data-n=gem_3_1  alt=""><img data-n=gem_3_2  alt=""></i></div></section>
 <section class="brands" id="brands"><div class="wrap">
  <h2>代購品牌</h2>
  <ul class="names">
-  <li style="--f:13.3"><span>Victoria’s Secret</span></li>
-  <li style="--f:9.3"><span>Hollister</span><i></i><span>Ralph Lauren</span></li>
-  <li style="--f:5.6"><span>Wildflower</span><i></i><span>Subdued</span><i></i><span>Stüssy</span><i></i><span>Starface</span></li>
+  <li><span class="b"><span>Victoria’s</span><span class="p" data-b="vs" style="--r:1.25" aria-hidden="true"></span><span><em>Secret</em></span></span><span class="b"><span>Hollister</span><span class="p" data-b="hco" style="--r:1.7" aria-hidden="true"></span></span></li>
+  <li><span class="b"><em>Ralph</em><span>Lauren</span></span><span class="b"><span>Wild<em>flower</em></span></span></li>
+  <li><span class="b"><span class="p" data-b="subdued" style="--r:1.7" aria-hidden="true"></span><span>Subdued</span></span><span class="b"><em>Stüssy</em></span></li>
  </ul>
- <p class="fine"><span>沒列到的品牌，</span><span>也可以傳截圖問我們<svg class="heart" viewBox="0 0 24 22" role="img" aria-label="寶寶藍愛心"><path d="M12 21C5 15.6 1.2 11.700 1.2 7.200 1.200 3.900 3.700 1.400 6.900 1.400 9 1.400 10.900 2.500 12 4.300 13.100 2.500 15 1.400 17.100 1.400c3.200 0 5.700 2.500 5.700 5.800C22.800 11.700 19 15.600 12 21z"/></svg></span><br><span>我們是美國代購，</span><span>不是品牌官方</span></p>
+ <p class="fine"><span>沒列到的品牌，</span><span>也可以傳截圖問我們🩵</span><br><span>我們是美國代購，</span><span>不是品牌官方</span></p>
 </div></section>
 
 <section class="wall" id="wall">
- <div class="wrap"><h2>我們的商品實拍📷</h2></div>
+ <div class="wrap"><h2><span class="w">我們的</span><span class="w">商品實拍📷</span></h2></div>
  <div class="row"><div></div></div>
  <div class="row"><div></div></div>
 </section>
+<section class="pinned" id="how" aria-label="怎麼買"><div><div class="cap" data-s="-.35,-.1,.76,.90"><h2><span class="w">傳送</span><span class="w">商品資訊</span></h2><p><span class="w">截圖或連結都可以！</span></p></div><div class="cap" data-s="1.02,1.14,1.76,1.88"><h2><span class="w">確認購買</span></h2><p><span class="w">請核對商品資訊和金額</span></p></div><div class="cap" data-s="2.02,2.14,2.78,2.90"><h2><span class="w">等待</span><span class="w">預購商品</span></h2><p><span class="w">我們向官網下單後</span><br><span class="w">商品會直接送至</span><span class="w">我們美國的倉庫</span></p></div><div class="cap" data-s="3.44,3.58,4.40,4.52"><h2><span class="w">預購時間</span><span class="w">約30天</span></h2><p><span class="w">打包完成後就會運回台</span></p></div><div class="cap" data-s="4.70,4.86,99,99"><h2><span class="w">商品到貨</span></h2><p><span class="w">寄出後約2天</span><span class="w">可配達門市</span></p></div></div></section>
 <section class="say" id="say"><canvas id="cord" aria-hidden="true"></canvas><div class="wrap">
  <h2>客人回饋🩵</h2>
  <div class="slips">
@@ -211,7 +242,7 @@ body:has(#beads button:last-child.on) .brands::before{opacity:1}
 </div></section>
 <section class="me sec" id="me"><div class="wrap">
  <div class="card3" aria-hidden="true"><div></div></div>
- <div><h2>我是Gigi</h2><p><span>住在臺灣的美國代購<b class="us">🇺🇸</b></span><br><span>從選品、下單到出貨</span><br><span>都由我一人負責<svg class="heart" viewBox="0 0 24 22" role="img" aria-label="寶寶藍愛心"><path d="M12 21C5 15.6 1.2 11.700 1.2 7.200 1.200 3.900 3.700 1.400 6.900 1.400 9 1.400 10.900 2.500 12 4.300 13.100 2.500 15 1.400 17.100 1.400c3.200 0 5.700 2.500 5.700 5.800C22.800 11.700 19 15.600 12 21z"/></svg></span><br><span>妳們的問題 我最清楚✨</span></p></div>
+ <div><h2>我是Gigi</h2><p><span>住在臺灣的美國代購<b class="us">🇺🇸</b></span><br><span>從選品、下單到出貨</span><br><span>都由我一人負責🩵</span><br><span>妳們的問題 我最清楚✨</span></p></div>
  <div class="club"><p><span>喜歡歐美品牌的姐妹們</span><br><span>一定要逛逛我的Line社群</span><br><span>每天都會更新各種資訊❤️‍🔥</span></p><div class="btns"><a class="line" href="https://line.me/R/ti/p/@144oemxd">加 LINE 下單</a><a class="line sub2" href="https://line.me/ti/g2/uQgJ7qLsZ0eRgwdKx79Gw8XtR6Tj3YewKnwPEQ?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener">加入社群</a></div></div>
 </div></section>
 <section class="end"><div class="wrap">
@@ -241,15 +272,20 @@ addEventListener('hashchange', () => { if (location.hash.length > 1) location.re
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mob = matchMedia('(max-width:899px)');
 const mod = (n, m) => ((n % m) + m) % m;
 addEventListener('touchstart', () => {}, {passive:true});   // iPhone 要有這行，按下去才會有反應
-// 品牌：每一排的字放大到剛好撐滿
-{ const ul = document.querySelector('.names'); let w = 0;
-  // 字體在大小不同時寬度比例也不同，所以照現在的大小量，修三次就會準
-  const fit = () => { w = ul.clientWidth; if (!w) return; [...ul.children].forEach(li => { let s = parseFloat(getComputedStyle(li).fontSize); li.style.width = 'max-content'; for (let i = 0; i < 3; i++) { s *= (w - 1) / li.getBoundingClientRect().width; li.style.fontSize = s.toFixed(2) + 'px'; } li.style.width = ''; }); };
-  fit(); document.fonts.ready.then(fit); new ResizeObserver(() => { if (ul.clientWidth !== w) requestAnimationFrame(fit); }).observe(ul); }
+// Windows 沒有 🩵，換成小圖
+if (/Windows/.test(navigator.userAgent)) { const w = document.createTreeWalker(document.body, 4), L = []; while (w.nextNode()) if (w.currentNode.data.includes('🩵') && !w.currentNode.parentNode.closest('script')) L.push(w.currentNode); L.forEach(t => { const s = document.createElement('span'); s.innerHTML = t.data.replace('🩵', '<svg class="heart" viewBox="0 0 24 22" role="img" aria-label="寶寶藍愛心"><path d="M12 21C5 15.6 1.2 11.700 1.2 7.200 1.200 3.900 3.700 1.400 6.900 1.400 9 1.400 10.900 2.500 12 4.300 13.100 2.500 15 1.400 17.100 1.400c3.200 0 5.700 2.500 5.700 5.800C22.800 11.700 19 15.600 12 21z"/></svg>'); t.replaceWith(...s.childNodes); }); }
 // Windows 沒有國旗表情符號，只會顯示 us 兩個字母，換成小圖
 if (/Windows/.test(navigator.userAgent)) document.querySelectorAll('.us').forEach(b => { b.innerHTML = '<svg viewBox="0 0 26 18" role="img" aria-label="美國"><rect width="26" height="18" fill="#fff"/><path d="M0 1h26M0 5h26M0 9h26M0 13h26M0 17h26" stroke="#c8344a" stroke-width="2"/><path d="M0 0h12v10H0z" fill="#33478c"/><path d="M2 2.5h9M2 5h9M2 7.5h9" stroke="#fff" stroke-width="1" stroke-dasharray="1 1.6"/></svg>'; });
 // 實拍照：[編號, 品牌, 小圖寬度（高度都當 560）, 照片說明]。每次打開順序都不一樣，同品牌盡量不排在一起
 const PH = [['01','rhode',370,'rhode 唇彩四色和包裝'],['02','rhode',584,'手拿 rhode 唇彩四色'],['03','vs',315,'維密粉色水鑽肩帶內衣'],['04','vs',533,'維密粉色緞面短袖睡衣'],['05','owala',506,'owala 粉紫色吸管杯'],['06','hco',405,'Hollister 麻花針織衫三色'],['07','rhode',477,'rhode 灰色泡泡包'],['08','rhode',420,'rhode 橘色禮盒開箱'],['10','subdued',477,'Subdued 翅膀牛仔褲'],['11','hco',478,'Hollister 蕾絲背心兩色'],['12','hco',420,'Hollister 背心、上衣和格紋褲'],['13','subdued',420,'Subdued 紫色亮片翅膀背心'],['14','vs',420,'維密粉色水鑽內衣'],['15','rhode',560,'rhode 整批到貨'],['16','rhode',880,'rhode 提亮乳兩色'],['17','vs',457,'維密水鑽肩帶近拍'],['18','vs',447,'維密黑色水鑽肩帶內衣'],['19','subdued',560,'Subdued 亮片翅膀上衣和牛仔褲'],['20','rhode',477,'rhode 灰色禮盒開箱'],['21','rhode',576,'推車上滿滿的 rhode']];
+// 品牌：每一行放大到剛好撐滿；手機一個品牌一行，電腦兩個一行。小照片是同牌子的實拍，輪流換
+{ const ul = document.querySelector('.names'), q = matchMedia('(max-width:699px)'); let w = 0;
+  const fit = () => { w = ul.clientWidth; if (!w) return; [...ul.querySelectorAll('li,.b')].forEach(e => { e.style.cssText = ''; });
+    [...ul.querySelectorAll(q.matches ? '.b' : 'li')].forEach(e => { let s = 12; e.style.width = 'max-content'; e.style.columnGap = q.matches ? '.18em' : '.3em'; for (let i = 0; i < 3; i++) { e.style.setProperty('--f', s); s *= w * .982 / e.getBoundingClientRect().width; } e.style.setProperty('--f', s.toFixed(3)); e.style.width = '100%'; }); };
+  fit(); document.fonts.ready.then(fit); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fit); new ResizeObserver(() => { if (ul.clientWidth !== w) requestAnimationFrame(fit); }).observe(ul);
+  const ps = [...ul.querySelectorAll('.p')].map(p => { PH.filter(x => x[1] === p.dataset.b).slice(0, 4).forEach((x, i) => { const m = new Image(); m.alt = ''; m.loading = 'lazy'; if (!i) m.className = 'on'; m.src = `/faq/p/t${x[0]}.webp`; p.append(m); }); return p; }); let n = 0;
+  if (!calm) setInterval(() => { const r = ul.getBoundingClientRect(); if (document.hidden || r.bottom < 0 || r.top > innerHeight) return; const p = ps[n++ % ps.length], k = p.children, i = [...k].findIndex(m => m.className); if (k.length < 2 || !k[(i + 1) % k.length].complete) return; k[i].className = ''; k[(i + 1) % k.length].className = 'on'; }, 700);
+}
 const clash = o => { const h = Math.ceil(o.length / 2), rows = [o.slice(0, h), o.slice(h)]; return rows.reduce((n, r) => n + r.filter((x, i) => x[1] === r[(i + 1) % r.length][1]).length, 0); };
 let best = PH, bad = clash(PH);
 for (let k = 0; k < 400 && bad; k++) { const o = PH.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]), c = clash(o); if (c < bad || !k) { best = o; bad = c; } }
@@ -340,7 +376,7 @@ float x=p.x+g*(.06*sin(p.y*3.4+t*.42)+.035*sin(p.y*6.1-t*.33+1.3)),y=p.y+g*.045*
 vec2 f=smoothstep(0.,.14,p)*smoothstep(0.,.14,1.-p);x=mix(p.x,x,f.x*f.y);y=mix(p.y,y,f.x*f.y);
 vec2 q=1.-abs(1.-abs(vec2(x,y)));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5;
 vec3 b=texture2D(m,q).rgb;float s=texture2D(w,(vec2(x,y)-o)*z).g;b=mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(.5,b));
-gl_FragColor=vec4(b*vec3(.878,.914,.890)+n/200.,1.);}`);
+gl_FragColor=vec4(b*vec3(.976,1.,.976)+n/200.,1.);}`);
     gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return; gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
@@ -409,7 +445,9 @@ pearl.onload = cord; pearl.src = '/faq/chain-front.png'; new ResizeObserver(cord
 }
 }
 </script>
+<script type="application/json" id="gp">[[[32.5, 10.5], [34.4, 12.9], [36.4, 15.4], [38.4, 17.8], [40.4, 20.2], [67.5, 10.5], [65.6, 12.9], [63.6, 15.4], [61.6, 17.8], [59.6, 20.2], [17.5, 25.4], [21.1, 25.4], [24.7, 25.4], [28.3, 25.4], [31.8, 25.4], [35.7, 25.4], [39.3, 25.4], [42.9, 25.4], [46.4, 25.4], [50.0, 25.4], [53.6, 25.4], [57.1, 25.4], [60.7, 25.4], [64.3, 25.4], [68.2, 25.4], [71.7, 25.4], [75.3, 25.4], [78.9, 25.4], [82.5, 25.4], [23.7, 39.5], [27.4, 39.5], [31.3, 39.5], [35.0, 39.5], [38.7, 39.5], [42.4, 39.5], [46.3, 39.5], [50.0, 39.5], [53.7, 39.5], [57.6, 39.5], [61.3, 39.5], [65.0, 39.5], [68.7, 39.5], [72.6, 39.5], [76.3, 39.5], [14.0, 53.5], [17.6, 53.5], [21.2, 53.5], [24.8, 53.5], [28.4, 53.5], [32.0, 53.5], [35.6, 53.5], [39.2, 53.5], [42.8, 53.5], [46.4, 53.5], [50.0, 53.5], [53.6, 53.5], [57.2, 53.5], [60.8, 53.5], [64.4, 53.5], [68.0, 53.5], [71.6, 53.5], [75.2, 53.5], [78.8, 53.5], [82.4, 53.5], [86.0, 53.5], [50.0, 28.9], [50.0, 32.5], [50.0, 36.0], [50.0, 43.0], [50.0, 46.5], [50.0, 50.0], [15.8, 68.4], [19.6, 68.4], [23.3, 68.4], [26.7, 68.4], [30.5, 68.4], [34.3, 68.4], [38.0, 68.4], [41.4, 68.4], [45.2, 68.4], [49.0, 68.4], [52.4, 68.4], [56.2, 68.4], [59.6, 68.4], [63.0, 68.4], [66.4, 68.4], [70.2, 68.4], [73.6, 68.4], [77.0, 68.4], [80.8, 68.4], [84.2, 68.4], [50.1, 57.3], [50.2, 61.0], [50.0, 64.7], [47.8, 71.7], [46.1, 74.8], [43.9, 77.8], [41.3, 80.3], [38.3, 82.3], [35.1, 83.9], [31.7, 85.3], [28.4, 86.6], [25.1, 87.7], [21.6, 88.9], [18.2, 90.1], [14.9, 91.2], [52.2, 71.4], [54.4, 74.5], [56.5, 77.2], [59.1, 79.9], [61.8, 82.2], [65.1, 84.0], [68.6, 85.5], [72.1, 86.8], [75.6, 87.9], [79.0, 89.0], [82.6, 90.1], [86.0, 91.2]], [[14.0, 10.5], [17.6, 10.5], [21.2, 10.5], [24.8, 10.5], [28.4, 10.5], [32.0, 10.5], [35.6, 10.5], [39.2, 10.5], [42.8, 10.5], [46.4, 10.5], [50.0, 10.5], [53.6, 10.5], [57.2, 10.5], [60.8, 10.5], [64.4, 10.5], [68.0, 10.5], [71.6, 10.5], [75.2, 10.5], [78.8, 10.5], [82.4, 10.5], [86.0, 10.5], [14.0, 14.1], [14.0, 17.7], [14.0, 21.3], [14.0, 24.9], [14.0, 28.5], [14.0, 32.5], [14.0, 36.1], [14.0, 39.7], [14.0, 43.3], [14.0, 46.8], [14.0, 50.4], [14.0, 54.0], [14.0, 57.6], [14.0, 61.2], [14.0, 64.8], [14.0, 68.4], [14.0, 72.4], [14.0, 76.0], [14.0, 79.6], [14.0, 83.2], [14.0, 86.8], [14.0, 90.4], [86.0, 14.1], [86.0, 17.7], [86.0, 21.3], [86.0, 24.9], [86.0, 28.5], [86.0, 32.5], [86.0, 36.1], [86.0, 39.7], [86.0, 43.3], [86.0, 46.8], [86.0, 50.4], [86.0, 54.0], [86.0, 57.6], [86.0, 61.2], [86.0, 64.8], [86.0, 68.4], [86.0, 72.4], [86.0, 76.0], [86.0, 79.6], [86.0, 83.2], [86.0, 86.8], [86.0, 90.4], [17.6, 90.4], [21.2, 90.4], [24.8, 90.4], [28.4, 90.4], [32.0, 90.4], [35.6, 90.4], [39.2, 90.4], [42.8, 90.4], [46.4, 90.4], [50.0, 90.4], [53.6, 90.4], [57.2, 90.4], [60.8, 90.4], [64.4, 90.4], [68.0, 90.4], [71.6, 90.4], [75.2, 90.4], [78.8, 90.4], [82.4, 90.4], [23.7, 30.7], [27.1, 30.7], [30.8, 30.7], [34.2, 30.7], [37.6, 30.7], [41.3, 30.7], [44.7, 30.7], [48.2, 30.7], [51.8, 30.7], [55.3, 30.7], [58.7, 30.7], [62.4, 30.7], [65.8, 30.7], [69.2, 30.7], [72.9, 30.7], [76.3, 30.7], [27.2, 42.1], [30.7, 42.1], [34.2, 42.1], [37.7, 42.1], [41.2, 42.1], [44.7, 42.1], [27.2, 57.0], [30.7, 57.0], [34.2, 57.0], [37.7, 57.0], [41.2, 57.0], [44.7, 57.0], [27.2, 45.8], [27.2, 49.6], [27.2, 53.3], [44.7, 45.8], [44.7, 49.6], [44.7, 53.3], [23.7, 72.8], [27.2, 72.2], [30.7, 71.6], [34.2, 70.9], [37.7, 70.3], [41.2, 69.7], [44.7, 69.1], [48.2, 68.4], [54.4, 18.4], [54.5, 22.5], [54.8, 26.6], [55.8, 34.4], [56.4, 38.0], [57.0, 41.7], [57.7, 45.4], [58.4, 49.0], [59.4, 52.7], [60.5, 56.2], [61.9, 59.7], [63.3, 63.2], [64.8, 66.5], [66.5, 69.7], [68.4, 72.8], [70.8, 75.5], [73.7, 77.5], [77.1, 78.1], [78.1, 74.8], [78.1, 71.1], [78.1, 67.5], [73.7, 42.1], [72.3, 45.1], [71.0, 48.3], [69.6, 51.4], [68.3, 54.4], [66.8, 57.3], [65.2, 60.3], [61.3, 66.1], [59.3, 68.6], [57.0, 71.2], [54.6, 73.9], [52.3, 76.4], [50.0, 78.9], [64.9, 17.5], [67.9, 19.6], [70.7, 21.6], [73.7, 23.7]], [[36.0, 9.6], [34.6, 12.8], [33.4, 15.9], [32.2, 18.8], [30.9, 21.9], [29.5, 25.0], [28.0, 27.9], [26.3, 30.7], [24.0, 33.8], [21.8, 36.5], [19.1, 39.4], [16.5, 42.1], [14.0, 44.7], [11.4, 47.4], [26.3, 38.0], [26.3, 41.3], [26.3, 44.9], [26.3, 48.6], [26.3, 52.2], [26.3, 55.5], [26.3, 59.1], [26.3, 62.8], [26.3, 66.4], [26.3, 69.7], [26.3, 73.4], [26.3, 77.0], [26.3, 80.6], [26.3, 84.0], [26.3, 87.6], [26.3, 91.2], [39.5, 43.9], [43.2, 43.3], [46.8, 42.8], [50.5, 42.3], [54.2, 41.8], [57.9, 41.2], [61.3, 40.7], [64.8, 40.2], [68.2, 39.8], [71.6, 39.3], [74.8, 38.8], [78.3, 38.3], [81.7, 37.8], [85.2, 37.3], [88.6, 36.8], [55.3, 9.6], [55.5, 13.0], [55.7, 16.5], [55.9, 20.2], [56.1, 23.7], [56.3, 27.3], [56.6, 30.6], [56.9, 34.2], [57.4, 37.7], [58.6, 45.0], [59.3, 48.3], [60.1, 52.0], [61.0, 55.3], [62.0, 58.9], [63.1, 62.3], [64.4, 65.9], [65.7, 69.0], [67.2, 72.3], [69.0, 75.5], [70.9, 78.7], [73.0, 81.8], [75.2, 84.6], [77.6, 87.4], [80.4, 89.5], [84.0, 89.8], [87.0, 87.8], [88.4, 84.6], [88.7, 81.0], [88.7, 77.4], [88.6, 73.7], [70.2, 13.2], [72.5, 15.4], [74.7, 17.7], [77.0, 20.0], [79.3, 22.3], [81.6, 24.6]], [[12.3, 12.3], [15.8, 12.3], [19.3, 12.3], [22.8, 12.3], [26.3, 12.3], [29.8, 12.3], [33.3, 12.3], [36.8, 12.3], [12.3, 15.9], [12.3, 19.7], [12.3, 23.3], [12.3, 27.2], [12.3, 30.8], [12.3, 34.4], [12.3, 38.0], [12.3, 41.8], [12.3, 45.4], [12.3, 49.0], [12.3, 52.6], [12.3, 56.5], [12.3, 60.1], [12.3, 64.0], [12.3, 67.5], [36.8, 15.9], [36.8, 19.7], [36.8, 23.3], [36.8, 27.2], [36.8, 30.8], [36.8, 34.4], [36.8, 38.0], [36.8, 41.8], [36.8, 45.4], [36.8, 49.0], [36.8, 52.6], [36.8, 56.5], [36.8, 60.1], [36.8, 64.0], [36.8, 67.5], [15.8, 30.7], [19.3, 30.7], [22.8, 30.7], [26.3, 30.7], [29.8, 30.7], [33.3, 30.7], [15.8, 49.1], [19.3, 49.1], [22.8, 49.1], [26.3, 49.1], [29.8, 49.1], [33.3, 49.1], [15.8, 67.5], [19.3, 67.5], [22.8, 67.5], [26.3, 67.5], [29.8, 67.5], [33.3, 67.5], [18.4, 74.6], [16.7, 77.7], [14.9, 80.9], [13.2, 84.0], [11.4, 87.2], [9.6, 90.4], [30.7, 74.6], [32.5, 77.5], [34.2, 80.5], [36.0, 83.5], [37.7, 86.5], [39.5, 89.5], [48.2, 20.2], [52.0, 20.2], [55.9, 20.2], [59.6, 20.2], [63.1, 20.2], [66.6, 20.2], [70.1, 20.2], [73.6, 20.2], [77.1, 20.2], [81.2, 20.2], [85.4, 20.2], [89.5, 20.2], [50.9, 30.7], [55.2, 30.7], [59.7, 30.7], [63.1, 30.7], [66.7, 30.7], [70.1, 30.7], [73.7, 30.7], [77.1, 30.7], [80.4, 30.7], [83.6, 30.7], [86.8, 30.7], [44.7, 41.2], [48.5, 41.2], [52.3, 41.2], [55.9, 41.2], [59.7, 41.2], [63.9, 41.2], [68.4, 41.2], [72.9, 41.2], [77.2, 41.2], [81.0, 41.2], [84.8, 41.2], [88.3, 41.2], [92.1, 41.2], [59.6, 10.5], [59.6, 13.7], [59.6, 17.0], [59.6, 23.7], [59.6, 27.1], [59.6, 34.2], [59.6, 37.7], [77.2, 10.5], [77.2, 13.7], [77.2, 17.0], [77.2, 23.7], [77.2, 27.1], [77.2, 34.2], [77.2, 37.7], [50.9, 53.5], [54.4, 53.5], [57.9, 53.5], [61.4, 53.5], [64.9, 53.5], [68.4, 53.5], [71.9, 53.5], [75.4, 53.5], [78.9, 53.5], [82.5, 53.5], [86.0, 53.5], [50.9, 57.3], [50.9, 61.1], [50.9, 64.8], [50.9, 68.6], [50.9, 72.6], [50.9, 76.3], [50.9, 80.1], [50.9, 83.7], [50.9, 87.5], [50.9, 91.2], [86.0, 57.1], [86.1, 60.8], [86.3, 64.7], [86.4, 68.3], [86.4, 72.5], [86.5, 76.1], [86.5, 79.6], [86.4, 83.1], [86.1, 86.7], [85.2, 89.9], [82.3, 91.6], [78.9, 91.2], [68.4, 45.3], [68.4, 49.5], [68.4, 57.4], [68.4, 61.1], [68.4, 64.9], [68.4, 68.8], [68.4, 72.5], [68.4, 76.3], [54.4, 64.9], [57.9, 64.9], [61.4, 64.9], [64.9, 64.9], [71.9, 64.9], [75.4, 64.9], [78.9, 64.9], [82.5, 64.9], [43.9, 76.3], [47.2, 76.3], [54.5, 76.3], [57.9, 76.3], [61.5, 76.3], [64.8, 76.3], [72.1, 76.3], [75.7, 76.3], [79.3, 76.3], [82.9, 76.3], [89.2, 76.3], [92.1, 76.3]]]</script>
+<script>window.U = n => '/coat/p/' + n + '.webp';</script>
 <script src="/nav.js"></script>
-<script type="module" src="/trip/trip.js"></script>
+<script type="module">import '/coat/lib/app.js'; import { start } from '/coat/lib/site.js'; import { make } from '/coat/lib/f.js'; start(make,U,U('thumb'),U('thumb')).then(m=>m&&m.tk(TICK));</script>
 </body>
 </html>
