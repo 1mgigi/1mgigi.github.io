@@ -68,7 +68,7 @@ body.voided .hero p{display:none}
 <div class="r" id="lineRow" hidden><span>LINE 名稱</span><b id="lineName"></b></div>
 <div class="r"><span>商品總金額</span><span id="sub"></span></div>
 <div class="r"><span>寄送方式</span><span id="ship"></span></div>
-<div class="r" id="discRow" hidden><span>賣貨便取貨時付</span><span id="disc"></span></div>
+<div class="r" id="discRow" hidden><span id="discLab">賣貨便取貨時付</span><span id="disc"></span></div>
 <div class="r tot"><span id="totalLab">應匯款金額</span><b id="total"></b></div>
 </section>
 <a class="lost" href="https://line.me/R/ti/p/@144oemxd">用 LINE 問我們</a>
@@ -115,7 +115,8 @@ input:focus{border-color:var(--pine);outline:none}
 <form id="f" novalidate>
 <div><label for="name">收件人姓名</label><input type="text" id="name" autocomplete="name"></div>
 <div><label for="phone">手機號碼</label><input type="tel" id="phone" autocomplete="tel" placeholder="09xxxxxxxx"></div>
-<div><label for="store">7-11 取貨門市</label><input type="text" id="store" placeholder="門市名稱或店號"></div>
+<div id="storeBox"><label for="store" id="storeLab">7-11 取貨門市</label><input type="text" id="store" placeholder="門市名稱或店號">
+<p class="hint" id="storeHint">只提供 7-11 門市取貨</p></div>
 <div><label for="last5">匯款帳號末五碼</label><input type="text" id="last5" inputmode="numeric" maxlength="5" placeholder="5 位數字">
 <p class="hint">無卡存款請填 00000 即可</p></div>
 <div><span class="lbl">匯款截圖</span>
@@ -334,9 +335,28 @@ const dec = h => { try {
 let order = DEF;
 function payOf(o){ if (o.p) return Number(String(o.p).replace(/[^\d.]/g,'')) || 0; const a = Number(String(o.a).replace(/[^\d.]/g,'')) || 0; const rest = a % 100; return Math.max(0, a - (rest < 20 ? rest + 100 : rest)); }
 
+// 怎麼寄決定要問什麼：賣貨便問 7-11 門市，宅配問地址，面交不用問
+const SHIP = {
+  mart:{lab:'7-11 取貨門市', ph:'門市名稱或店號', out:'7-11 門市', pay:'賣貨便取貨時付', cod:'取貨時付', box:'取件門市', sent:'約兩天配達指定門市'},
+  home:{lab:'收件地址', ph:'縣市、區、路名、門牌、樓層', out:'收件地址', pay:'宅配貨到付款', cod:'貨到付款', box:'收件地址', sent:'會送到您填的地址'},
+  meet:{lab:'', ph:'', out:'交貨方式', pay:'面交時付', cod:'面交時付', box:'交貨方式', sent:'會照約好的方式交貨'},
+  other:{lab:'取貨門市或收件地址', ph:'門市名稱，或完整地址', out:'取貨門市或地址', pay:'收到時付', cod:'收到時付', box:'取貨門市或地址', sent:'會送到您填的地方'}
+};
+const shipKind = s => { s = String(s || '').trim(); return !s || /賣貨便|7\s*-?\s*(11|eleven)|小七/i.test(s) ? 'mart' : /宅|黑貓|郵|貨運|快遞/.test(s) ? 'home' : /面交|自取/.test(s) ? 'meet' : 'other'; };
+const shipOf = o => SHIP[shipKind((o || order).s)];
+// 後台只有一格放門市，地址前面加「宅配」，才不會被當成門市
+const storeOut = t => { const k = shipKind(order.s); return k === 'home' && t && !/^宅配/.test(t) ? '宅配 ' + t : k === 'meet' ? order.s : t; };
+const storeIn = t => String(t || '').replace(/^宅配\s+/, '');
+const OTHER_MART = /全家|family\s*mart|萊爾富|hi-?life|ok\s*(超商|便利|mart)|^ok/i;
+function shipDraw(){
+  const S = shipOf(), k = shipKind(order.s);
+  $('discLab').textContent = S.pay; $('storeBox').hidden = k === 'meet'; $('storeHint').hidden = k !== 'mart';
+  $('storeLab').textContent = S.lab; $('store').placeholder = S.ph;
+  if (k === 'home') $('store').setAttribute('autocomplete', 'street-address'); else $('store').removeAttribute('autocomplete');
+}
 let ready = true;
 function show(o){
-  order = o;
+  order = o; shipDraw();
   $('item').textContent = order.i || '';
   $('lineRow').hidden = !order.l; $('lineName').textContent = order.l || '';
   $('sub').textContent = money(order.a);
@@ -354,7 +374,7 @@ function blank(msg, title){
   $('sub').textContent = '—'; $('ship').textContent = '—'; $('total').textContent = '—';
 }
 function repText(o, p){
-  return [`訂單代號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `7-11 門市：${p.st || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
+  return [`訂單代號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `${shipOf(o).out}：${storeIn(p.st) || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
 }
 // ===== 重新填寫：更新原本那筆訂單 =====
 // redo 有值＝正在改已經送出的訂單；shots＝之前傳過幾張截圖，inv＝發票已經開了
@@ -384,7 +404,7 @@ async function askRedo(id){
 function fillLast(){
   let t = ''; try { t = localStorage.getItem(sentKey()) || ''; } catch (e) {}
   const g = k => { const m = t.match(new RegExp('^' + k + '：(.*)$', 'm')), v = m ? m[1].trim() : ''; return /[*]|^—$/.test(v) ? '' : v; };
-  [['name', '收件人'], ['phone', '電話'], ['store', '7-11 門市'], ['last5', '匯款末五碼']].forEach(([id, k]) => { if (!$(id).value) $(id).value = g(k); });
+  [['name', '收件人'], ['phone', '電話'], ['store', shipOf().out], ['last5', '匯款末五碼']].forEach(([id, k]) => { if (!$(id).value) $(id).value = g(k); });
   const m = g('電子發票').match(/^(手機條碼|Email|公司統編) (.+)$/);
   if (!m || $('invVal').value) return;
   const k = Object.keys(INVNAME).find(x => INVNAME[x] === m[1]), v = m[2].split('／');
@@ -395,7 +415,7 @@ function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1) || urlC
 // 「欄名：內容」一行一項；商品可能有好幾行，接在前一項後面
 function drawEnd(txt){
   const box = $('endText'), rows = []; box.textContent = '';
-  String(txt || '').split('\n').forEach(t => { const m = t.match(/^(訂單代號|商品|匯款金額|匯款末五碼|匯款截圖|收件人|電話|7-11 門市|電子發票|送出時間)：(.*)$/); if (m) rows.push([m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += '\n' + t; });
+  String(txt || '').split('\n').forEach(t => { const m = t.match(/^(訂單代號|商品|匯款金額|匯款末五碼|匯款截圖|收件人|電話|7-11 門市|收件地址|交貨方式|取貨門市或地址|電子發票|送出時間)：(.*)$/); if (m) rows.push([m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += '\n' + t; });
   rows.forEach(r => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1].replace(/｜LINE：/, '\nLINE：'); d.append(a, b); box.append(d); });
 }
 // ===== 訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 到台灣整理中（不給客人看，當成 2）、4 已寄出、-1 已取消 =====
@@ -421,7 +441,7 @@ function drawProg(r){
   // 動畫和官網查進度共用：已寄出放台灣地圖，已下單或還在路上的放地球（只放一顆）
   const gk = all.includes(2) ? 2 : all.includes(1) ? 1 : 0, cs = [...new Set(os.filter(o => (o.ls || []).some(l => l.s === 4)).map(o => o.ct || ''))], city = cs.length === 1 ? cs[0] : '', show = [];
   all.forEach(s => {
-    const its = ls.filter(l => l.s === s), g = el('div', '', 'pg' + (s < 0 ? ' off' : '')), say = PG_SAY[s]; if (!say) return;
+    const its = ls.filter(l => l.s === s), g = el('div', '', 'pg' + (s < 0 ? ' off' : '')), say = s === 4 && PG_SAY[4] ? [PG_SAY[4][0], shipOf().sent].concat(PG_SAY[4].slice(2)) : PG_SAY[s]; if (!say) return;
     g.append(el('h3', say[0]));
     const sd = s === 4 && (its.find(l => l.sd) || {}).sd;
     if (say[1]) g.append(el('p', (sd ? sd + ' 寄出 ' : '') + say[1], 'say'));
@@ -785,7 +805,10 @@ function collect(){
   const bad = [], need = (ok, id, msg) => { if (!ok) bad.push([id, msg]); };
   need(v('name'), 'name', '請填收件人姓名');
   need(/^09\d{8}$/.test(phone), 'phone', phone ? '手機號碼要 09 開頭、共 10 位數字' : '請填手機號碼');
-  need(v('store'), 'store', '請填取貨門市');
+  const sk = shipKind(order.s), st = v('store'), sn = st.normalize('NFKC');
+  if (sk === 'mart') need(st && !OTHER_MART.test(sn), 'store', st ? '這裡只能寄到 7-11，請改填 7-11 的門市' : '請填取貨門市');
+  else if (sk === 'home') need(st.length >= 8 && /[縣市]/.test(st) && /[0-9一二三四五六七八九十]+\s*(號|樓|之|-)|\d/.test(sn), 'store', st ? '地址要寫完整，包含縣市、路名和門牌號碼' : '請填收件地址');
+  else if (sk === 'other') need(st, 'store', '請填取貨門市或收件地址');
   need(/^\d{5}$/.test(v('last5')), 'last5', v('last5') ? '末五碼要剛好 5 位數字' : '請填匯款帳號末五碼');
   need(shots.length || (redo && redo.shots), 'shotIn', '請上傳匯款截圖');
   if (k === 'carrier') need(/^\/[0-9A-Z.+-]{7}$/.test(iv), 'invVal', iv ? '手機條碼是 / 開頭、共 8 碼，例：/ABC1234' : '請填手機條碼');
@@ -793,7 +816,7 @@ function collect(){
   else need(/^\d{8}$/.test(iv), 'invVal', iv ? '統一編號要 8 位數字' : '請填統一編號');
   const invData = k === 'tax' && v('invMail') ? `${iv}／${v('invMail')}` : iv;
   const ln = order.l || '';
-  const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:phone, store:v('store'), invType:INVNAME[k], invVal:invData, code:order.id || '', uid:LINE_UID};
+  const d = {item:ln ? `${order.i}｜LINE：${ln}` : order.i, amt:money(payOf(order)), last5:v('last5'), name:v('name'), phone:phone, store:storeOut(st), invType:INVNAME[k], invVal:invData, code:order.id || '', uid:LINE_UID};
   return {err, bad, d};
 }
 // 送出後，由客人自己的 LINE 把「訂單已成立」圖卡傳進 1mgigi 聊天室（不佔官方帳號的推播額度）
@@ -803,8 +826,8 @@ function cardOf(d, again){
   const row = (k, v) => ({type:'box', layout:'horizontal', spacing:'md', contents:[text(k, {color:'#5D6C67', flex:4}), text(v, {flex:7, align:'end'})]});
   const num = n => Number(String(n).replace(/[^\d.]/g,'')) || 0, off = num(order.a) - payOf(order);
   const rows = [row('訂單代號', d.code), row('商品金額', money(order.a))];
-  if (off > 0) rows.push(row('取貨時付', money(off)));
-  rows.push(row('取件門市', d.store), row('電子發票', d.invType + ' ' + d.invVal));
+  if (off > 0) rows.push(row(shipOf().cod, money(off)));
+  rows.push(row(shipOf().box, storeIn(d.store)), row('電子發票', d.invType + ' ' + d.invVal));
   const uri = 'https://liff.line.me/' + LIFF_ID + '?o=' + d.code;
   return {type:'flex', altText:'1mgigi ' + (again ? '訂單資料已更新（' : '訂單已成立（') + s(d.code) + '）', contents:{
     type:'bubble', size:'mega',
@@ -916,7 +939,7 @@ $('send').addEventListener('click', async () => {
 匯款截圖：${shots.length ? shots.length + ' 張' : kept ? '之前已收到' : '0 張'}
 收件人：${d.name}
 電話：${d.phone}
-7-11 門市：${d.store}
+${shipOf().out}：${storeIn(d.store)}
 電子發票：${d.invType} ${d.invVal}`);
   setRedo(null); $('send').textContent = '已送出';
   if (again) { pgFor = ''; loadProg(d.code); }
