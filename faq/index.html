@@ -46,9 +46,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:clamp(120px,15vw,230px);background:linear-gradient(#a9d6cf00,#a9d6cf1f 22%,#a9d6cf80 50%,#a9d6cfe0 78%,#a9d6cf);pointer-events:none}
 .silk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.end>.wrap{position:relative;z-index:2}
 .top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:15px}
-.top h1{font-size:16px;font-weight:500}.top{line-height:1.35;padding-top:8px;align-items:flex-start}.top span{display:block}#pause{text-align:right}
-/* 暫停接單：深色底，一打開就看得到 */
-.top #pause{padding:7px 13px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:600;white-space:nowrap}
+.top h1{font-size:16px;font-weight:500}.top{line-height:1.35;padding-top:8px;align-items:flex-start}.top span{display:block}
 .grid{display:grid;position:relative;z-index:1;padding-bottom:40px}
 
 /* 會轉的吊牌：--hy 孔的高度、--hr 孔半徑、--k 珍珠鍊的放大倍率、--top 吊牌上緣 */
@@ -233,7 +231,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  --pearl:url(chain-front.png) -63.8px -403px/144.6px auto no-repeat}
 @media(min-width:900px){:root{--sh:0 1px 1px -.5px rgba(11,58,52,.07),0 2px 4px -1px rgba(11,58,52,.06),0 5px 10px -3px rgba(11,58,52,.06),0 12px 20px -10px rgba(11,58,52,.08);--shb:inset 0 1px 0 #ffffff2b,0 1px 2px rgba(15,33,30,.14),0 3px 6px -2px rgba(15,33,30,.12),0 8px 14px -8px rgba(15,33,30,.18)}}
 /* 黑色按鈕：上緣一道細光、下面有影子，按下去影子收起來 */
-.line,.track form button,.top #pause{box-shadow:var(--shb)}.line,.track form button{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.line,.track form button{box-shadow:var(--shb)}.line,.track form button{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
 .line:active,.track form button:active{box-shadow:inset 0 1px 0 #ffffff1f,0 1px 2px rgba(15,33,30,.25)}
 .line.sub2{background:linear-gradient(180deg,#ffffffeb,#e3f4f1d9);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px #7fb5ad4d,var(--sh)}
 .line.sub2:active{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(11,58,52,.2)}
@@ -273,7 +271,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 
 <main>
 <div class="stage"><div class="wrap">
- <header class="top"><h1><span>1mgigi </span><span>美國代購</span></h1><p id="pause" hidden><span>1/5 前</span><span>暫停接單</span></p></header>
+ <header class="top"><h1><span>1mgigi </span><span>美國代購</span></h1></header>
  <div class="grid">
   <div class="hang" id="hang">
    <div class="chain"></div>
@@ -451,7 +449,6 @@ const show = () => $(mob.matches ? 'hang' : 'ans').scrollIntoView({block:'neares
 
 
 addEventListener('touchstart', () => {}, {passive:true});   // iPhone 要有這行，按下去才會有反應
-$('pause').hidden = Date.now() >= new Date(2027, 0, 5).getTime();
 // 手機把答案搬到吊牌上，電腦放在右邊
 function place() {
   if (mob.matches) $('back').append($('ans'));
