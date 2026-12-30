@@ -265,6 +265,11 @@ section{padding-block:clamp(48px,7vw,96px)}
 @media(hover:hover){.row button:hover{transform:translateY(-4px)}.row button:active{transform:scale(.98)}.line:hover,.track form button:hover{transform:translateY(-1px)}.line:active,.track form button:active{transform:scale(.97)}.zoom button:hover{background:#ffffff26}}
 @supports (corner-shape:squircle){.res>.pg,.slip>div{corner-shape:squircle;border-radius:32px}.pg.sky .gl,.slip img{corner-shape:squircle;border-radius:22px}.row button{corner-shape:squircle;border-radius:26px}}
 @media(prefers-reduced-motion:reduce){.line,.track form button,.list button,.row button,.zoom button,.res>.pg{transition:none}.row button:hover,.row button:active,.line:hover,.track form button:hover,.list button:active{transform:none}}
+/* 電腦版的背景是細緞：一張大圖加一塊無縫的絲線細紋，手機維持原本的 mint.jpg。網址從根目錄寫，這段搬到別頁也能用 */
+@media(min-width:900px){
+ .stage,.end,.pg .bg::before{background-image:url(/faq/weave.webp),url(/faq/satin.webp);background-blend-mode:overlay,normal;background-repeat:repeat,no-repeat;background-size:256px,cover;background-position:0 0,50% 30%}
+ .end{background-position:0 0,50% 85%}.pg .bg::before{background-image:url(/faq/weave.webp),url(/faq/satin-card.webp)}
+}
 </style>
 </head>
 <body>
@@ -606,30 +611,39 @@ $('zoom').addEventListener('pointerup', e => { if (!zd) return; const dx = e.cli
 // 看得到結尾那顆「加 LINE」（或已經捲過它）時，把下面那列收起來
 new IntersectionObserver(e => { const x = e[e.length - 1]; document.querySelector('.dock').classList.toggle('off', x.isIntersecting || x.boundingClientRect.top < 0); }, {rootMargin:'0px 0px -52px', threshold:[0, 1]}).observe(document.querySelector('.end .line'));
 
-// 緞面背景慢慢起伏：拿原本那張圖輕輕推，顏色不變。看不到、手機設定減少動態、或不支援時就是原本的圖
-if (!calm) {
-  const im = new Image(); im.onload = () => [['.stage', .3], ['.end', .85]].forEach(([q, py]) => {
+// 緞面背景慢慢起伏：拿底下那張圖輕輕推，顏色不變。看不到、設定減少動態、或不支援時就是靜態的圖
+// 電腦（big）：大圖和絲線細紋一起推，畫布跟螢幕像素走，最多 2 倍；推的幅度小，靠邊收掉才不會露出邊
+let silkOff = [];
+function silk() {
+  silkOff.forEach(f => f()); const my = silkOff = [], big = !mob.matches, im = new Image(), tl = big ? new Image() : null;
+  const go = () => { if (my !== silkOff) return; [['.stage', .3], ['.end', .85]].forEach(([q, py]) => {
     const el = document.querySelector(q), c = document.createElement('canvas'), gl = c.getContext('webgl', {alpha:false, antialias:false, powerPreference:'low-power'}); if (!gl) return;
     const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(P, x); }, P = gl.createProgram();
     sh(gl.VERTEX_SHADER, 'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}');
-    sh(gl.FRAGMENT_SHADER, `precision highp float;uniform sampler2D m;uniform vec2 r,k,o;uniform float t,g;
+    sh(gl.FRAGMENT_SHADER, `precision highp float;uniform sampler2D m,w;uniform vec2 r,k,o,z;uniform float t,g;
 void main(){vec2 p=vec2(gl_FragCoord.x/r.x,1.-gl_FragCoord.y/r.y)*k+o;
 float x=p.x+g*(.06*sin(p.y*3.4+t*.42)+.035*sin(p.y*6.1-t*.33+1.3)),y=p.y+g*.045*sin(p.x*3.+t*.37+.6);
+${big ? 'vec2 f=smoothstep(0.,.14,p)*smoothstep(0.,.14,1.-p);x=mix(p.x,x,f.x*f.y);y=mix(p.y,y,f.x*f.y);' : ''}
 vec2 q=1.-abs(1.-abs(vec2(x,y)));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5;
-gl_FragColor=vec4(texture2D(m,q).rgb+n/200.,1.);}`);
+vec3 b=texture2D(m,q).rgb;${big ? 'float s=texture2D(w,(vec2(x,y)-o)*z).g;b=mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(.5,b));' : ''}
+gl_FragColor=vec4(b+n/200.,1.);}`);
     gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return; gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
-    const u = n => gl.getUniformLocation(P, n), ur = u('r'), uk = u('k'), uo = u('o'), ut = u('t'), ug = u('g'); let T = 0, last = 0, on = false, raf = 0;
-    const draw = () => { gl.uniform1f(ut, T); gl.uniform1f(ug, Math.min(1, T / 5)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    if (big) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tl); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.uniform1i(gl.getUniformLocation(P, 'w'), 1); }
+    const u = n => gl.getUniformLocation(P, n), ur = u('r'), uk = u('k'), uo = u('o'), ut = u('t'), ug = u('g'), uz = u('z'); let T = 0, last = 0, on = false, raf = 0;
+    const draw = () => { gl.uniform1f(ut, T); gl.uniform1f(ug, (big ? .42 : 1) * Math.min(1, T / 5)); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     // 位置算法跟 background-size:cover 一樣，換上去看不出來
-    const fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; c.width = Math.ceil(W / 2); c.height = Math.ceil(H / 2); const s = Math.max(W / im.width, H / im.height), kx = W / s / im.width, ky = H / s / im.height; gl.viewport(0, 0, c.width, c.height); gl.uniform2f(ur, c.width, c.height); gl.uniform2f(uk, kx, ky); gl.uniform2f(uo, (1 - kx) * .5, (1 - ky) * py); draw(); };
+    const fit = () => { const W = el.clientWidth, H = el.clientHeight; if (!W || !H) return; const D = big ? Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / W / H)) : .5; c.width = Math.ceil(W * D); c.height = Math.ceil(H * D); const s = Math.max(W / im.width, H / im.height), kx = W / s / im.width, ky = H / s / im.height; gl.viewport(0, 0, c.width, c.height); gl.uniform2f(ur, c.width, c.height); gl.uniform2f(uk, kx, ky); gl.uniform2f(uo, (1 - kx) * .5, (1 - ky) * py); if (big) gl.uniform2f(uz, im.width * s / 256, im.height * s / 256); draw(); };
     const tick = now => { raf = on ? requestAnimationFrame(tick) : 0; if (now - last < 32) return; T += Math.min(.1, (now - last) / 1000); last = now; draw(); };
-    c.className = 'silk'; c.setAttribute('aria-hidden', 'true'); c.addEventListener('webglcontextlost', () => { on = false; c.remove(); }); el.prepend(c); fit(); new ResizeObserver(fit).observe(el);
-    new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }).observe(el);
-  }); im.src = 'mint.jpg';
+    c.className = 'silk'; c.setAttribute('aria-hidden', 'true'); c.addEventListener('webglcontextlost', () => { on = false; c.remove(); }); el.prepend(c); fit(); const ro = new ResizeObserver(fit); ro.observe(el);
+    const io = new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }); io.observe(el);
+    silkOff.push(() => { on = false; ro.disconnect(); io.disconnect(); c.remove(); const x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); });
+  }); };
+  if (big) { im.src = '/faq/satin.webp'; tl.src = '/faq/weave.webp'; Promise.all([im.decode(), tl.decode()]).then(go, () => {}); } else { im.onload = go; im.src = 'mint.jpg'; }
 }
+if (!calm) { silk(); mob.addEventListener('change', silk); }
 
 // 結尾的 logo：第一次看到時照筆順寫出來，寫完就拿掉遮罩
 if (!calm) {
