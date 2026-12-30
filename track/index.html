@@ -26,7 +26,7 @@
 @font-face{font-family:"Gigi Serif";font-weight:100 500;font-display:swap;src:url(/faq/serif-add-500.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 @font-face{font-family:"Gigi Serif";font-weight:600 900;font-display:swap;src:url(/faq/serif-add-600.woff2) format("woff2");unicode-range:U+8FFD,U+8E64,U+8F38,U+98A8,U+55CE}
 :root{--tf:"Source Serif 4","Gigi Serif","Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Noto Serif TC","Songti TC",serif;--en:var(--tf)}
-[data-look=mint]{color-scheme:light;--bg:#abd1c7;--bg2:#c8e2da;--ink:#0f211e;--soft:#26443e;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
+[data-look=mint]{color-scheme:light;--bg:#addacf;--bg2:#cbe7df;--ink:#0f211e;--soft:#26443e;--line:#0f211e33;--btn:#0f211e;--btnink:#f1f7f5;--edge:#6fa8a0}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--en);-webkit-font-smoothing:antialiased;overflow-x:clip;}
@@ -51,7 +51,7 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 .dock{border-top:0;box-shadow:inset 0 1px 0 #ffffffd9,0 -1px 2px rgba(11,58,52,.06),0 -6px 16px -4px rgba(11,58,52,.12),0 -18px 32px -14px rgba(11,58,52,.14)}.dock.off{box-shadow:none}
 /* 查訂單進度 */
 /* 開頭的緞面先變成單一薄荷綠，再慢慢淡到底色，跟結尾同一種接法 */
-.track{padding-bottom:0;position:relative}.track>.wrap{position:relative;z-index:1}.track::before{content:"";position:absolute;inset:0 0 auto;height:clamp(150px,16vw,250px);background:linear-gradient(#95c3b8,#95c3b8e0 22%,#95c3b880 50%,#95c3b81f 78%,#95c3b800);pointer-events:none}
+.track{padding-bottom:0;position:relative}.track>.wrap{position:relative;z-index:1}.track::before{content:"";position:absolute;inset:0 0 auto;height:clamp(150px,16vw,250px);background:linear-gradient(#a6d6ca,#a6d6cae0 22%,#a6d6ca80 50%,#a6d6ca1f 78%,#a6d6ca00);pointer-events:none}
 .track .sub{margin-top:10px;color:var(--soft)}
 .track form{position:relative;margin-top:22px;max-width:430px}
 /* 查詢欄位：凹進去的一整顆，按鈕嵌在右邊，不要黑框 */
@@ -109,12 +109,12 @@ section h2{font-size:calc(clamp(30px,4.4vw,44px)*var(--hs,1))!important}.steps b
 /* 下面那列：不用線，用往上的影子浮起來 */
 .dock{border-top:0;box-shadow:inset 0 1px 0 #ffffffd9,0 -1px 2px rgba(11,58,52,.06),0 -6px 16px -4px rgba(11,58,52,.12),0 -18px 32px -14px rgba(11,58,52,.14)}.dock.off{box-shadow:none}
 /* 進度卡 */
-.res>.pg{box-shadow:inset 0 1px 0 #ffffffb3,var(--sh);transition:box-shadow .35s;border-radius:20px}.res.op>.pg{box-shadow:inset 0 1px 0 #ffffffb3}.res>.pg.off{background:#c8e2da}
+.res>.pg{box-shadow:inset 0 1px 0 #ffffffb3,var(--sh);transition:box-shadow .35s;border-radius:20px}.res.op>.pg{box-shadow:inset 0 1px 0 #ffffffb3}.res>.pg.off{background:#cbe7df}
 .pg.sky .gl{border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff80,inset 0 1px 0 #fff,0 6px 14px -6px rgba(11,58,52,.22)}
 @supports (corner-shape:squircle){.res>.pg{corner-shape:squircle;border-radius:32px}.pg.sky .gl{corner-shape:squircle;border-radius:22px}} 
 /* ===== 查進度自己一頁：電腦左邊查詢、右邊結果；手機由上往下。還沒查之前，結果的位置放一顆慢慢轉的地球 ===== */
 .stage{position:absolute;inset:0 0 auto;height:min(100vh,960px);height:min(100svh,960px);overflow:hidden;background:var(--bg)}
-.stage::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(#abd1c700,#abd1c733 25%,#abd1c799 55%,#abd1c7e6 82%,#abd1c7);pointer-events:none}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(#addacf00,#addacf33 25%,#addacf99 55%,#addacfe6 82%,#addacf);pointer-events:none}
 .top .line{color:var(--ink);min-height:32px;padding:0 14px;font-size:13px;font-weight:600;position:relative}.top .line::after{content:"";position:absolute;inset:-7px -6px}
 /* 卡片和背景是同一種緞面，加一圈亮邊才分得開 */
 .res>.pg.sky{box-shadow:inset 0 0 0 1px #ffffff8c,inset 0 1px 0 #ffffffd9,var(--sh)}
@@ -136,8 +136,8 @@ main{position:relative;min-height:100vh;min-height:100svh;overflow:clip}
 @media(prefers-reduced-motion:reduce){.idle,.line,.track form button,.res>.pg{transition:none}.line:hover,.track form button:hover,.line:active,.track form button:active{transform:none}.pg.wt::after{display:none}}
 /* 背景是細緞：一張大圖加一塊無縫的絲線細紋。手機用比較淡的一組（-phone），電腦用明顯的一組。網址從根目錄寫，搬到別頁也能用 */
 .stage,.pg .bg::before{background-blend-mode:multiply,overlay,normal;background-repeat:repeat,repeat,no-repeat;background-size:auto,256px,cover;background-position:0 0,0 0,50% 30%}
-@media(max-width:899px){.stage{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}.pg .bg::before{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave-phone.webp),url(/faq/satin-card-phone.webp)}}
-@media(min-width:900px){.stage{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave.webp),url(/faq/satin.webp)}.pg .bg::before{background-image:linear-gradient(#e0e9e3,#e0e9e3),url(/faq/weave.webp),url(/faq/satin-card.webp)}}
+@media(max-width:899px){.stage{background-image:linear-gradient(#f9fff9,#f9fff9),url(/faq/weave-phone.webp),url(/faq/satin-phone.webp)}.pg .bg::before{background-image:linear-gradient(#f9fff9,#f9fff9),url(/faq/weave-phone.webp),url(/faq/satin-card-phone.webp)}}
+@media(min-width:900px){.stage{background-image:linear-gradient(#f9fff9,#f9fff9),url(/faq/weave.webp),url(/faq/satin.webp)}.pg .bg::before{background-image:linear-gradient(#f9fff9,#f9fff9),url(/faq/weave.webp),url(/faq/satin-card.webp)}}
 .track .also{margin-top:16px;font-size:15px;color:var(--soft);line-height:1.6}.track .also span{white-space:nowrap}
 main{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h))}
 @media(min-width:900px){.ask{top:calc(var(--nav-h) + 24px)}}
@@ -146,7 +146,7 @@ main{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h)
 <link rel="stylesheet" href="/nav.css">
 </head>
 <body>
-<header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/">主頁</a><a href="/faq/">常見問題</a><a href="/track/" aria-current="page">追蹤進度</a></nav></div></header>
+<header class="nav at0"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/">主頁</a><a href="/faq/">常見問題</a><a href="/track/" aria-current="page">追蹤進度</a></nav></div></header>
 
 <main>
 <div class="stage" aria-hidden="true"></div>
@@ -262,7 +262,7 @@ float x=p.x+g*(.06*sin(p.y*3.4+t*.42)+.035*sin(p.y*6.1-t*.33+1.3)),y=p.y+g*.045*
 vec2 f=smoothstep(0.,.14,p)*smoothstep(0.,.14,1.-p);x=mix(p.x,x,f.x*f.y);y=mix(p.y,y,f.x*f.y);
 vec2 q=1.-abs(1.-abs(vec2(x,y)));float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5)-.5;
 vec3 b=texture2D(m,q).rgb;float s=texture2D(w,(vec2(x,y)-o)*z).g;b=mix(2.*b*s,1.-2.*(1.-b)*(1.-s),step(.5,b));
-gl_FragColor=vec4(b*vec3(.878,.914,.890)+n/200.,1.);}`);
+gl_FragColor=vec4(b*vec3(.976,1.,.976)+n/200.,1.);}`);
     gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P); if (!gl.getProgramParameter(P, gl.LINK_STATUS)) return; gl.useProgram(P);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b);
