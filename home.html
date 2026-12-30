@@ -161,7 +161,7 @@ body{background:none}html{scrollbar-gutter:auto}
 body::before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;background:linear-gradient(#b4dbd0,#addacf);opacity:0;transition:opacity .6s;pointer-events:none}.flowing body::before{opacity:.5}
 .w{display:inline-block;white-space:nowrap}
 .still #open{--m:url(/coat/p/p1-m.webp);--w:url(/coat/p/p1-w.webp)}.still #close,#open>div{--m:url(/coat/p/p0-m.webp);--w:url(/coat/p/p0-w.webp)}.how{--cb:url(/faq/chain-back.png);--cf:url(/faq/chain-front.png)}
-.pinned{padding:0}#open>div,#how>div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#open{height:360vh;height:360svh;margin-top:calc(-1*var(--nav-h))}#how{height:900vh;height:900svh}
+.pinned{padding:0}#open>div,#how>div{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}#open{height:360vh;height:360svh;margin-top:calc(-1*var(--nav-h))}#how{height:640vh;height:640svh}
 html:not(.live) #open>div{background:var(--m) center/cover no-repeat}@media(min-aspect-ratio:1/1){html:not(.live) #open>div{background-image:var(--w)}}
 /* 美國代購：水鑽貼在緞面上，緊接在標籤後面 */
 .one{position:relative;z-index:1;margin-top:-22vh;margin-top:-22svh;padding:0 0 clamp(8px,2vh,28px);display:grid;place-items:center}
@@ -204,8 +204,9 @@ html:not(.live) #open>div{background:var(--m) center/cover no-repeat}@media(min-
 /* 客人回饋接到自介：緞面慢慢收成同一個底色 */
 .say{overflow:hidden}
 .still body{background:linear-gradient(97deg,#a5d3c7,#bfe2d8 12%,#aad5ca 24%,#a2cdc2 38%,#c6e4db 52%,#add6cb 63%,#a3cfc3 80%,#badfd5) fixed}.still #open{height:auto}.still #open>div{position:relative;height:100vh;background:var(--m) center/cover}.still .one{margin-top:0;padding-top:40px}@media(min-aspect-ratio:1/1){.still #open>div{background-image:var(--w)}}
-/* 第一幕只有外套：下面那列等拉鍊拉開才滑出來 */
-html:not(.still):not(.late) .dock{transform:translateY(100%);visibility:hidden}
+/* 往下滑的提示：在第一個畫面最下面，一開始捲就淡掉 */
+.down{position:absolute;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;justify-items:center;gap:2px;padding:9px 18px 7px;border-radius:99px;background:#e9f6f2d9;color:#0f211e;font-size:14px;line-height:1.3;font-weight:600;white-space:nowrap;box-shadow:inset 0 1px 0 #fff,0 1px 2px #0b3a3024,0 8px 16px -8px #0b3a3059;transition:opacity .3s,visibility .3s;pointer-events:none}.down svg{width:16px;height:9px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:down 2.4s cubic-bezier(.65,0,.35,1) infinite}
+html:has(.nav:not(.at0)) .down{opacity:0;visibility:hidden}html:has(.nav:not(.at0)) .down svg{animation-play-state:paused}@keyframes down{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}@media(prefers-reduced-motion:reduce){.down,.down svg{animation:none;transition:none}}
 /* 實拍和怎麼買直接鋪在緞面上，不要有一條接縫；客人回饋才慢慢變成淡薄荷 */
 .wall{background:none}.wall::before,.wall::after{content:none}.say{background:linear-gradient(#cbe7df00,#cbe7df 190px)}
 
@@ -228,7 +229,7 @@ html:not(.still):not(.late) .dock{transform:translateY(100%);visibility:hidden}
 <canvas id="gl" aria-hidden="true"></canvas>
 <header class="nav at0"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/" aria-current="page">主頁</a><a href="/faq/">常見問題</a><a href="/track/">追蹤進度</a></nav></div></header>
 <main>
-<section class="pinned" id="open" data-p=".94"><div><h1 class="sr">1mgigi 美國代購</h1></div></section>
+<section class="pinned" id="open" data-p=".94"><div><h1 class="sr">1mgigi 美國代購</h1><div class="down" aria-hidden="true">往下滑<svg viewBox="0 0 16 9"><path d="M2 1.5l6 5.5 6-5.5"/></svg></div></div></section>
 <section class="one"><div class="gems" role="img" aria-label="美國代購"><i><img data-n=gem_0_0  alt=""><img data-n=gem_0_1  alt=""><img data-n=gem_0_2  alt=""></i><i><img data-n=gem_1_0  alt=""><img data-n=gem_1_1  alt=""><img data-n=gem_1_2  alt=""></i><i><img data-n=gem_2_0  alt=""><img data-n=gem_2_1  alt=""><img data-n=gem_2_2  alt=""></i><i><img data-n=gem_3_0  alt=""><img data-n=gem_3_1  alt=""><img data-n=gem_3_2  alt=""></i></div></section>
 <section class="brands" id="brands"><div class="wrap">
  <h2>代購品牌</h2>
