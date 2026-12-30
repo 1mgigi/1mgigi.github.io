@@ -134,7 +134,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 .track input{display:block;width:100%;height:58px;border:0;border-radius:99px;-webkit-appearance:none;appearance:none;background:linear-gradient(180deg,#e4f4f1,#f7fdfb);box-shadow:inset 0 2px 5px #0b3a3433,inset 0 0 0 .5px #0b3a3426,0 1px 0 #ffffffcc;color:var(--ink);font:inherit;font-size:18px;letter-spacing:.06em;padding:0 100px 0 24px}.track input:focus-visible{outline-offset:2px;border-radius:99px}
 .track input::placeholder{color:#4b6b65;letter-spacing:.04em}
 .track form button{position:absolute;right:6px;top:6px;height:46px;padding:0 22px;border-radius:99px;background:var(--btn);color:var(--btnink);font-weight:500}
-.res{display:grid;gap:12px;margin-top:20px;max-width:520px}.res:empty{display:none}
+.res{display:grid;gap:12px;margin-top:20px;max-width:520px;align-content:start}.res:empty{display:none}
 .pg{background:linear-gradient(160deg,#eaf8f5,#c9ebe5);border-radius:16px;padding:20px}
 .pg h3{font-family:var(--tf);font-weight:600;font-size:23px;line-height:1.35;text-wrap:balance}.pg .st .line{margin-top:10px;min-height:44px}
 .pg .st{color:var(--soft);margin-top:4px}
@@ -153,6 +153,8 @@ section{padding-block:clamp(48px,7vw,96px)}
 .pg ol.pre .ok::before,.pg ol.pre .ok+.ok::after,.pg ol.run .ok::before,.pg ol.run .ok+.ok::after{animation:.01s both paused pgd}.pg ol.pre .ok+.ok::after,.pg ol.run .ok+.ok::after{animation-name:pgl;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 100% no-repeat #8fc3bb}
 .pg ol.run .ok::before{animation:pgd .25s calc(var(--i)*.55s) both}.pg ol.run .ok+.ok::after{animation:pgl .5s calc(var(--i)*.55s - .45s) both ease-in-out}
 .pg ol.pre .now::before{box-shadow:none}.pg ol.run .now::before{animation:pgd .25s calc(var(--i)*.55s) both,pgr .7s calc(var(--i)*.55s + .1s) both ease-out}
+/* 查詢中：緞面光慢慢掃過去 */
+.pg.wt{position:relative;overflow:hidden}.pg.wt::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff0 28%,#ffffffb3 50%,#fff0 72%);transform:translateX(-100%);animation:wt 1.8s ease-in-out infinite}@keyframes wt{to{transform:translateX(100%)}}
 @keyframes pgd{from{background:#e4f5f2;border-color:var(--edge)}}@keyframes pgl{from{background-size:0 100%}}@keyframes pgr{from{box-shadow:0 0 0 0 #0f211e80}45%{box-shadow:0 0 0 11px #0f211e1f}to{box-shadow:0 0 0 5px #0f211e26}}
 .pg .gb.tw{height:360px;margin:-22px -10px 0}
 .pg.off{background:#ffffff59}
@@ -176,7 +178,8 @@ section{padding-block:clamp(48px,7vw,96px)}
 .end{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* 結尾的大 logo：手機在按鈕下面，電腦在右邊；捲到結尾時下面那列收起來，畫面上只留一顆「加 LINE」 */
 .sign{display:block;width:min(100%,400px);height:auto;margin:52px auto 0;overflow:visible}
-.dock{transition:transform .25s ease-out,visibility .25s}.dock.off{transform:translateY(100%);visibility:hidden}
+.dock{transition:transform .32s cubic-bezier(.22,1,.36,1),visibility .32s}
+.line,.track form button{transition:transform .3s cubic-bezier(.22,1,.36,1)}.line:active,.track form button:active{transform:scale(.97);transition-duration:.12s}.dock.off{transform:translateY(100%);visibility:hidden}
 .end h2{margin-bottom:22px}
 .club{margin-top:30px}.club p{line-height:1.65}.line.sub2{margin-top:14px;background:#ffffff80;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 @media(min-width:700px){
@@ -224,7 +227,7 @@ section{padding-block:clamp(48px,7vw,96px)}
  .back{padding:88px 15px 15px}.ans h2{font-size:21px;margin-bottom:5px}.ans p{font-size:15px;line-height:1.5}.ans p+p{margin-top:4px}
  .list button{font-size:18px;min-height:40px}.list{column-gap:10px}
 }
-@media(prefers-reduced-motion:reduce){.dock{transition:none}.list button{transition:none}}
+@media(prefers-reduced-motion:reduce){.dock,.list button,.line,.track form button{transition:none}.line:active,.track form button:active{transform:none}.pg.wt::after{display:none}}
 </style>
 </head>
 <body>
@@ -340,7 +343,7 @@ function pick(i, spin = true, dir = 1) {
   i = mod(i, N); const x = QA[i], fresh = i !== cur; cur = i;
   btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   if (fresh) {
-    if (!mob.matches) answer(x);
+    if (!mob.matches) { answer(x); if (spin && !calm) [...$('ans').children].forEach((c, k) => c.animate && c.animate([{opacity:0, transform:'translateY(6px)', filter:'blur(4px)'}, {opacity:1, transform:'none', filter:'blur(0)'}], {duration:360, delay:k * 40, easing:'cubic-bezier(.22,1,.36,1)', fill:'backwards'})); }
   }
   if (spin) flip(x, dir);
 }
@@ -408,6 +411,7 @@ function choose(i) { pick(i); focusOn(i); settle(); show(); }
 const show = () => $(mob.matches ? 'hang' : 'ans').scrollIntoView({block:'nearest', behavior:calm ? 'auto' : 'smooth'});
 
 
+addEventListener('touchstart', () => {}, {passive:true});   // iPhone 要有這行，按下去才會有反應
 $('pause').hidden = Date.now() >= new Date(2027, 0, 5).getTime();
 // 手機把答案搬到吊牌上，電腦放在右邊
 function place() {
@@ -430,7 +434,16 @@ const TX = {   // Gina 12/29 自己改的字，照原文
  net: ['沒有網路連線','<button class="line" id="again">重試</button>'], wait: ['正在為您查詢🔍',''], at: '更新時間', sent: '寄出', pc: '件'
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? '' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
+const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? ' wt' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
+// 結果出來時：高度先慢慢打開，內容再淡進來，下面不會突然被推走
+const EASE = 'cubic-bezier(.22,1,.36,1)'; let opening = null;
+function unfold(draw, ms = 500) {
+  const el = $('res'), from = el.offsetHeight; if (opening) opening.cancel(); draw(); if (calm || !el.animate) return;
+  const to = el.offsetHeight; el.style.overflow = 'hidden';
+  const w = opening = el.animate([{height:from + 'px'}, {height:to + 'px'}], {duration:ms, easing:EASE});
+  w.onfinish = w.oncancel = () => { if (opening === w) { opening = null; el.style.overflow = ''; } };
+  [...el.children].forEach((c, i) => c.animate([{opacity:0, transform:'translateY(8px)'}, {opacity:1, transform:'none'}], {duration:300, delay:(ms > 400 ? 120 : 0) + i * 80, easing:EASE, fill:'backwards'}));
+}
 const codeOf = v => { v = String(v).trim(); const m = v.match(/[?&]o=([A-Za-z0-9]{6})(?![A-Za-z0-9])/) || v.match(/#([A-Za-z0-9]{6})$/) || v.match(/^([A-Za-z0-9]{6})$/); return m ? m[1].toUpperCase() : ''; };
 // 手機號碼整理成 09 開頭 10 碼，跟後台 progTel_ 一樣；不是手機號碼就是空的
 const telOf = v => { const d = String(v).normalize('NFKC').replace(/[\s\-().+]/g, '').replace(/^(00)?8860?(?=9\d{8}$)/, '0').replace(/^9(?=\d{8}$)/, '09'); return /^09\d{8}$/.test(d) ? d : ''; };
@@ -468,13 +481,13 @@ function taiwan(el, city, skip) {
 }
 let asking = 0;
 async function ask(v, quiet) {
-  const t = telOf(v), c = t || codeOf(v), me = ++asking; if (!c) return quiet || note('fmt');
-  $('ti').value = c; if (!quiet) note('wait');
+  const t = telOf(v), c = t || codeOf(v), me = ++asking; if (!c) return quiet || unfold(() => note('fmt'), 300);
+  $('ti').value = c; if (!quiet) unfold(() => note('wait'), 300);
   try {
     const r = JSON.parse(await (await fetch(API + (t ? '?tel=' : '?prog=') + c)).text());
-    if (me !== asking) return; if (r.err === 'busy') return quiet || note('busy'); if (!r.ok) throw 0;
-    drawProg(r, t); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
-  } catch (e) { if (me === asking && !quiet) note('net'); }
+    if (me !== asking) return; if (r.err === 'busy') return quiet || unfold(() => note('busy')); if (!r.ok) throw 0;
+    if (quiet) drawProg(r, t); else unfold(() => drawProg(r, t)); if ((r.os || []).length) try { localStorage.setItem('pg-last', c); } catch (e) {}
+  } catch (e) { if (me === asking && !quiet) unfold(() => note('net')); }
 }
 $('res').addEventListener('click', e => { if (e.target.id === 'again') ask($('ti').value); });
 $('tf').addEventListener('submit', e => { e.preventDefault(); $('ti').blur(); ask($('ti').value); });
@@ -521,6 +534,16 @@ rows.forEach(R => {
 // 點照片看大圖：左右滑換張，點旁邊或叉叉關掉
 let zi = 0, zd = null;
 function see(i) { zi = mod(i, best.length); const x = best[zi], m = $('zi'), k = zi, b = new Image(), big = `p/b${x[0]}.webp`; m.alt = x[3]; m.style.aspectRatio = x[2] + '/560'; m.style.width = `min(100vw - 24px, 1100px, (100dvh - 148px)*${x[2] / 560})`; m.src = `p/t${x[0]}.webp`; b.onload = () => { if (k === zi) m.src = big; }; b.src = big; }
+// 換張：舊的往旁邊退，新的從那個方向進來
+let old = null;
+const calmDown = () => { if (old) old.remove(); old = null; $('zi').getAnimations && $('zi').getAnimations().forEach(x => x.cancel()); };
+function turnTo(n) {
+  if (shutting) return; const m = $('zi'), d = n; if (calm || !m.animate) return see(zi + n);
+  calmDown(); const r = m.getBoundingClientRect(), g = old = m.cloneNode(); g.removeAttribute('id'); g.alt = ''; g.setAttribute('aria-hidden', 'true');
+  Object.assign(g.style, {position:'fixed', left:r.left + 'px', top:r.top + 'px', width:r.width + 'px', height:r.height + 'px', margin:0, pointerEvents:'none'}); m.after(g);
+  g.animate([{transform:'none', opacity:1}, {transform:`translateX(${-14 * d}%)`, opacity:0}], {duration:200, easing:'cubic-bezier(.4,0,1,1)', fill:'forwards'}).onfinish = () => { g.remove(); if (old === g) old = null; };
+  see(zi + n); m.animate([{transform:`translateX(${22 * d}%)`, opacity:0}, {transform:'none', opacity:1}], {duration:340, easing:'cubic-bezier(.22,1,.36,1)'});
+}
 // 照片從牆上那個位置長大，關掉時縮回去；換過張就找牆上看得到的那一張，找不到就淡出
 let zb = null, shutting = false;
 const spot = () => [zb, ...document.querySelectorAll('.row button')].find(b => { if (!b || +b.dataset.i !== zi) return false; const r = b.getBoundingClientRect(); return r.right > 0 && r.left < innerWidth && r.bottom > 0 && r.top < innerHeight; });
@@ -532,17 +555,17 @@ const dim = back => { const o = {duration:back ? 240 : 260, fill:back ? 'forward
 function open(i, b) { zb = b; see(i); $('zoom').showModal(); document.documentElement.style.overflow = 'hidden'; if (!calm) { dim(); if (b) grow(b); } }
 function shut() {
   if (shutting || !$('zoom').open) return; if (calm) return $('zoom').close();
-  shutting = true; const b = spot(); dim(1); const w = b ? grow(b, 1) : $('zi').animate([{opacity:1}, {opacity:0}], {duration:200, fill:'forwards'});
+  shutting = true; calmDown(); const b = spot(); dim(1); const w = b ? grow(b, 1) : $('zi').animate([{opacity:1}, {opacity:0}], {duration:200, fill:'forwards'});
   const end = () => { if (!shutting) return; shutting = false; $('zoom').close(); [$('zoom'), ...$('zoom').querySelectorAll('*')].forEach(x => x.getAnimations().forEach(y => y.cancel())); };
   w.onfinish = end; setTimeout(end, 400);
 }
 $('zoom').addEventListener('cancel', e => { e.preventDefault(); shut(); });
 $('zoom').addEventListener('close', () => { document.documentElement.style.overflow = ''; wl = performance.now(); wake(); });
 $('zx').onclick = shut;
-$('zp').onclick = () => see(zi - 1); $('zn').onclick = () => see(zi + 1);
-$('zoom').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') see(zi - 1); if (e.key === 'ArrowRight') see(zi + 1); });
+$('zp').onclick = () => turnTo(-1); $('zn').onclick = () => turnTo(1);
+$('zoom').addEventListener('keydown', e => { if (e.key === 'ArrowLeft') turnTo(-1); if (e.key === 'ArrowRight') turnTo(1); });
 $('zoom').addEventListener('pointerdown', e => { zd = e.target.closest('button') ? null : {x:e.clientX, y:e.clientY, t:e.target}; });
-$('zoom').addEventListener('pointerup', e => { if (!zd) return; const dx = e.clientX - zd.x, dy = e.clientY - zd.y, t = zd.t; zd = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) see(zi + (dx < 0 ? 1 : -1)); else if (dy > 80 || (t.id === 'zoom' && Math.abs(dx) < 8 && Math.abs(dy) < 8)) setTimeout(shut, 0); });
+$('zoom').addEventListener('pointerup', e => { if (!zd) return; const dx = e.clientX - zd.x, dy = e.clientY - zd.y, t = zd.t; zd = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) turnTo(dx < 0 ? 1 : -1); else if (dy > 80 || (t.id === 'zoom' && Math.abs(dx) < 8 && Math.abs(dy) < 8)) setTimeout(shut, 0); });
 
 // 看得到結尾那顆「加 LINE」（或已經捲過它）時，把下面那列收起來
 new IntersectionObserver(e => { const x = e[e.length - 1]; document.querySelector('.dock').classList.toggle('off', x.isIntersecting || x.boundingClientRect.top < 0); }, {rootMargin:'0px 0px -52px', threshold:[0, 1]}).observe(document.querySelector('.end .line'));
