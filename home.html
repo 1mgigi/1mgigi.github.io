@@ -171,12 +171,12 @@ html:not(.live) #open>div{background:var(--m) center/cover no-repeat}@media(min-
 .brands{position:relative;padding-block:clamp(24px,5vh,56px) clamp(40px,6vw,88px)}
 .names{list-style:none;padding:0;margin:clamp(16px,2vw,26px) 0 0;font-family:"Bodoni Moda","Source Serif 4",serif;font-weight:500;letter-spacing:-.035em;color:var(--ink);container-type:inline-size}
 .names li,.names .ln{white-space:nowrap;line-height:1}.names li,.names .fit{font-size:calc(var(--f,8)*1cqw)}.names li{display:flex;justify-content:space-between;align-items:baseline}.names .ln{display:contents}.names em{font-style:italic;letter-spacing:-.02em}
-.names .vs{margin-left:-.02em}.names .hco{margin-top:-.02em}.names .rest{margin-top:.34em;column-gap:.5em}.names .rest em:first-child,.names .s>span:last-child{font-size:.84em}.names .p{align-self:center}
+.names .vs{margin-left:-.02em}.names .hco{margin-top:-.02em}.names .rest{margin-top:.34em;column-gap:.5em}.names .rest em:first-child,.names .s>span:last-child{font-size:.84em}.names .p{align-self:center}.names .rest .p{height:1.06em;width:1.55em;margin-block:-.2em}
 .names .p{position:relative;flex:none;display:block;width:calc(var(--r,1.5)*.66em);height:.66em;margin:.08em .1em 0;border-radius:99px;overflow:hidden;background:#dcebe5;box-shadow:0 1px 2px #0b3a3033,0 .05em .1em -.03em #0b3a3059}
-.names .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.names .p img.on{opacity:1}
+.names .p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}.names .p img.on{opacity:1}.names .p img[src$='t10.webp']{object-position:50% 82%}.names .p img[src$='t13.webp']{object-position:50% 58%}.names .p img[src$='t19.webp']{object-position:50% 6%}
 .brands .fine{margin-top:clamp(22px,2.4vw,34px);line-height:1.7}
 .names .p+.p{margin-left:0}
-@media(max-width:699px){.names li:not(.hco){display:block;font-size:inherit}.names .ln{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--f,8)*1cqw)}.names .x{display:none}.names .hco{margin:.02em 0 0}.names .rest{margin-top:clamp(14px,4.4vw,22px)}.names .m{column-gap:.4em}.names .rest .m em{font-size:.84em}.names .rest .s{margin-top:.24em}.names .rest .s>*{font-size:1em!important}.names .s .p{flex:1;height:.84em;margin-inline:.35em;max-width:none}}
+@media(max-width:699px){.names li:not(.hco){display:block;font-size:inherit}.names .ln{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(var(--f,8)*1cqw)}.names .x{display:none}.names .hco{margin:.02em 0 0}.names .rest{margin-top:clamp(14px,4.4vw,22px)}.names .m{column-gap:.4em}.names .rest .m em{font-size:.84em}.names .rest .s>*{font-size:1em!important}.names .rest .s{align-items:center;margin-top:.3em}.names .s .p{width:2.2em;height:1.5em;margin:0}}
 /* 商品實拍 */
 .wall{padding-top:clamp(20px,3vw,40px);overflow:hidden}.row{position:relative}
 .row::after{content:"";position:absolute;inset:6px 0 48px;pointer-events:none;background:linear-gradient(104deg,#fff0 30%,#ffffff4d 36.500%,#ffffff17 41%,#fff0 42%,#fff0 47%,#ffffff33 48.500%,#fff0 51%) var(--gx,0) 0/max(900px,120vw) 100% repeat-x}
@@ -234,7 +234,7 @@ html:not(.still):not(.late) .dock{transform:translateY(100%);visibility:hidden}
  <ul class="names">
   <li class="vs"><span class="ln"><span>Victoria’s</span></span><span class="ln"><span class="p" data-b="vs" style="--r:1.62" aria-hidden="true"></span><span class="p x" data-k="2" data-b="vs" style="--r:1.25" aria-hidden="true"></span><em>Secret</em></span></li>
   <li class="hco"><span>Hollister</span><span class="p" data-b="hco" style="--r:1.12" aria-hidden="true"></span><span class="p x" data-k="1" data-b="hco" style="--r:1.95" aria-hidden="true"></span><span class="p x" data-k="2" data-b="hco" style="--r:1.95" aria-hidden="true"></span></li>
-  <li class="rest"><span class="ln m"><span>Ralph Lauren</span><em>Wildflower</em></span><span class="ln s"><em>Stüssy</em><span class="p" data-b="subdued" style="--r:1.9" aria-hidden="true"></span><span>Subdued</span></span></li>
+  <li class="rest"><span class="ln m"><span>Ralph Lauren</span><em>Wildflower</em></span><span class="ln s"><em>Stüssy</em><span class="p" data-b="subdued" style="--r:1.45" aria-hidden="true"></span><span>Subdued</span></span></li>
  </ul>
  <p class="fine"><span>沒列到的品牌，</span><span>也可以傳截圖問我們🩵</span><br><span>我們是美國代購，</span><span>不是品牌官方</span></p>
 </div></section>
@@ -291,7 +291,7 @@ const PH = [['01','rhode',370,'rhode 唇彩四色和包裝'],['02','rhode',584,'
 { const ul = document.querySelector('.names'), q = matchMedia('(max-width:699px)'); let w = 0;
   const one = (e, k = 1) => { let s = 8; e.style.width = 'max-content'; for (let i = 0; i < 3; i++) { e.style.setProperty('--f', s); s *= w * .985 / e.getBoundingClientRect().width; } s *= k; e.style.setProperty('--f', s.toFixed(3)); e.style.width = '100%'; return s; };
   const fit = () => { w = ul.clientWidth; if (!w) return; const $$ = x => ul.querySelector(x); ul.querySelectorAll('li,.ln').forEach(e => { e.style.cssText = ''; });
-    if (q.matches) { ul.querySelectorAll('.vs .ln,.hco').forEach(e => one(e)); const m = one($$('.m')); $$('.s').style.setProperty('--f', (m * .84).toFixed(3)); } else ul.querySelectorAll('li').forEach(e => one(e)); };
+    if (q.matches) { ul.querySelectorAll('.vs .ln,.hco').forEach(e => one(e)); const m = one($$('.m')); $$('.s').style.setProperty('--f', (m * .98).toFixed(3)); } else ul.querySelectorAll('li').forEach(e => one(e)); };
   fit(); document.fonts.ready.then(fit); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', fit); new ResizeObserver(() => { if (ul.clientWidth !== w) requestAnimationFrame(fit); }).observe(ul);
   const ps = [...ul.querySelectorAll('.p')].map(p => { PH.filter(x => x[1] === p.dataset.b).slice(0, 4).forEach((x, i, a) => { const m = new Image(); m.alt = ''; m.loading = 'lazy'; if (i === (+p.dataset.k || 0) % a.length) m.className = 'on'; m.src = `/faq/p/t${x[0]}.webp`; p.append(m); }); return p; }); let n = 0;
   if (!calm) setInterval(() => { const r = ul.getBoundingClientRect(); if (document.hidden || r.bottom < 0 || r.top > innerHeight) return; const g = ['vs', 'hco', 'subdued'][n++ % 3]; ps.filter(p => p.dataset.b === g).forEach(p => { const k = p.children, i = [...k].findIndex(m => m.className); if (k.length < 2 || !k[(i + 1) % k.length].complete) return; k[i].className = ''; k[(i + 1) % k.length].className = 'on'; }); }, 800);
