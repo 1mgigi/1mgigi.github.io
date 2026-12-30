@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="hero.jpg">
 <style>
-:root{color-scheme:light;--cran:#8a1f2b;--van:#fbfcfb;--pine:#2c6660;--night:#18231f;--card:#fff;--ink:#18231f;--mute:#5d6c67;--line:#e2e9e7;--mint:#e3f3f0;--tf:"Source Serif 4","Noto Serif TC","Songti TC",serif}
+:root{color-scheme:light;--cran:#8a1f2b;--van:#f3f8f6;--pine:#2c6660;--night:#18231f;--card:#fff;--ink:#18231f;--mute:#586762;--line:#dbe6e2;--fld:#7f918b;--mint:#e3f3f0;--tf:"Source Serif 4","Noto Serif TC","Songti TC",serif}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{background:#cfe9e5;color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;overflow-wrap:break-word}
@@ -231,6 +231,18 @@ body.ended.moving .bar,body.ended.loading .bar{height:min(26vh,210px)}
 body.redoing .bank{display:none}
 .redonote{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:#e3f4f1;color:#18231f;font-size:15px;line-height:1.6}
 .endpage .redo{display:block;margin:14px auto 0;background:none;color:var(--ink);font-weight:400;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:48px}
+/* 2026-12-30：底色加薄荷綠、欄位框加深、影子疊幾層、切換鈕滑動 */
+:root{--sh:0 0 0 .5px rgba(24,60,54,.13),0 1px 1px -.5px rgba(24,60,54,.06),0 2px 4px -1px rgba(24,60,54,.06),0 4px 8px -2px rgba(24,60,54,.06),0 8px 16px -4px rgba(24,60,54,.05),0 16px 32px -8px rgba(24,60,54,.05)}
+form input[type=text],form input[type=tel],form input[type=email]{border-color:var(--fld)}form input:focus{border-color:var(--pine)}form .bad input[type=text],form .bad input[type=tel],form .bad input[type=email]{border-color:var(--cran)}
+input::placeholder{color:#667570}
+.bank{background:#fff}.bank,.pg{box-shadow:var(--sh)}.ord,#endText{box-shadow:inset 0 1px 0 #ffffffb3,var(--sh),0 24px 40px -18px rgba(24,60,54,.18)}
+.addshot{background:#cfe9e4}.redonote{background:#d3ebe6}.pg.off{background:#e6efec;box-shadow:none}.shot{background:#e6efec}
+.dock{background:linear-gradient(rgba(243,248,246,0),var(--van) 26%)}.dock button{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(24,35,31,.2),0 4px 8px -2px rgba(24,35,31,.18),0 14px 24px -10px rgba(24,35,31,.4)}
+.seg{position:relative;background:#dfebe8}.seg::before{content:"";position:absolute;left:4px;top:4px;bottom:4px;width:calc((100% - 16px)/3);border-radius:99px;background:var(--ink);box-shadow:0 1px 2px rgba(24,35,31,.2),0 4px 8px -2px rgba(24,35,31,.25);transition:transform .28s cubic-bezier(.22,1,.36,1)}
+.seg:has(label:nth-child(2) input:checked)::before{transform:translateX(calc(100% + 4px))}.seg:has(label:nth-child(3) input:checked)::before{transform:translateX(calc(200% + 8px))}
+.seg label{transition:color .2s}.seg label:has(input:checked){background:none}
+@supports not selector(:has(a)){.seg::before{display:none}}
+@supports (corner-shape:squircle){.ord,.bank,.pg,#endText{corner-shape:squircle;border-radius:38px}form input[type=text],form input[type=tel],form input[type=email],.addshot,.shot{corner-shape:squircle;border-radius:26px}}
 </style>
 <div class="over" id="seller" role="dialog" aria-label="建立新訂單連結">
 <div class="sheet">
