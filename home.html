@@ -134,7 +134,7 @@ section{padding-block:clamp(48px,7vw,96px)}
 /* ===== 主頁 ===== */
 .sec{padding-block:clamp(64px,8vw,120px)}
 /* 代購品牌：只用我們自己的字體排，底色乾淨不放緞面；每一排都撐滿同樣寬度，中間用珍珠隔開 */
-.brands{position:relative;background:linear-gradient(#a9d6cf,var(--bg) min(180px,50%));padding-block:clamp(36px,4vw,60px) clamp(30px,3.2vw,48px)}.brands+.wall{padding-top:clamp(18px,2vw,30px)}
+.brands{position:relative;background:linear-gradient(#d4b0b5,#e3d2cd 60px,#d9e2da 130px,var(--bg) 220px);padding-block:clamp(64px,6.4vw,96px) clamp(30px,3.2vw,48px)}.brands+.wall{padding-top:clamp(18px,2vw,30px)}
 .names{list-style:none;padding:0;margin:clamp(12px,1.4vw,20px) auto 0;max-width:1000px;font-family:"Source Serif 4",serif;font-weight:600;letter-spacing:-.015em;text-shadow:0 1px 0 #ffffff8c}
 .names li{display:flex;justify-content:space-between;align-items:center;white-space:nowrap;line-height:1.2;font-size:calc(var(--f)*1cqw)}.names{container-type:inline-size}
 .names i{flex:none;width:.24em;height:.24em;min-width:7px;min-height:7px;margin:.14em .3em 0;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0,#f1f6f5 22%,#b4c6c1 58%,#5f7f78 100%);box-shadow:0 .04em .08em rgba(11,58,52,.45)}
@@ -162,8 +162,8 @@ section{padding-block:clamp(48px,7vw,96px)}
 @media(prefers-reduced-motion:reduce){.card3{transition:none}.card3:hover{transform:rotate(-2.5deg)}}
 /* 旅程接在選單底下 */
 #trip{margin-top:calc(-1*var(--nav-h))}
-/* 旅程最後一幕是馬路的灰褐色：只在那一幕，底部慢慢變成薄荷綠再接下去 */
-.brands::before{content:"";position:absolute;z-index:3;left:0;right:0;bottom:100%;height:clamp(150px,24vh,240px);background:linear-gradient(#a9d6cf00,#a9d6cf80 45%,#a9d6cfe0 78%,#a9d6cf);opacity:0;transition:opacity .8s;pointer-events:none}
+/* 旅程最後一幕是灰玫瑰色地板：只在那一幕，最底邊收成同一個顏色，再往下經過象牙白變成薄荷綠 */
+.brands::before{content:"";position:absolute;z-index:3;left:0;right:0;bottom:100%;height:64px;background:linear-gradient(#d4b0b500,#d4b0b5);opacity:0;transition:opacity .8s;pointer-events:none}
 body:has(#beads button:last-child.on) .brands::before{opacity:1}
 </style>
 <link rel="stylesheet" href="/nav.css">
@@ -173,16 +173,16 @@ body:has(#beads button:last-child.on) .brands::before{opacity:1}
 <header class="nav"><div class="wrap"><a class="brand" href="/" aria-label="1mgigi 主頁">1mgigi</a><nav aria-label="網站選單"><a href="/" aria-current="page">主頁</a><a href="/faq/">常見問題</a><a href="/track/">追蹤進度</a></nav></div></header>
 <main>
 <section class="trip" id="trip" aria-label="包裹從美國回台灣的旅程"><div class="pin first" id="pin">
- <picture><source media="(min-aspect-ratio:19/20)" srcset="/trip/still/l0.webp"><img class="still" id="still" src="/trip/still/p0.webp" alt="薄荷綠的 1mgigi 包裹，用珍珠鍊綁著"></picture>
+ <picture><source id="stl" media="(min-aspect-ratio:19/20)" srcset="/trip/still/l0.webp"><img class="still" id="still" src="/trip/still/p0.webp" alt="綁珍珠鍊、掛白色吊牌的薄荷綠 1mgigi 包裹打開，飛出美國商品"></picture>
  <div class="roll" id="roll"></div>
  <div class="wrap">
-  <div class="cap on"><h1><span>1mgigi&nbsp;</span><span>美國代購</span></h1><p>從傳圖到取貨</p></div>
-  <div class="cap"><h2><span>傳送</span><span>商品資訊</span></h2><p>截圖或連結都可以！</p></div>
-  <div class="cap"><h2>確認購買</h2><p><span>請核對商品資訊和金額</span></p></div>
-  <div class="cap"><h2><span>等待</span><span>預購商品</span></h2><p><span>我們向官網下單後</span><br><span>商品會直接送至</span><span>我們美國的倉庫</span></p></div>
-  <div class="cap"><h2><span>預購時間</span><span>約30天</span></h2><p>打包完成後就會運回台</p></div>
-  <div class="cap"><h2>商品到貨</h2><p><span>寄出後約2天</span><span>可配達門市</span></p></div>
-  <div class="hint" id="hint" aria-hidden="true"><i></i><p><span><b class="t">往上滑</b><b class="m">往下滾</b>，</span><span>看包裹怎麼回台灣</span></p></div>
+  <div class="cap on"><h1><span data-t="從傳圖"><b>從傳圖</b></span><span data-t="到取貨"><b>到取貨</b></span></h1><p><span>美國官網代購</span></p></div>
+  <div class="cap"><h2><span data-t="傳送"><b>傳送</b></span><span data-t="商品資訊"><b>商品資訊</b></span></h2><p><span>截圖或連結都可以！</span></p></div>
+  <div class="cap"><h2><span data-t="確認購買"><b>確認購買</b></span></h2><p><span>請核對商品資訊和金額</span></p></div>
+  <div class="cap"><h2><span data-t="等待"><b>等待</b></span><span data-t="預購商品"><b>預購商品</b></span></h2><p><span>我們向官網下單後</span><br><span>商品會直接送至</span><span>我們美國的倉庫</span></p></div>
+  <div class="cap"><h2><span data-t="預購時間"><b>預購時間</b></span><span data-t="約30天"><b>約30天</b></span></h2><p><span>打包完成後就會運回台</span></p></div>
+  <div class="cap"><h2><span data-t="商品到貨"><b>商品到貨</b></span></h2><p><span>寄出後約2天</span><span>可配達門市</span></p></div>
+  <div class="hint" id="hint" aria-hidden="true"><p><i></i><span><b class="t">往上滑</b><b class="m">往下滾</b>，看包裹怎麼回台灣</span></p></div>
   <div class="beads" id="beads" role="group" aria-label="旅程的每一幕"></div>
  </div>
 </div></section>
