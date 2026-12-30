@@ -81,6 +81,7 @@ body.voided .hero p{display:none}
 <div class="r" id="discRow" hidden><span id="discLab">賣貨便取貨時付</span><span id="disc"></span></div>
 <div class="r tot"><span id="totalLab">應匯款金額</span><b id="total"></b></div>
 </section>
+<button type="button" class="again" id="again">重試</button>
 <a class="lost" href="https://line.me/R/ti/p/@144oemxd">用 LINE 問我們</a>
 <section class="card bank" aria-label="匯款帳戶">
 <p class="lab">匯款帳號　822 中國信託</p>
@@ -257,6 +258,7 @@ input::placeholder{color:#667570}
 /* 2026-12-30 第二批：打不開的連結、電腦影子收淡 */
 .shot{box-shadow:var(--sh)}
 .lost{display:none}body.voided .lost{display:flex;align-items:center;justify-content:center;min-height:54px;margin:16px 20px 0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(24,35,31,.2),0 4px 8px -2px rgba(24,35,31,.18),0 12px 20px -8px rgba(24,35,31,.28);transition:transform .12s}.lost:active{transform:scale(.98)}
+.again{display:none}body.voided.failed:not(.loading) .again{display:block;width:calc(100% - 40px);min-height:54px;margin:16px 20px 0}body.failed .lost{background:#fff;color:var(--ink);box-shadow:var(--sh)}
 body.voided .ord .lab{display:none}body.voided .ord .item{margin:0;word-break:keep-all}body.voided.seller-mode .lost,body.voided.buy-mode .lost,body.voided.ended .lost,body.voided.loading .lost{display:none}
 @media(min-width:900px){:root{--sh:0 0 0 .5px rgba(24,60,54,.12),0 1px 1px -.5px rgba(24,60,54,.04),0 2px 4px -1px rgba(24,60,54,.04),0 4px 8px -2px rgba(24,60,54,.03),0 8px 16px -6px rgba(24,60,54,.03)}.ord,#endText{box-shadow:inset 0 1px 0 #ffffffb3,var(--sh),0 14px 24px -16px rgba(24,60,54,.1)}.dock button{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 1px 2px rgba(24,35,31,.12),0 3px 6px -2px rgba(24,35,31,.1),0 8px 14px -8px rgba(24,35,31,.2)}}
 @supports (corner-shape:squircle){.ord,.bank,.pg,#endText{corner-shape:squircle;border-radius:38px}form input[type=text],form input[type=tel],form input[type=email],.addshot,.shot{corner-shape:squircle;border-radius:26px}}
@@ -384,7 +386,7 @@ function blank(msg, title){
   $('sub').textContent = '—'; $('ship').textContent = '—'; $('total').textContent = '—';
 }
 function repText(o, p){
-  return [`訂單代號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `${shipOf(o).out}：${storeIn(p.st) || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
+  return [`訂單編號：${o.id}`, `商品：${o.i}`, `匯款金額：${money(p.amt)}`, `匯款末五碼：${p.l5 || '—'}`, `收件人：${p.n || '—'}`, `電話：${p.ph || '—'}`, `${shipOf(o).out}：${storeIn(p.st) || '—'}`, `電子發票：${[p.it, p.iv].filter(Boolean).join(' ') || '—'}`].concat(p.t ? [`送出時間：${p.t}`] : []).join('\n');
 }
 // ===== 重新填寫：更新原本那筆訂單 =====
 // redo 有值＝正在改已經送出的訂單；shots＝之前傳過幾張截圖，inv＝發票已經開了
@@ -425,7 +427,7 @@ function sentKey(){ return 'sent-' + (order.id || location.hash.slice(1) || urlC
 // 「欄名：內容」一行一項；商品可能有好幾行，接在前一項後面
 function drawEnd(txt){
   const box = $('endText'), rows = []; box.textContent = '';
-  String(txt || '').split('\n').forEach(t => { const m = t.match(/^(訂單代號|商品|匯款金額|匯款末五碼|匯款截圖|收件人|電話|7-11 門市|收件地址|交貨方式|取貨門市或地址|電子發票|送出時間)：(.*)$/); if (m) rows.push([m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += '\n' + t; });
+  String(txt || '').split('\n').forEach(t => { const m = t.match(/^(訂單[編代]號|商品|匯款金額|匯款末五碼|匯款截圖|收件人|電話|7-11 門市|收件地址|交貨方式|取貨門市或地址|電子發票|送出時間)：(.*)$/); if (m) rows.push([m[1] === '訂單代號' ? '訂單編號' : m[1], m[2]]); else if (rows.length) rows[rows.length - 1][1] += '\n' + t; });
   rows.forEach(r => { const d = document.createElement('div'), a = document.createElement('dt'), b = document.createElement('dd'); a.textContent = r[0]; b.textContent = r[1].replace(/｜LINE：/, '\nLINE：'); d.append(a, b); box.append(d); });
 }
 // ===== 訂單進度：後台的大階段 0 處理中、1 已下單、2 回台灣路上、3 到台灣整理中（不給客人看，當成 2）、4 已寄出、-1 已取消 =====
@@ -607,7 +609,7 @@ async function load(){
   if (bk) { document.body.classList.remove('ended', 'loading', 'seller-mode'); loadBuy(bk); return; }
   const h = location.hash.slice(1) || urlCode();
   document.body.classList.toggle('seller-mode', h === 'seller');
-  setRedo(null); redoSay(''); document.body.classList.remove('ended', 'loading', 'voided'); pgFor = ''; pgHold = null; drawProg(null);
+  setRedo(null); redoSay(''); document.body.classList.remove('ended', 'loading', 'voided', 'failed'); pgFor = ''; pgHold = null; drawProg(null);
   if (h === 'seller') { $('seller').classList.add('on'); return; }
   $('seller').classList.remove('on');
   if (/^[A-Za-z0-9]{6}$/.test(h)) {
@@ -630,7 +632,7 @@ async function load(){
       const r = JSON.parse(txt);
       if (r && r.ok) { if (txt !== cached) { try { localStorage.setItem(ck, txt); } catch (e) {} apply(r); } }
       else { try { localStorage.removeItem(ck); } catch (e) {} ready = false; if (r && r.err === 'void') blank('請用賣家最新傳給您的連結\n或直接用 LINE 詢問賣家', '這個連結已失效'); else blank('請向賣家確認連結是否正確', '找不到這筆訂單'); document.body.classList.remove('ended'); }
-    } catch (e) { if (!cached) blank('請重新整理頁面再試一次', '訂單載入失敗'); }
+    } catch (e) { if (!cached) { blank('網路好像不太穩，請按重試', '訂單載入失敗'); document.body.classList.add('failed'); } }
     if (!pgHold) document.body.classList.remove('loading'); // 有進度要一起出現的，等 loadProg 收
     return;
   }
@@ -660,6 +662,7 @@ const liffReady = (async () => {
 if (new URLSearchParams(location.search).has('liff.state')) { document.body.classList.add('loading'); liffReady.then(() => load()); }
 else Promise.resolve().then(load); // 等下面的程式都準備好再載入
 addEventListener('hashchange', load);
+$('again').addEventListener('click', load);
 addEventListener('pageshow', e => { if (e.persisted) load(); });
 
 async function copy(text, msgEl){
@@ -835,7 +838,7 @@ function cardOf(d, again){
   const text = (t, o) => Object.assign({type:'text', text:s(t), wrap:true, color:'#18231F', size:'sm'}, o);
   const row = (k, v) => ({type:'box', layout:'horizontal', spacing:'md', contents:[text(k, {color:'#5D6C67', flex:4}), text(v, {flex:7, align:'end'})]});
   const num = n => Number(String(n).replace(/[^\d.]/g,'')) || 0, off = num(order.a) - payOf(order);
-  const rows = [row('訂單代號', d.code), row('商品金額', money(order.a))];
+  const rows = [row('訂單編號', d.code), row('商品金額', money(order.a))];
   if (off > 0) rows.push(row(shipOf().cod, money(off)));
   rows.push(row(shipOf().box, storeIn(d.store)), row('電子發票', d.invType + ' ' + d.invVal));
   const uri = 'https://liff.line.me/' + LIFF_ID + '?o=' + d.code;
@@ -943,7 +946,7 @@ $('send').addEventListener('click', async () => {
   $('send').textContent = '已送出';
   await sendCard(d, !!redo);
   const again = !!redo, kept = again && redo.shots;
-  finish((d.code ? `訂單代號：${d.code}\n` : '') + `商品：${d.item}
+  finish((d.code ? `訂單編號：${d.code}\n` : '') + `商品：${d.item}
 匯款金額：${d.amt}
 匯款末五碼：${d.last5}
 匯款截圖：${shots.length ? shots.length + ' 張' : kept ? '之前已收到' : '0 張'}

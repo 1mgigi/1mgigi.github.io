@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>1mgigi 追蹤進度</title>
-<meta name="description" content="1mgigi 美國代購：輸入手機號碼或訂單代號，查詢訂單進度。">
+<meta name="description" content="1mgigi 美國代購：輸入手機號碼或訂單編號，查詢訂單進度。">
 <meta property="og:title" content="1mgigi 追蹤進度">
-<meta property="og:description" content="輸入手機號碼或訂單代號，隨時看到商品動態">
+<meta property="og:description" content="輸入手機號碼或訂單編號，隨時看到商品動態">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://1mgigi.com/track/">
 <meta property="og:image" content="https://1mgigi.com/track/share.jpg">
@@ -154,7 +154,7 @@ main{min-height:calc(100vh - var(--nav-h));min-height:calc(100svh - var(--nav-h)
 <section class="track"><div class="wrap">
  <div class="ask">
   <h2>我的訂單進度</h2>
-  <p class="sub">下單過的訂單都可以查唷～<br>輸入<span>訂單留的手機號碼</span>，<span>或連結裡的「訂單代號」</span></p>
+  <p class="sub">下單過的訂單都可以查唷～<br>輸入<span>訂單留的手機號碼</span>，<span>或連結裡的「訂單編號」</span></p>
   <form id="tf" novalidate><input id="ti" aria-label="手機號碼或訂單編號，也可以貼上訂單連結" placeholder="手機號碼或訂單編號" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search"><button>查詢</button></form>
   <p class="also"><span>打開原本填寫的下單連結，</span><span>也可以看到商品動態📦</span></p>
  </div>
@@ -179,7 +179,7 @@ const TX = {   // Gina 12/29 自己改的字，照原文
  0: ['商品準備中','已收到您的訂單，正在處理中'], 1: ['已收到您的訂單，<br>待官網出貨','官方出貨時間約6-8天'], 2: ['商品回台作業中','依航班和清關時間為準<br>遇到旺季可能會稍微延後'],
  3: ['在台現貨','現貨商品1-3天內寄出'], 4: ['您的包裹已經寄出囉','約兩天配達指定門市'], '-1': ['很抱歉，此訂單已被取消','目前無法購買此商品'],
  fmt: ['查無進度，<br>請確認編號是否正確','手機號碼是10個數字<br>訂單編號是6個英文或數字'], none: ['目前還沒搜尋到相關的訂單','可能是系統尚未更新，請稍後再試'], notel: ['目前還沒搜尋到相關的訂單','請確認是訂單上留的手機號碼<br>還是查不到，請用 LINE 問我們'], busy: ['現在查詢的人比較多','請過10分鐘再試一次'], hold: ['正在處理您的訂單','訂單動態尚未更新'],
- net: ['沒有網路連線','<button class="line" id="again">重試</button>'], wait: ['正在為您查詢🔍',''], at: '更新時間', sent: '寄出', pc: '件'
+ net: ['沒有網路連線','<button class="line" id="again">重試</button>'], wait: ['正在為您查詢🔍',''], at: '更新時間', sent: '寄出', pc: '件', home: '會送到您填的地址'
 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const note = k => { $('res').innerHTML = `<div class="pg${k === 'wait' ? ' wt' : ' off'}"><h3>${TX[k][0]}</h3>${TX[k][1] ? `<p class="st">${TX[k][1]}</p>` : ''}</div>`; };
@@ -199,15 +199,15 @@ const telOf = v => { const d = String(v).normalize('NFKC').replace(/[\s\-().+]/g
 const noTidy = ls => (ls || []).reduce((a, l) => { const s = l.s === 3 && !l.k ? 2 : l.s, x = a.find(y => y.t === l.t && y.s === s); if (x) x.n += l.n; else a.push({...l, s}); return a; }, []);
 function drawProg(r, tel) {
   // 同一個連結填了好幾次，重複的那幾筆會被取消：有成立的就只看成立的
-  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd, d:o.d})));
+  const os = r.os || [], on = os.filter(o => (o.ls || []).some(l => l.s >= 0)), ls = (on.length ? on : os).flatMap(o => noTidy(o.ls).map(l => ({...l, sd:o.sd, d:o.d, h:o.h})));
   const many = new Set(ls.map(l => l.d)).size > 1;   // 用手機查到好幾筆訂單：每件寫是哪一天訂的
   if (!ls.length) return note(r.hold ? 'hold' : tel ? 'notel' : 'none');
   const g = [...new Set(ls.map(l => l.s))].filter(k => TX[k]).sort((p, q) => (p < 0) - (q < 0) || q - p);
   const gk = g.includes(2) ? 2 : g.includes(1) ? 1 : 0, sent = g.includes(4);   // 已寄出放台灣地圖，還在路上的放地球
   const cs = [...new Set((on.length ? on : os).filter(o => (o.ls || []).some(l => l.s === 4)).map(o => o.ct || ''))], city = cs.length === 1 ? cs[0] : '';   // 後台只給縣市，認不出來就是空的
   $('res').innerHTML = g.map(k => {
-    const its = ls.filter(l => l.s === k), sds = k === 4 ? [...new Set(its.map(l => l.sd || ''))] : [], sd = sds.length === 1 && sds[0];
-    return `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (TX[k][1] ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${TX[k][1]}</p>` : '')
+    const its = ls.filter(l => l.s === k), sds = k === 4 ? [...new Set(its.map(l => l.sd || ''))] : [], sd = sds.length === 1 && sds[0], hs = its.filter(l => l.h).length, st = k !== 4 || !hs ? TX[k][1] : hs === its.length ? TX.home : TX[4][1] + '<br>宅配' + TX.home;   // 後台的 h：這筆是宅配
+    return `<div class="pg ${k < 0 ? 'off' : 'sky s' + k}">` + (k < 0 ? '' : `<div class="bg" aria-hidden="true">${k === 2 ? '<i></i><i></i><i></i>' : k === 4 ? '<i></i><i></i>' : ''}</div>`) + `<h3>${TX[k][0]}</h3>` + (st ? `<p class="st">${sd ? esc(sd) + ' ' + TX.sent + ' ' : ''}${st}</p>` : '')
       + (k === 4 ? `<div class="gb tw" role="img" aria-label="${city ? '包裹從高雄寄到' + esc(city) : '包裹已從高雄寄出'}"></div>` : '') + (k === gk && k ? '<div class="gb" role="img" aria-label="包裹從美國飛回台灣，位置依訂單狀態推估"></div>' : '') + (k < 0 ? '' : '<div class="gl">') + (k < 0 || k === 3 ? '' : `<ol${calm ? '' : ' class="pre"'}>` + TX.step.map(([n, t], i) => `<li style="--i:${i}" class="${n <= k ? 'ok' : ''}${n === k ? ' now' : ''}"${n === k ? ' aria-current="step"' : ''}>${t}</li>`).join('') + '</ol>')
       + '<ul>' + its.map(l => { const p = String(l.t).split(/[\/／]/).map(x => x.trim()).filter(Boolean), sub = p.slice(1).join('・') + (l.n > 1 ? `　${l.n} ${TX.pc}` : '') + (many && l.d ? `　${l.d} 訂購` : '') + (sds.length > 1 && l.sd ? `　${l.sd} ${TX.sent}` : ''); return `<li><b>${esc(p[0] || '')}</b>${sub.trim() ? `<span>${esc(sub.trim())}</span>` : ''}</li>`; }).join('') + '</ul></div>' + (k < 0 ? '' : '</div>');
   }).join('') + (r.at ? `<p class="at">${TX.at} ${esc(r.at)}</p>` : '');
