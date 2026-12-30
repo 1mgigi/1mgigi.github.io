@@ -1,0 +1,5 @@
+/ /index.html 200
+/faq /faq/ 301
+/faq/ /faq/index.html 200
+/seller /seller.html 302
+/stock /stock.html 302
