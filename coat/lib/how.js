@@ -52,7 +52,7 @@ export async function makeHow(stage, url) {
   const toss = (q, a, x0, y0, x1, y1, r0, r1, hgt) => { const p = cl((q - a) / .7), z = Math.max(0, q - a - .7), b = p < 1 ? 0 : -Math.sin(z * 15) * 5 * Math.exp(-z * 8); return [`translate(${mix(x0, x1, p).toFixed(1)} ${(mix(y0, y1, p) - 4 * hgt * p * (1 - p) + b).toFixed(1)}) rotate(${mix(r0, r1, eo(p)).toFixed(1)})`, ss(0, .12, p)]; }, dip = (q, a) => { const z = q - a - .7; return z > 0 ? Math.sin(Math.min(z * 11, Math.PI)) : 0; };
   function pack(q, c, e) {
     const key = [q, c, e].map(v => v.toFixed(3)).join(); if (key === drew) return; drew = key; const T = (n, v) => part[n].setAttribute('transform', v), O = (n, v) => { part[n].style.opacity = v.toFixed(3); part[n].style.visibility = v < .01 ? 'hidden' : 'visible'; };
-    const sink = ss(.55, .9, c) * 46, a = toss(q, .1, 380, -20, 114, 170 + sink, 70, -9, 150), b = toss(q, .72, 390, 10, 176, 162 + sink, -80, 10, 160), hide = c >= 1 ? 0 : 1; T('t', a[0]); T('b', b[0]); O('t', a[1] * hide); O('b', b[1] * hide);
+    const sink = ss(.24, .62, c) * 46, a = toss(q, .1, 380, -20, 112, 157 + sink * 1.32, 70, -9, 150), b = toss(q, .72, 390, 10, 176, 162 + sink, -80, 10, 160), hide = c >= 1 ? 0 : 1; T('t', a[0]); T('b', b[0]); O('t', a[1] * hide); O('b', b[1] * hide);
     // 蓋子靠在盒子左邊，抬起來、轉正、蓋下去
     const m = io(c), up = Math.sin(m * Math.PI) * 74; T('l', `translate(${mix(-136, 0, io(c * 1.12)).toFixed(1)} ${(mix(16, 0, m) - up).toFixed(1)}) rotate(${mix(-76, 0, io(c * 1.12)).toFixed(1)} 150 172)`); O('ls', ss(.9, 1, c));
     part.pc.setAttribute('height', (io(e / .7) * 160).toFixed(1)); O('p', e > 0 ? 1 : 0); O('g', ss(.45, .7, e)); T('g', `rotate(${((1 - eo((e - .45) / .55)) * -16).toFixed(2)} 104 214)`);
