@@ -47,7 +47,7 @@ export const USA = V === 'a' ? emb(SHP.US, 290, 200, 250, 'USA', 136.5, 112.5, 6
 const BX = '#8fd0c0', BXD = '#6fb6a5', LID = '#a9dfd1', RIM = '#c4ebe1', SHD = '#0b3a30';
 const pearls = P => P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.7" fill="url(#how-pe)"/>`).join('');
 const script = (x, y, k, c, w = 17) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-370 -190)"><path d="${SG}M519,96h.01M711,94h.01" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-const TKB = 'M-35 -64H-24C-23 -40 -14 -27 0 -27C14 -27 23 -40 24 -64H35C35 -42 39 -28 51 -19L48 62Q0 69 -48 62L-51 -19C-39 -28 -35 -42 -35 -64Z';
+const TKB = 'M-35 -64H-24C-23 -40 -14 -27 0 -27C14 -27 23 -40 24 -64H35C35 -42 39 -28 51 -19C49 0 35 10 34 27C33.500 40 38 50 40 62Q0 69 -40 62C-38 50 -33.500 40 -34 27C-35 10 -49 0 -51 -19C-39 -28 -35 -42 -35 -64Z';
 // 豹紋：大中小斑點先後撒滿、彼此不碰到。大的是一圈深色缺幾個口，中間的焦糖色從缺口透出來；小的是實心。邊緣帶一點毛
 const LEO = (() => {
   let n = 20261; const q = () => (n = n * 16807 % 2147483647) / 2147483647, P = [], TAU = Math.PI * 2, bump = (a, c, w) => { const d = Math.abs(((a - c) % TAU + TAU * 1.5) % TAU - Math.PI); return Math.exp(-d * d / (w * w)); };
