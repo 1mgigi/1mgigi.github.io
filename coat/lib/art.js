@@ -47,7 +47,7 @@ export const USA = V === 'a' ? emb(SHP.US, 290, 200, 250, 'USA', 136.5, 112.5, 6
 const BX = '#8fd0c0', BXD = '#6fb6a5', LID = '#a9dfd1', RIM = '#c4ebe1', SHD = '#0b3a30';
 const pearls = P => P.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.7" fill="url(#how-pe)"/>`).join('');
 const script = (x, y, k, c, w = 17) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-370 -190)"><path d="${SG}M519,96h.01M711,94h.01" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-const TKB = 'M-29 -37C-20 -31 -8 -23 0 -12C8 -23 20 -31 29 -37C33 -28 40 -19 50 -14C49 3 35 11 34 27C33.500 40 38 50 40 62Q0 69 -40 62C-38 50 -33.500 40 -34 27C-35 11 -49 3 -50 -14C-40 -19 -33 -28 -29 -37Z';
+const TKB = 'M-29 -37C-20 -31 -8 -23 0 -12C8 -23 20 -31 29 -37C32 -31 38 -25 46.500 -22C46.500 -3 35 9 34 27C33.500 40 38 50 40 62Q0 69 -40 62C-38 50 -33.500 40 -34 27C-35 9 -46.500 -3 -46.500 -22C-38 -25 -32 -31 -29 -37Z';
 // 豹紋：大中小斑點先後撒滿、彼此不碰到。大的是一圈深色缺幾個口，中間的焦糖色從缺口透出來；小的是實心。邊緣帶一點毛
 const LEO = (() => {
   let n = 20261; const q = () => (n = n * 16807 % 2147483647) / 2147483647, P = [], TAU = Math.PI * 2, bump = (a, c, w) => { const d = Math.abs(((a - c) % TAU + TAU * 1.5) % TAU - Math.PI); return Math.exp(-d * d / (w * w)); };
@@ -60,7 +60,7 @@ const LEO = (() => {
   return `<path d="${dk}" fill="#3a1e1c"/><path d="${tn}" fill="#b07d57"/>`;
 })();
 // 細肩帶小可愛：肩帶繞到後面，V 領一圈小蕾絲，中間一個小蝴蝶結
-const DK = '#3a1e1c', ARM = 'M-29 -37C-33 -28 -40 -19 -50 -14M29 -37C33 -28 40 -19 50 -14', VEE = 'M-29 -37C-20 -31 -8 -23 0 -12C8 -23 20 -31 29 -37';
+const DK = '#3a1e1c', ARM = 'M-29 -37C-32 -31 -38 -25 -46.500 -22M29 -37C32 -31 38 -25 46.500 -22', VEE = 'M-29 -37C-20 -31 -8 -23 0 -12C8 -23 20 -31 29 -37';
 const strap = `<path d="M29 -36C29 -58 25 -74 20 -74C15 -74 15 -52 17 -26" stroke="${DK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
 const lace = rep(9, i => { const t = (i + .35) / 9, u = 1 - t, b = (a, c, d, e) => u * u * u * a + 3 * u * u * t * c + 3 * u * t * t * d + t * t * t * e, x = b(29, 20, 8, 0), y = b(-37, -31, -23, -12); return [x, -x].map(v => `<circle cx="${v.toFixed(1)}" cy="${(y - 1.6).toFixed(1)}" r="2.300" fill="${DK}"/><circle cx="${v.toFixed(1)}" cy="${(y - 1.9).toFixed(1)}" r=".75" fill="#d9bf95"/>`).join(''); });
 const TANK = `<clipPath id="how-tk"><path d="${TKB}"/></clipPath>${strap}<g transform="scale(-1 1)">${strap}</g><path d="M-40 -20Q0 -31 40 -20L20 0H-20Z" fill="#cfb38a"/><path d="M-40 -20Q0 -31 40 -20" stroke="${DK}" stroke-width="2"/><path d="${TKB}" transform="translate(1.500 2.500)" fill="${SHD}" opacity=".13"/>${lace}<g clip-path="url(#how-tk)"><path d="${TKB}" fill="#f4e4c5"/>${LEO}<path d="M-50 57Q0 64 50 57" stroke="${DK}" stroke-opacity=".4" stroke-width="1"/><path d="${ARM}" stroke="${DK}" stroke-width="3"/><path d="${VEE}" stroke="${DK}" stroke-width="4"/></g><path d="M0 -11C-3 -16 -9 -17 -9 -12.500S-3 -7 0 -11C3 -7 9 -8 9 -12.500S3 -16 0 -11ZM0 -11L-3.500 -3.500M0 -11L3.500 -3.500" fill="${DK}" stroke="#f4e4c5" stroke-width=".7" stroke-linejoin="round"/>`;
